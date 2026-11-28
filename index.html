@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ky"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14213d">
+<title>Орусча үйрөнөм — v12.1</title>
+<link rel="stylesheet" href="./style.css"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"></head><body>
+<header>
+<div class="w">
+  <div class="htop">
+    <div class="brand">
+      <div class="brand-flag" aria-hidden="true">🇷🇺</div>
+      <div class="brand-copy">
+        <h1>Орусча үйрөнөм</h1>
+        <span class="brand-tag">Сүйлө!</span>
+      </div>
+    </div>
+    <button class="tbtn" id="thBtn" type="button" title="Караңгы режимге өтүү" aria-label="Теманы алмаштыруу">🌙</button>
+  </div>
+</div>
+<div class="w pwa-status"><span id="pwaStatus" role="status">Оффлайн режим текшерилүүдө…</span><button id="pwaInstall" class="pwa-install" type="button" hidden>Орнотуу</button></div>
+</header>
+<main>
+<section class="st">
+<div class="s"><b id="a1">0</b><span>Бардыгы</span></div>
+<div class="s"><b id="a2">0</b><span>Жакшы билем</span></div>
+<div class="s"><b id="a3">0</b><span>Кайталоо</span></div>
+<div class="s"><b id="a4">0</b><span>Катар күн 🔥</span></div>
+</section>
+<nav class="tabs">
+<button class="tab on" data-p="learn">Бүгүн</button>
+<button class="tab" data-p="prac">Практика</button>
+<button class="tab" data-p="phr">Фразалар</button>
+<button class="tab" data-p="dict">Сөздүк</button>
+<button class="tab" data-p="add">Кошуу</button>
+</nav>
+
+<section id="learn" class="pg p">
+<div class="row">
+<div><b>Жаңы сөздөр: <span id="gl">0/10</span></b><div class="bar"><i id="gb"></i></div></div>
+<select id="lv" style="flex:0 0 110px"><option value="">Бардык</option><option>A1</option><option>A2</option><option>B1</option></select>
+<select id="goal" style="flex:0 0 120px"><option value="5">5 / күн</option><option value="10">10 / күн</option><option value="20">20 / күн</option><option value="30">30 / күн</option></select>
+</div>
+<div class="opt-row"><label><input type="checkbox" id="starOnlyLearn"> ⭐ Кыйын сөздөр боюнча гана</label></div>
+<div class="card">
+<span class="tag" id="ct"></span>
+<div class="emo hid" id="cemo"></div>
+<div class="big" id="cw">…</div>
+<div class="tr hid" id="ck"></div>
+<div class="ex hid" id="cex"></div>
+<div class="row" style="margin-top:12px;justify-content:center">
+<button class="btn n" id="sp" style="flex:0 0 auto">🔊 Угуу</button>
+<button class="btn n" id="exsp" style="flex:0 0 auto">🔊 Сүйлөм</button>
+<button class="btn n" id="rv" style="flex:0 0 auto">Котормосу</button>
+<button class="btn n" id="stBtn" style="flex:0 0 auto" title="Кыйын сөздөргө кошуу">☆ Кыйын</button>
+</div>
+</div>
+<div class="row" id="gr"><button class="btn r" id="no">Билбейм</button><button class="btn g" id="yes">Билем ✓</button></div>
+<p class="m sm" id="qinfo"></p>
+</section>
+
+<section id="prac" class="pg p hid">
+<h2>Практика</h2>
+<select id="mode">
+<option value="0">Орусча → кыргызча (тандоо)</option>
+<option value="1">Кыргызча → орусча (тандоо)</option>
+<option value="2">Кыргызча → орусча (жазуу)</option>
+<option value="3">Угуу боюнча (аудио → тандоо)</option>
+<option value="4">Сандарды угуп жазуу (цифра)</option>
+<option value="5">⚡ 60 секундалык оюн (өзүнчө эсеп)</option>
+</select>
+<div id="stdOpts">
+<select id="ptopic" style="margin-top:8px"></select>
+<div class="opt-row">
+<label><input type="checkbox" id="dueOnly"> Кайталоо керек болгон сөздөр гана</label>
+<label><input type="checkbox" id="starOnlyPrac"> ⭐ Кыйын сөздөр гана</label>
+</div>
+</div>
+
+<div id="numBox" class="hid">
+<p class="m sm">Орусча айтылган санды угуп, цифра менен жаз (баа, номер, жыл).</p>
+<select id="nlv"><option value="19">0 – 19</option><option value="99" selected>0 – 99</option><option value="999">0 – 999</option><option value="9999">0 – 9999</option></select>
+<div class="row" style="margin:10px 0"><span class="tag pb s" id="nsc">Упай: 0 / 0</span></div>
+<div class="card" style="min-height:110px"><div class="big" id="nw">🎧</div><button class="btn n" id="nsp" style="margin-top:8px">🔊 Угуу</button></div>
+<input id="ni" inputmode="numeric" autocomplete="off" placeholder="Цифра менен жаз…">
+<div class="row" style="margin-top:8px"><button class="btn" id="nck">Текшерүү</button><button class="btn n" id="nnx">Кийинки →</button></div>
+<p id="nfb" class="m"></p>
+</div>
+
+<div id="blitzBox" class="hid">
+<p class="m sm">60 секундада канча сөздү табасың? Сөздөр кайталанбайт жана негизги окуу графигине таасир этпейт.</p>
+<div class="row" style="gap:8px">
+<select id="bKind"><option value="mc">Тандоо (тест)</option><option value="write">Жазуу (орусча терүү)</option></select>
+<button class="btn" id="bStart" style="flex:0 0 auto">▶ Баштоо</button>
+</div>
+<div class="row" style="margin:10px 0">
+<span class="tag pb" id="bTime">⏱ 60 сек</span>
+<span class="tag pb s" id="bScore">Туура: 0</span>
+<span class="tag" id="bBest">Рекорд: 0</span>
+</div>
+<div class="card" style="min-height:125px">
+<div class="emo hid" id="bEmo"></div>
+<div class="big" id="bw">Баштоону бас</div>
+<button class="btn n hid" id="bsp" style="margin-top:8px">🔊 Угуу</button>
+</div>
+<div id="bArea"></div>
+<p id="bfb" class="m"></p>
+</div>
+
+<div id="quizBox">
+<div class="row" style="margin:10px 0"><span class="tag pb" id="qp"></span><span class="tag pb s" id="qs"></span></div>
+<div class="card" style="min-height:120px">
+<div class="emo hid" id="qemo"></div>
+<div class="big" id="qw"></div>
+<button class="btn n" id="qsp" style="margin-top:8px">🔊 Угуу</button>
+</div>
+<div id="an"></div><p id="fb" class="m"></p>
+<div id="missWrap" class="miss-box hid"></div>
+<div class="row" style="margin-top:10px">
+<button class="btn" id="nq">Кийинки →</button>
+<button class="btn n hid" id="rs">Кайра баштоо</button>
+<button class="btn r hid" id="rsmiss">Каталарды кайталоо</button>
+</div>
+</div>
+
+<hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
+<h3>📊 Апталык статистика жана кыйын сөздөр</h3>
+<p class="m sm">Соңку 7 күндөгү машыгуу активдүүлүгү жана эң көп ката кеткен сөздөр:</p>
+<div class="wk-bars" id="wkChart"></div>
+<div id="errBox" class="miss-box" style="margin-top:10px"></div>
+</section>
+
+<section id="phr" class="pg p hid">
+<h2>Күнүмдүк фразалар</h2>
+<p class="m sm">Даяр сүйлөмдөрдү угуп, күнүмдүк сүйлөшүүдө колдон.</p>
+<input id="pse" placeholder="Фразалардан издөө…" style="margin-bottom:8px">
+<select id="pcat" style="margin-bottom:12px"></select>
+<div id="plist"></div>
+</section>
+
+<section id="dict" class="pg p hid">
+<h2>Сөздүк</h2>
+<input id="se" placeholder="Издөө: орусча же кыргызча…">
+<div class="row" style="margin:10px 0">
+<select id="dc"></select>
+<select id="dstar" style="flex:0 0 175px"><option value="">Бардык сөздөр</option><option value="1">⭐ Кыйын сөздөр</option></select>
+</div>
+<div id="wl" class="grid"></div>
+</section>
+
+<section id="add" class="pg p hid"><h2>Өз сөзүңдү кош</h2>
+<input id="nr" placeholder="Орусча: книга"><input id="nk" placeholder="Кыргызча: китеп" style="margin:9px 0">
+<input id="ne" placeholder="Эмодзи (мисалы: 📘 — милдеттүү эмес)" style="margin:0 0 9px">
+<select id="nc"></select><button class="btn" id="ad" style="width:100%;margin-top:12px">Сактоо</button><p id="am" class="m sm"></p>
+<hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
+<h3>Резервдик көчүрмө (Прогресс)</h3>
+<p class="m sm">Прогрессти, кыйын сөздөрдү жана өз сөздөрүңдү файл кылып сактап же башка түзмөккө жүктө.</p>
+<div class="row">
+<button class="btn n" id="expBtn">⬇️ Экспорт (JSON)</button>
+<button class="btn n" id="impBtn">⬆️ Импорт (JSON)</button>
+<input type="file" id="impFile" accept=".json" class="hid">
+</div>
+<p id="bkMsg" class="m sm"></p>
+</section>
+<p class="m sm" style="text-align:center">Прогресс ушул түзмөктө сакталат · PWA оффлайн колдоосу активдүү.</p>
+</main>
+<script src="./app.js"></script>
+<script src="./pwa.js"></script></body></html>
