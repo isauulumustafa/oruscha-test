@@ -1,7 +1,8 @@
-const CACHE = 'oruscha-offline-v12-2';
 const ROOT = self.registration.scope;
+const PREFIX = 'oruscha-offline:' + ROOT + ':';
+const CACHE = PREFIX + 'v12.2-json';
 const HOME = new URL('index.html', ROOT).href;
-const ASSETS = ['index.html','app.js','pwa.js','style.css','manifest.webmanifest','icon-192.png','icon-512.png'].map(x => new URL(x, ROOT).href);
+const ASSETS = ['index.html','words.json','phrases.json','app.js','pwa.js','style.css','manifest.webmanifest','icon-192.png','icon-512.png'].map(x => new URL(x, ROOT).href);
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE);
@@ -11,7 +12,7 @@ self.addEventListener('install', event => {
 });
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {
-    await Promise.all((await caches.keys()).filter(k => k.startsWith('oruscha-offline-') && k !== CACHE).map(k => caches.delete(k)));
+    await Promise.all((await caches.keys()).filter(k => k.startsWith(PREFIX) && k !== CACHE).map(k => caches.delete(k)));
     await self.clients.claim();
   })());
 });
