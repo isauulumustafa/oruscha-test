@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ky"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#14213d">
-<title>Орусча үйрөнөм — v12.4</title>
-<link rel="stylesheet" href="./style.css"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"></head><body>
+<meta name="description" content="Орус тилин кыргызча үйрөнүү: сөздүк, практика жана кайталоо."><link rel="icon" href="./icon-192.png"><meta name="theme-color" content="#14213d">
+<title>Орусча үйрөнөм — v12.5</title>
+<link rel="stylesheet" href="./style.css?v=12.5"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"></head><body>
 <header>
 <div class="w">
   <div class="htop">
@@ -17,7 +17,7 @@
     <button class="tbtn" id="thBtn" type="button" title="Караңгы режимге өтүү" aria-label="Теманы алмаштыруу">🌙</button>
   </div>
 </div>
-<div class="w pwa-status"><span id="pwaStatus" role="status">Оффлайн режим текшерилүүдө…</span><button id="pwaInstall" class="pwa-install" type="button" hidden>Орнотуу</button></div>
+<div class="w pwa-status"><span id="pwaStatus" role="status">Оффлайн режим текшерилүүдө…</span><button id="pwaInstall" class="pwa-install" type="button" hidden>Орнотуу</button><button id="pwaUpdate" class="pwa-install" type="button" hidden>Жаңыртуу</button></div>
 </header>
 <main>
 <section class="st">
@@ -28,7 +28,7 @@
 </section>
 <nav class="tabs" aria-label="Негизги бөлүмдөр">
 <button class="tab on" data-p="daily">Күнүмдүк</button>
-<button class="tab" data-p="learn">Үйрөнүү</button>
+<button class="tab" data-p="learn">Кайталоо</button>
 <button class="tab" data-p="prac">Практика</button>
 <button class="tab" data-p="phr">Фразалар</button>
 <button class="tab" data-p="dict">Сөздүк</button>
@@ -36,40 +36,21 @@
 </nav>
 
 <section id="daily" class="pg p">
-<div class="section-kicker">ЖЕКЕ СӨЗДҮК ДЕПТЕРИ</div><h2>Күнүмдүк сөздөр</h2><p class="m">Оку, дептерге жаз, анан практикадан өт. Күндөрдүн тизмеси сакталат.</p>
-<div class="daily-controls"><label>Сөздөрдүн саны<select id="dailySize"><option>10</option><option selected>20</option><option>30</option><option>50</option></select></label><label>Тема<select id="dailyCat"></select></label><label>Деңгээл<select id="dailyLv"><option value="">Бардык деңгээлдер</option><option>A1</option><option>A2</option><option>B1</option></select></label></div>
-<div class="row daily-actions"><button class="btn" id="dailyCreate">Бүгүнкү тизмени түзүү</button><button class="btn n" id="dailyToday">Бүгүн</button></div>
-<label class="archive-label">Күндөрдүн архиви<select id="dailyDate"></select></label><p class="m" id="dailyInfo" role="status"></p>
-<div class="daily-table"><table><thead><tr><th>№</th><th>Орусча</th><th>Кыргызча</th><th><span class="sr-only">Угуу</span></th></tr></thead><tbody id="dailyRows"></tbody></table></div>
+<div class="section-head"><h2>Күнүмдүк сөздөр</h2><button class="btn n icon-btn" id="dailySettingsToggle" aria-label="Жөндөөлөр" aria-expanded="false">⚙</button></div>
+<div class="compact-line"><input type="date" id="dailyDate" aria-label="Күндөрдүн архиви"><button class="btn n sm" id="dailyToday">Бүгүн</button><span id="dailySaved" class="m sm"></span></div>
+<details id="dailySettingsPanel"><summary class="sr-only">Тизме жөндөөлөрү</summary><div class="daily-controls"><label>Сөздөрдүн саны<select id="dailySize"><option>10</option><option selected>20</option><option>30</option><option>50</option></select></label><label>Тема<select id="dailyCat"></select></label><label>Деңгээл<select id="dailyLv"><option value="">Баары</option><option>A1</option><option>A2</option><option>B1</option></select></label><label>Сөз түркүмү<select id="dailyPos"></select></label></div><button class="btn n sm" id="dailySettingsDone">Даяр</button></details>
+<div class="compact-line"><p class="m sm" id="dailyInfo" role="status"></p><button class="btn sm" id="dailyCreate">Тизме түзүү</button></div>
+<div class="daily-table"><table><thead><tr><th>№</th><th>Орусча</th><th>Кыргызча</th><th><span class="sr-only">Угуу</span></th></tr></thead><tbody id="dailyRows"></tbody></table></div><div id="dailyPager" class="pager"></div>
 <div class="row daily-actions"><button class="btn n" id="dailyHide">Котормону жашыруу</button><button class="btn n" id="dailyCopy">Көчүрүү</button><button class="btn" id="dailyQuiz">Ушул сөздөр боюнча тест</button></div><p class="m sm" id="dailyMsg" role="status"></p>
 </section>
-<section id="learn" class="pg p hid"><div class="section-kicker">КАРТОЧКАЛАР</div><h2>Эркин үйрөнүү</h2><p class="m sm">Лимит жок. Билген сөздөрдү да кайра көрө аласың.</p>
-<div class="row">
-<div><b>Бүгүн жаңы: <span id="gl">0</span></b><div class="bar hid"><i id="gb"></i></div></div>
-<select aria-label="Үйрөнүү деңгээли" id="lv" style="flex:0 0 110px"><option value="">Бардык</option><option>A1</option><option>A2</option><option>B1</option></select>
-
-</div>
-<div class="daily-controls"><label>Категория<select id="learnCat"></select></label><label>Сөздөр<select id="learnFilter"><option value="all">Бардык сөздөр</option><option value="new">Жаңы сөздөр</option><option value="known">Билген сөздөр</option><option value="unknown">Билбеген сөздөр</option><option value="due">Кайталоо керек</option></select></label></div><div class="opt-row"><label><input type="checkbox" id="starOnlyLearn"> ⭐ Кыйын сөздөр боюнча гана</label></div>
-<div class="card">
-<span class="tag" id="ct"></span>
-<div class="emo hid" id="cemo"></div>
-<div class="big" id="cw">…</div>
-<div class="tr hid" id="ck"></div>
-<div class="ex hid" id="cex"></div>
-<div class="row" style="margin-top:12px;justify-content:center">
-<button class="btn n" id="sp" style="flex:0 0 auto">🔊 Угуу</button>
-<button class="btn n" id="exsp" style="flex:0 0 auto">🔊 Сүйлөм</button>
-<button class="btn n" id="rv" style="flex:0 0 auto">Котормосу</button>
-<button class="btn n" id="stBtn" style="flex:0 0 auto" title="Кыйын сөздөргө кошуу">☆ Кыйын</button>
-</div>
-</div>
-<div class="row" id="gr"><button class="btn r" id="no">Билбейм</button><button class="btn g" id="yes">Билем ✓</button></div>
-<p class="m sm" id="qinfo"></p><div class="row"><button class="btn n" id="learnPrev">← Мурунку</button><button class="btn n" id="learnSkip">Кийинки →</button><button class="btn n" id="learnRestart">Башынан</button></div>
-</section>
-
+<section id="learn" class="pg p hid"><div class="section-head"><h2>Кайталоо</h2></div>
+<div class="review-grid" id="reviewGroups"></div>
+<div id="reviewDetail" class="hid"><div class="section-head"><h3 id="reviewTitle"></h3><button class="btn n sm" id="reviewBack">Жабуу</button></div>
+<details class="filter-panel"><summary>Чыпкалар</summary><div class="daily-controls"><label>Тема<select id="reviewCat"></select></label><label>Сөз түркүмү<select id="reviewPos"></select></label></div></details>
+<div id="reviewList"></div><div id="reviewPager" class="pager"></div><button class="btn" id="reviewQuiz">Бул бет боюнча тест</button></div></section>
 <section id="prac" class="pg p hid">
 <h2>Практика</h2>
-<select id="mode">
+<select id="mode" aria-label="Практиканын түрү">
 <option value="0">Орусча → кыргызча (тандоо)</option>
 <option value="1">Кыргызча → орусча (тандоо)</option>
 <option value="2">Кыргызча → орусча (жазуу)</option>
@@ -78,7 +59,7 @@
 <option value="5">⚡ 60 секундалык оюн (өзүнчө эсеп)</option>
 </select>
 <div id="stdOpts">
-<select id="ptopic" style="margin-top:8px"></select>
+<div class="daily-controls"><label>Тема<select id="ptopic"></select></label><label>Сөз түркүмү<select id="pracPos"></select></label></div>
 <div class="opt-row">
 <label><input type="checkbox" id="dueOnly"> Кайталоо керек болгон сөздөр гана</label>
 <label><input type="checkbox" id="starOnlyPrac"> ⭐ Кыйын сөздөр гана</label>
@@ -87,10 +68,10 @@
 
 <div id="numBox" class="hid">
 <p class="m sm">Орусча айтылган санды угуп, цифра менен жаз (баа, номер, жыл).</p>
-<select id="nlv"><option value="19">0 – 19</option><option value="99" selected>0 – 99</option><option value="999">0 – 999</option><option value="9999">0 – 9999</option></select>
+<select id="nlv" aria-label="Сандардын аралыгы"><option value="19">0 – 19</option><option value="99" selected>0 – 99</option><option value="999">0 – 999</option><option value="9999">0 – 9999</option></select>
 <div class="row" style="margin:10px 0"><span class="tag pb s" id="nsc">Упай: 0 / 0</span></div>
 <div class="card" style="min-height:110px"><div class="big" id="nw">🎧</div><button class="btn n" id="nsp" style="margin-top:8px">🔊 Угуу</button></div>
-<input id="ni" inputmode="numeric" autocomplete="off" placeholder="Цифра менен жаз…">
+<input id="ni" aria-label="Санды жазуу" inputmode="numeric" autocomplete="off" placeholder="Цифра менен жаз…">
 <div class="row" style="margin-top:8px"><button class="btn" id="nck">Текшерүү</button><button class="btn n" id="nnx">Кийинки →</button></div>
 <p id="nfb" class="m"></p>
 </div>
@@ -98,7 +79,7 @@
 <div id="blitzBox" class="hid">
 <p class="m sm">60 секундада канча сөздү табасың? Сөздөр кайталанбайт жана негизги окуу графигине таасир этпейт.</p>
 <div class="row" style="gap:8px">
-<select id="bKind"><option value="mc">Тандоо (тест)</option><option value="write">Жазуу (орусча терүү)</option></select>
+<select id="bKind" aria-label="Оюндун түрү"><option value="mc">Тандоо (тест)</option><option value="write">Жазуу (орусча терүү)</option></select>
 <button class="btn" id="bStart" style="flex:0 0 auto">▶ Баштоо</button>
 </div>
 <div class="row" style="margin:10px 0">
@@ -141,25 +122,25 @@
 <section id="phr" class="pg p hid">
 <h2>Күнүмдүк фразалар</h2>
 <p class="m sm">Даяр сүйлөмдөрдү угуп, күнүмдүк сүйлөшүүдө колдон.</p>
-<input id="pse" placeholder="Фразалардан издөө…" style="margin-bottom:8px">
-<select id="pcat" style="margin-bottom:12px"></select>
-<div id="plist"></div>
+<input id="pse" aria-label="Фразаларды издөө" placeholder="Фразалардан издөө…" style="margin-bottom:8px">
+<select id="pcat" aria-label="Фразалардын темасы" style="margin-bottom:12px"></select>
+<div id="plist"></div><div id="phrasePager" class="pager"></div>
 </section>
 
 <section id="dict" class="pg p hid">
 <h2>Сөздүк</h2>
 <input aria-label="Сөздүктөн издөө" id="se" placeholder="Издөө: орусча же кыргызча…">
-<div class="row" style="margin:10px 0">
+<details class="filter-panel"><summary id="dictSummary">Категория жана чыпкалар</summary><div class="row" style="margin:10px 0">
 <select aria-label="Сөздүк категориясы" id="dc"></select>
 <select aria-label="Сөздүк чыпкасы" id="dstar" style="flex:0 0 175px"><option value="">Бардык сөздөр</option><option value="1">⭐ Кыйын сөздөр</option><option value="known">Билген сөздөр</option><option value="unknown">Билбеген сөздөр</option><option value="new">Жаңы сөздөр</option></select>
 </div>
-<label>Сөз түркүмү<select id="dpos"><option value="">Баары</option><option>Зат атооч</option><option>Этиш</option><option>Сын атооч</option><option>Тактооч</option><option value="?">Такталбаган</option></select></label><div id="wl" class="grid"></div>
+<label>Сөз түркүмү<select id="dpos"><option value="">Баары</option><option>Зат атооч</option><option>Этиш</option><option>Сын атооч</option><option>Тактооч</option><option value="?">Такталбаган</option></select></label><div id="dictCategories" class="category-grid"></div></details><div id="wl" class="compact-list"></div><div id="dictPager" class="pager"></div>
 </section>
 
 <section id="add" class="pg p hid"><h2>Өз сөзүңдү кош</h2>
-<input id="nr" placeholder="Орусча: книга"><input id="nk" placeholder="Кыргызча: китеп" style="margin:9px 0">
-<input id="ne" placeholder="Эмодзи (мисалы: 📘 — милдеттүү эмес)" style="margin:0 0 9px">
-<select id="nc"></select><button class="btn" id="ad" style="width:100%;margin-top:12px">Сактоо</button><p id="am" class="m sm"></p>
+<input id="nr" aria-label="Орусча сөз" placeholder="Орусча: книга"><input id="nk" aria-label="Кыргызча котормо" placeholder="Кыргызча: китеп" style="margin:9px 0">
+<input id="ne" aria-label="Эмодзи" placeholder="Эмодзи (мисалы: 📘 — милдеттүү эмес)" style="margin:0 0 9px">
+<select id="nc" aria-label="Жеке сөздүн темасы"></select><button class="btn" id="ad" style="width:100%;margin-top:12px">Сактоо</button><p id="am" class="m sm"></p>
 <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
 <h3>Резервдик көчүрмө (Прогресс)</h3>
 <p class="m sm">Прогрессти, кыйын сөздөрдү жана өз сөздөрүңдү файл кылып сактап же башка түзмөккө жүктө.</p>
@@ -170,7 +151,7 @@
 </div>
 <p id="bkMsg" class="m sm"></p>
 </section>
-<p class="m sm" style="text-align:center">Прогресс ушул түзмөктө сакталат · v12.4</p>
+<p class="m sm" style="text-align:center">Прогресс ушул түзмөктө сакталат · v12.5</p>
 </main>
-<script src="./app.js"></script>
-<script src="./pwa.js"></script></body></html>
+<script src="./app.js?v=12.5"></script>
+<script src="./pwa.js?v=12.5"></script></body></html>
