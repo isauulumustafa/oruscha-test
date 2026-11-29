@@ -2,7 +2,7 @@
 <html lang="ky"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#14213d">
-<title>Орусча үйрөнөм — v12.2</title>
+<title>Орусча үйрөнөм — v12.4</title>
 <link rel="stylesheet" href="./style.css"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"></head><body>
 <header>
 <div class="w">
@@ -26,21 +26,30 @@
 <div class="s"><b id="a3">0</b><span>Кайталоо</span></div>
 <div class="s"><b id="a4">0</b><span>Катар күн 🔥</span></div>
 </section>
-<nav class="tabs">
-<button class="tab on" data-p="learn">Бүгүн</button>
+<nav class="tabs" aria-label="Негизги бөлүмдөр">
+<button class="tab on" data-p="daily">Күнүмдүк</button>
+<button class="tab" data-p="learn">Үйрөнүү</button>
 <button class="tab" data-p="prac">Практика</button>
 <button class="tab" data-p="phr">Фразалар</button>
 <button class="tab" data-p="dict">Сөздүк</button>
 <button class="tab" data-p="add">Кошуу</button>
 </nav>
 
-<section id="learn" class="pg p">
+<section id="daily" class="pg p">
+<div class="section-kicker">ЖЕКЕ СӨЗДҮК ДЕПТЕРИ</div><h2>Күнүмдүк сөздөр</h2><p class="m">Оку, дептерге жаз, анан практикадан өт. Күндөрдүн тизмеси сакталат.</p>
+<div class="daily-controls"><label>Сөздөрдүн саны<select id="dailySize"><option>10</option><option selected>20</option><option>30</option><option>50</option></select></label><label>Тема<select id="dailyCat"></select></label><label>Деңгээл<select id="dailyLv"><option value="">Бардык деңгээлдер</option><option>A1</option><option>A2</option><option>B1</option></select></label></div>
+<div class="row daily-actions"><button class="btn" id="dailyCreate">Бүгүнкү тизмени түзүү</button><button class="btn n" id="dailyToday">Бүгүн</button></div>
+<label class="archive-label">Күндөрдүн архиви<select id="dailyDate"></select></label><p class="m" id="dailyInfo" role="status"></p>
+<div class="daily-table"><table><thead><tr><th>№</th><th>Орусча</th><th>Кыргызча</th><th><span class="sr-only">Угуу</span></th></tr></thead><tbody id="dailyRows"></tbody></table></div>
+<div class="row daily-actions"><button class="btn n" id="dailyHide">Котормону жашыруу</button><button class="btn n" id="dailyCopy">Көчүрүү</button><button class="btn" id="dailyQuiz">Ушул сөздөр боюнча тест</button></div><p class="m sm" id="dailyMsg" role="status"></p>
+</section>
+<section id="learn" class="pg p hid"><div class="section-kicker">КАРТОЧКАЛАР</div><h2>Эркин үйрөнүү</h2><p class="m sm">Лимит жок. Билген сөздөрдү да кайра көрө аласың.</p>
 <div class="row">
-<div><b>Жаңы сөздөр: <span id="gl">0/10</span></b><div class="bar"><i id="gb"></i></div></div>
-<select id="lv" style="flex:0 0 110px"><option value="">Бардык</option><option>A1</option><option>A2</option><option>B1</option></select>
-<select id="goal" style="flex:0 0 120px"><option value="5">5 / күн</option><option value="10">10 / күн</option><option value="20">20 / күн</option><option value="30">30 / күн</option></select>
+<div><b>Бүгүн жаңы: <span id="gl">0</span></b><div class="bar hid"><i id="gb"></i></div></div>
+<select aria-label="Үйрөнүү деңгээли" id="lv" style="flex:0 0 110px"><option value="">Бардык</option><option>A1</option><option>A2</option><option>B1</option></select>
+
 </div>
-<div class="opt-row"><label><input type="checkbox" id="starOnlyLearn"> ⭐ Кыйын сөздөр боюнча гана</label></div>
+<div class="daily-controls"><label>Категория<select id="learnCat"></select></label><label>Сөздөр<select id="learnFilter"><option value="all">Бардык сөздөр</option><option value="new">Жаңы сөздөр</option><option value="known">Билген сөздөр</option><option value="unknown">Билбеген сөздөр</option><option value="due">Кайталоо керек</option></select></label></div><div class="opt-row"><label><input type="checkbox" id="starOnlyLearn"> ⭐ Кыйын сөздөр боюнча гана</label></div>
 <div class="card">
 <span class="tag" id="ct"></span>
 <div class="emo hid" id="cemo"></div>
@@ -55,7 +64,7 @@
 </div>
 </div>
 <div class="row" id="gr"><button class="btn r" id="no">Билбейм</button><button class="btn g" id="yes">Билем ✓</button></div>
-<p class="m sm" id="qinfo"></p>
+<p class="m sm" id="qinfo"></p><div class="row"><button class="btn n" id="learnPrev">← Мурунку</button><button class="btn n" id="learnSkip">Кийинки →</button><button class="btn n" id="learnRestart">Башынан</button></div>
 </section>
 
 <section id="prac" class="pg p hid">
@@ -139,12 +148,12 @@
 
 <section id="dict" class="pg p hid">
 <h2>Сөздүк</h2>
-<input id="se" placeholder="Издөө: орусча же кыргызча…">
+<input aria-label="Сөздүктөн издөө" id="se" placeholder="Издөө: орусча же кыргызча…">
 <div class="row" style="margin:10px 0">
-<select id="dc"></select>
-<select id="dstar" style="flex:0 0 175px"><option value="">Бардык сөздөр</option><option value="1">⭐ Кыйын сөздөр</option></select>
+<select aria-label="Сөздүк категориясы" id="dc"></select>
+<select aria-label="Сөздүк чыпкасы" id="dstar" style="flex:0 0 175px"><option value="">Бардык сөздөр</option><option value="1">⭐ Кыйын сөздөр</option><option value="known">Билген сөздөр</option><option value="unknown">Билбеген сөздөр</option><option value="new">Жаңы сөздөр</option></select>
 </div>
-<div id="wl" class="grid"></div>
+<label>Сөз түркүмү<select id="dpos"><option value="">Баары</option><option>Зат атооч</option><option>Этиш</option><option>Сын атооч</option><option>Тактооч</option><option value="?">Такталбаган</option></select></label><div id="wl" class="grid"></div>
 </section>
 
 <section id="add" class="pg p hid"><h2>Өз сөзүңдү кош</h2>
@@ -161,7 +170,7 @@
 </div>
 <p id="bkMsg" class="m sm"></p>
 </section>
-<p class="m sm" style="text-align:center">Прогресс ушул түзмөктө сакталат · PWA оффлайн колдоосу активдүү.</p>
+<p class="m sm" style="text-align:center">Прогресс ушул түзмөктө сакталат · v12.4</p>
 </main>
 <script src="./app.js"></script>
 <script src="./pwa.js"></script></body></html>

@@ -1,6 +1,6 @@
 const ROOT = self.registration.scope;
 const PREFIX = 'oruscha-offline:' + ROOT + ':';
-const CACHE = PREFIX + 'v12.2-json';
+const CACHE = PREFIX + 'v12.4-notebook';
 const HOME = new URL('index.html', ROOT).href;
 const ASSETS = ['index.html','words.json','phrases.json','app.js','pwa.js','style.css','manifest.webmanifest','icon-192.png','icon-512.png'].map(x => new URL(x, ROOT).href);
 self.addEventListener('install', event => {
