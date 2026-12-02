@@ -1,6 +1,6 @@
 (async function(){
 try {
-const load=async name=>{const r=await fetch('./'+name+'.json?v=12.6.2');if(!r.ok)throw Error(name+' '+r.status);return r.json()};
+const load=async name=>{const r=await fetch('./'+name+'.json?v=12.6.3');if(!r.ok)throw Error(name+' '+r.status);return r.json()};
 const [ST,PDATA,GDATA]=await Promise.all([load('words'),load('phrases'),load('grammar')]);
 if(!Array.isArray(ST)||!ST.length||new Set(ST.map(w=>w.id)).size!==ST.length||!Array.isArray(PDATA))throw Error('Invalid vocabulary');
 const grammarById=new Map(GDATA.map(g=>[g.wordId,g]));
