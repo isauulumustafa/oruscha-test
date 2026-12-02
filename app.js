@@ -1,6 +1,6 @@
 (async function(){
 try {
-const load=async name=>{const r=await fetch('./'+name+'.json?v=12.6.1.1');if(!r.ok)throw Error(name+' '+r.status);return r.json()};
+const load=async name=>{const r=await fetch('./'+name+'.json?v=12.6.1.2');if(!r.ok)throw Error(name+' '+r.status);return r.json()};
 const [ST,PDATA]=await Promise.all([load('words'),load('phrases')]);
 if(!Array.isArray(ST)||!ST.length||new Set(ST.map(w=>w.id)).size!==ST.length||!Array.isArray(PDATA))throw Error('Invalid vocabulary');
 const exact=s=>String(s).normalize("NFC").toLowerCase().replace(/́/g,"").replace(/\s+/g," ").trim();
@@ -404,7 +404,7 @@ $("ad").onclick=()=>{
 };
 
 
-/* Daily notebook: immutable per-day selection of stable IDs. */
+/* Daily notebook: stable IDs; only today is editable. */
 let dailySelected="",dailyHidden=false,dailyPage=0,lastToday=today();
 function dailyWords(){const lookup=new Map(W().map(w=>[w.id,w]));return (S.notebook[dailySelected]||[]).map(id=>lookup.get(id)).filter(Boolean)}
 function renderDaily(){
@@ -412,6 +412,7 @@ function renderDaily(){
  $('dailyDate').max=t;$('dailyDate').value=dailySelected;
  const rows=dailyWords(),exists=Object.hasOwn(S.notebook,dailySelected);
  $('dailySaved').textContent=exists?'✓ Сакталган':'';
+ $('dailyUndo').hidden=!(dailySelected===t&&undoDaily?.day===t&&S.notebook[t]?.[undoDaily.idx]===undoDaily.next);
  $('dailyInfo').textContent=exists?rows.length+' сөз':'Бул күнгө тизме жок';
  $('dailyCreate').hidden=dailySelected!==t||Object.hasOwn(S.notebook,t);
  dailyPage=Math.min(dailyPage,Math.max(0,Math.ceil(rows.length/10)-1));
@@ -421,10 +422,40 @@ function renderDaily(){
  for(const id of ["dailyHide","dailyCopy","dailyQuiz"])$(id).disabled=!rows.length;
  $("dailyHide").textContent=dailyHidden?'Котормону көрсөтүү':'Котормону жашыруу';
 }
-function dailySettings(){S.dailySize=+$("dailySize").value;S.dailyCat=$("dailyCat").value;S.dailyLv=$("dailyLv").value;S.dailyPos=$("dailyPos").value;save()}
+// Today's notebook can be resized; archived dates and learning records stay intact.
+function dailyPool(exclude=[]){
+ const excluded=new Set(exclude),used=new Set(Object.values(S.notebook).flat());
+ const pool=W().filter(w=>!excluded.has(w.id)&&!S.manual.includes(w.id)&&!stateMatch(w,"known")&&matchCat(w,S.dailyCat)&&posMatch(w,S.dailyPos)&&(!S.dailyLv||w.lvl===S.dailyLv));
+ const fresh=pool.filter(w=>!used.has(w.id)).sort((a,b)=>({A1:0,A2:1,B1:2}[a.lvl]??3)-({A1:0,A2:1,B1:2}[b.lvl]??3));
+ return [...fresh,...pool.filter(w=>used.has(w.id))];
+}
+function readDailySettings(){S.dailySize=+$('dailySize').value;S.dailyCat=$('dailyCat').value;S.dailyLv=$('dailyLv').value;S.dailyPos=$('dailyPos').value}
 function restoreDailySettings(){$("dailySize").value=S.dailySize;$("dailyCat").value=S.dailyCat;$("dailyLv").value=S.dailyLv;$("dailyPos").value=S.dailyPos||""}
+function dailySettings(){
+ const previous=JSON.parse(JSON.stringify(S)),t=today(),old=S.notebook[t]?.slice();
+ readDailySettings();
+ let next=old,changed=false;
+ if(old){
+  if(old.length<S.dailySize){next=[...old,...dailyPool(old).slice(0,S.dailySize-old.length).map(w=>w.id)];}
+  else if(old.length>S.dailySize){
+   const completed=new Set(S.nt.d===t?S.dailyCorrect:[]);
+   const keep=new Set([...old.filter(id=>completed.has(id)),...old.filter(id=>!completed.has(id))].slice(0,S.dailySize));
+   next=old.filter(id=>keep.has(id));
+  }
+  changed=next.length!==old.length||next.some((id,i)=>id!==old[i]);
+  if(changed)S.notebook[t]=next;
+ }
+ if(!save()){S=previous;restoreDailySettings();stats();renderDaily();$('dailyMsg').textContent='Жөндөөлөр сакталган жок. Кайра аракет кыл.';return;}
+ if(old&&(changed||S.dailySize!==previous.dailySize)){
+  dailySelected=t;dailyPage=Math.min(dailyPage,Math.max(0,Math.ceil(next.length/10)-1));
+  if(undoDaily&&(undoDaily.day!==t||next[undoDaily.idx]!==undoDaily.next)){undoDaily=null;$('dailyUndo').hidden=true;}
+  renderDaily();
+  const diff=next.length-old.length;
+  $('dailyMsg').textContent=(diff>0?diff+' сөз кошулду. ':diff<0?(-diff)+' сөз тизмеден алынды. Прогресс сакталды. ':'')+(next.length<S.dailySize?'Бул чыпкаларга ылайык сөз жетишсиз: '+next.length+' / '+S.dailySize+'.':'Бүгүнкү тизме: '+next.length+' сөз.');
+ }else if(old){$('dailyMsg').textContent=next.length<S.dailySize?'Бул чыпкаларга ылайык сөз жетишсиз: '+next.length+' / '+S.dailySize+'.':'Чыпкалар кийинки кошулуучу сөздөргө колдонулат.';}
+}
 for(const id of ["dailySize","dailyCat","dailyLv","dailyPos"])$(id).onchange=dailySettings;
-$("dailyCreate").onclick=()=>{const t=today();if(Object.hasOwn(S.notebook,t))return;dailySettings();const pool=W().filter(w=>!S.manual.includes(w.id)&&!stateMatch(w,"known")&&matchCat(w,S.dailyCat)&&posMatch(w,S.dailyPos)&&(!S.dailyLv||w.lvl===S.dailyLv));if(!pool.length){$("dailyMsg").textContent="Бул шартка ылайык сөз жок.";return}const used=new Set(Object.values(S.notebook).flat());const fresh=pool.filter(w=>!used.has(w.id)).sort((a,b)=>({A1:0,A2:1,B1:2}[a.lvl]??3)-({A1:0,A2:1,B1:2}[b.lvl]??3));const rest=pool.filter(w=>used.has(w.id));S.notebook[t]=[...fresh,...rest].slice(0,S.dailySize).map(w=>w.id);dailySelected=t;dailyPage=0;dailyHidden=false;save();renderDaily();$("dailyMsg").textContent="Тизме сакталды. Мурунку күндөр архивде калат."};
+$("dailyCreate").onclick=()=>{const t=today();if(Object.hasOwn(S.notebook,t))return;const previous=JSON.parse(JSON.stringify(S));readDailySettings();const pool=dailyPool();if(!pool.length){if(!save()){S=previous;restoreDailySettings();stats();}$("dailyMsg").textContent="Бул шартка ылайык сөз жок.";return}S.notebook[t]=pool.slice(0,S.dailySize).map(w=>w.id);if(!save()){S=previous;restoreDailySettings();stats();renderDaily();$("dailyMsg").textContent="Тизме сакталган жок.";return}dailySelected=t;dailyPage=0;dailyHidden=false;renderDaily();$("dailyMsg").textContent=S.notebook[t].length<S.dailySize?"Бул шартка ылайык "+S.notebook[t].length+" сөз табылды (максат: "+S.dailySize+").":"Тизме сакталды. Мурунку күндөр архивде калат."};
 $("dailyDate").onchange=()=>{dailySelected=$("dailyDate").value||today();dailyPage=0;dailyHidden=false;renderDaily()};$("dailyToday").onclick=()=>{dailySelected=today();dailyPage=0;dailyHidden=false;renderDaily()};$("dailyHide").onclick=()=>{dailyHidden=!dailyHidden;renderDaily()};
 $("dailyCopy").onclick=async()=>{const t=dailyWords().map((w,i)=>(i+1)+'. '+sf(w)+' — '+w.ky).join('\n');try{await navigator.clipboard.writeText(t);$("dailyMsg").textContent="Көчүрүлдү."}catch(e){$("dailyMsg").textContent="Автоматтык көчүрүү мүмкүн болбоду. Тизмени кол менен белгиле."}};
 $("dailyQuiz").onclick=()=>launchQuiz(dailyWords());
