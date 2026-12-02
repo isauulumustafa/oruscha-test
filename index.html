@@ -2,8 +2,8 @@
 <html lang="ky"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Орус тилин кыргызча үйрөнүү: сөздүк, практика жана кайталоо."><link rel="icon" href="./icon-192.png"><meta name="theme-color" content="#14213d">
-<title>Орусча үйрөнөм — v12.6</title>
-<link rel="stylesheet" href="./style.css?v=12.6"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"></head><body>
+<title>Орусча үйрөнөм — v12.6.1</title>
+<link rel="stylesheet" href="./style.css?v=12.6.1"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"></head><body>
 <header>
 <div class="w">
   <div class="htop">
@@ -51,7 +51,7 @@
 <section id="prac" class="pg p hid">
 <div class="section-head"><h2>Практика</h2><div class="header-actions"><button class="btn n sm" id="exitQuiz">Чыгуу</button><button class="btn n icon-btn" id="quizSettings" aria-label="Тест жөндөөлөрү" aria-expanded="false">⚙</button></div></div><p class="m sm" id="quizMeta"></p><div id="quizOptions" hidden>
 <select id="mode" aria-label="Практиканын түрү">
-<option value="0">Орусча → кыргызча (тандоо)</option>
+<option value="6" selected>Акылдуу практика</option><option value="0">Орусча → кыргызча (тандоо)</option>
 <option value="1">Кыргызча → орусча (тандоо)</option>
 <option value="2">Кыргызча → орусча (жазуу)</option>
 <option value="3">Угуу боюнча (аудио → тандоо)</option>
@@ -148,9 +148,9 @@
 <button class="btn n" id="impBtn">⬆️ Импорт (JSON)</button>
 <input type="file" id="impFile" accept=".json" class="hid">
 </div>
-<p id="bkMsg" class="m sm"></p>
+<button class="btn n sm" id="restoreBackup">Автоматтык көчүрмөнү калыбына келтирүү</button><p id="bkMsg" class="m sm"></p>
 </section>
-<p id="storageWarning" role="alert" hidden>Прогресс сакталган жок. Резервдик көчүрмө жаса.</p><p class="m sm" style="text-align:center">Прогресс ушул түзмөктө сакталат · v12.6</p>
+<div id="storageWarning" role="alert" hidden><span id="storageText"></span><div class="row"><button class="btn n sm" id="emergencyExport">JSON экспорт</button><button class="btn n sm" id="storageReload">Кайра ачуу</button></div></div><p class="m sm" style="text-align:center">Прогресс ушул түзмөктө сакталат · v12.6.1</p>
 </main>
-<script src="./app.js?v=12.6"></script>
-<script src="./pwa.js?v=12.6"></script></body></html>
+<script src="./app.js?v=12.6.1"></script>
+<script src="./pwa.js?v=12.6.1"></script></body></html>
