@@ -1,8 +1,11 @@
 (async function(){
 try {
-const load=async name=>{const r=await fetch('./'+name+'.json?v=12.6.1.2');if(!r.ok)throw Error(name+' '+r.status);return r.json()};
-const [ST,PDATA]=await Promise.all([load('words'),load('phrases')]);
+const load=async name=>{const r=await fetch('./'+name+'.json?v=12.6.2');if(!r.ok)throw Error(name+' '+r.status);return r.json()};
+const [ST,PDATA,GDATA]=await Promise.all([load('words'),load('phrases'),load('grammar')]);
 if(!Array.isArray(ST)||!ST.length||new Set(ST.map(w=>w.id)).size!==ST.length||!Array.isArray(PDATA))throw Error('Invalid vocabulary');
+const grammarById=new Map(GDATA.map(g=>[g.wordId,g]));
+if(!Array.isArray(GDATA)||grammarById.size!==GDATA.length||GDATA.some(g=>!ST.some(w=>w.id===g.wordId)||typeof g.sentence!=="string"||g.sentence.split("___").length!==2||typeof g.ky!=="string"||typeof g.explanation!=="string"||!Array.isArray(g.options)||g.options.length!==4||new Set(g.options).size!==4||!g.options.includes(g.answer)))throw Error("Invalid grammar data");
+const SKILL_MODES=[[0,"Орусча → кыргызча"],[1,"Кыргызча → орусча"],[2,"Өз алдынча жазуу"],[3,"Угуп түшүнүү"],[7,"Грамматика"]];
 const exact=s=>String(s).normalize("NFC").toLowerCase().replace(/́/g,"").replace(/\s+/g," ").trim();
 const legacyId=ru=>"w-"+Array.from(ru.toLowerCase().replace(/ё/g,"е").replace(/́/g,"").trim()).map(c=>c.codePointAt(0).toString(16)).join("-");
 const stableId=ru=>"w-"+Array.from(exact(ru)).map(c=>c.codePointAt(0).toString(16)).join("-");
@@ -67,9 +70,12 @@ function cleanState(raw){
  const stars=[];for(const k of [...(Array.isArray(orphan.stars)?orphan.stars:[]),...(Array.isArray(raw.stars)?raw.stars:[])].map(String)){if(!safeId(k))continue;const id=resolve(k);const dest=id&&used.has(id)?stars:orphans.stars;const val=id&&used.has(id)?id:k;if(!dest.includes(val))dest.push(val)}
  const notebook={};for(const k of new Set([...Object.keys(obj(raw.notebook)),...Object.keys(obj(orphan.notebook))])){if(!date(k))continue;const v=[...(Array.isArray(raw.notebook?.[k])?raw.notebook[k]:[]),...(Array.isArray(orphan.notebook?.[k])?orphan.notebook[k]:[])];notebook[k]=[];for(const old of v.slice(0,10000).map(String)){if(!safeId(old))continue;const id=resolve(old);const dest=id&&used.has(id)?notebook[k]:(orphans.notebook[k]??=[]);const val=id&&used.has(id)?id:old;if(!dest.includes(val))dest.push(val)}}
  const retryHits={},earned={},skills={};for(const id of used){const old=raw.earned?.[id];earned[id]=num(old,63)||((raw.schema!==1261&&raw.xpDays?.[id])?1:0);if(!earned[id])delete earned[id];const skill=num(raw.skills?.[id],15);if(skill)skills[id]=skill;if(retry.includes(id)&&raw.retryHits?.[id])retryHits[id]=num(raw.retryHits[id],1)}
- const q=obj(raw.session),ids=Array.isArray(q.ids)?q.ids:[],session=ids.length>0&&ids.length<=10000&&ids.every(id=>used.has(id))&&new Set(ids).size===ids.length&&[0,1,2,3,6].includes(q.mode)&&Number.isInteger(q.pi)&&q.pi>=0&&q.pi<ids.length?{ids,mode:q.mode,pi:q.pi,sc:num(q.sc,q.pi+1),xp:num(q.xp),missed:validList(q.missed),modes:ids.map((_,i)=>[0,1,2,3].includes(q.modes?.[i])?q.modes[i]:0),answer:typeof q.answer==='string'?str(q.answer,500):null,options:validList(q.options)}:null;
+ const modeStats={},grammarStats={};
+ for(const [m] of SKILL_MODES){const v=obj(raw.modeStats?.[m]),a=num(v.total);modeStats[m]={total:a,correct:Math.min(a,num(v.correct))}}
+ for(const id of grammarById.keys()){const v=obj(raw.grammarStats?.[id]),a=num(v.total);if(a)grammarStats[id]={total:a,correct:Math.min(a,num(v.correct)),needs:num(v.needs,2),last:num(v.last,8640000000000000)}}
+ const q=obj(raw.session),ids=Array.isArray(q.ids)?q.ids:[],session=ids.length>0&&ids.length<=10000&&ids.every(id=>used.has(id))&&new Set(ids).size===ids.length&&[0,1,2,3,6,7].includes(q.mode)&&(q.mode!==7||ids.every(id=>grammarById.has(id)))&&Number.isInteger(q.pi)&&q.pi>=0&&q.pi<ids.length?{ids,mode:q.mode,pi:q.pi,sc:num(q.sc,q.pi+1),xp:num(q.xp),missed:validList(q.missed),modes:ids.map((_,i)=>[0,1,2,3].includes(q.modes?.[i])?q.modes[i]:0),answer:typeof q.answer==='string'?str(q.answer,500):null,options:validList(q.options)}:null;
  const dailyCorrect=validList(raw.dailyCorrect),achievements=(Array.isArray(raw.achievements)?raw.achievements:[]).filter(x=>["7 күн","100 сөз","500 XP","500 сөз","100 жооп","Legend"].includes(x));
- return {orphans,notebook,manual,retry,retryHits,earned,skills,session,dailyCorrect,achievements,xpDays,xp:num(raw.xp),answers:num(raw.answers),correct:Math.min(num(raw.correct),num(raw.answers)),quizSize:[10,20,30,50].includes(raw.quizSize)?raw.quizSize:10,dailyPos:typeof raw.dailyPos==="string"?raw.dailyPos:"", dailySize:[10,20,30,50].includes(raw.dailySize)?raw.dailySize:20,dailyCat:typeof raw.dailyCat==="string"&&CATLIST.includes(raw.dailyCat)?raw.dailyCat:"",dailyLv:["A1","A2","B1"].includes(raw.dailyLv)?raw.dailyLv:"",cards,custom,stars,hist,err,goal:[5,10,20,30].includes(raw.goal)?raw.goal:10,nt:{d:date(raw.nt?.d),n:num(raw.nt?.n)},sk:{last:date(raw.sk?.last),n:num(raw.sk?.n)},blitz:{mc:num(raw.blitz?.mc),write:num(raw.blitz?.write)},m:1,th:raw.th==="dark"?"dark":"light",schema:1261};
+ return {modeStats,grammarStats,orphans,notebook,manual,retry,retryHits,earned,skills,session,dailyCorrect,achievements,xpDays,xp:num(raw.xp),answers:num(raw.answers),correct:Math.min(num(raw.correct),num(raw.answers)),quizSize:[10,20,30,50].includes(raw.quizSize)?raw.quizSize:10,dailyPos:typeof raw.dailyPos==="string"?raw.dailyPos:"", dailySize:[10,20,30,50].includes(raw.dailySize)?raw.dailySize:20,dailyCat:typeof raw.dailyCat==="string"&&CATLIST.includes(raw.dailyCat)?raw.dailyCat:"",dailyLv:["A1","A2","B1"].includes(raw.dailyLv)?raw.dailyLv:"",cards,custom,stars,hist,err,goal:[5,10,20,30].includes(raw.goal)?raw.goal:10,nt:{d:date(raw.nt?.d),n:num(raw.nt?.n)},sk:{last:date(raw.sk?.last),n:num(raw.sk?.n)},blitz:{mc:num(raw.blitz?.mc),write:num(raw.blitz?.write)},m:1,th:raw.th==="dark"?"dark":"light",schema:1261};
 }
 try{if(S.schema!==1261&&!localStorage.getItem(KEY+":before-v12.6.1"))localStorage.setItem(KEY+":before-v12.6.1",JSON.stringify(S))}catch(e){}
 S=cleanState(S);
@@ -161,12 +167,18 @@ const questionMode=()=>activeMode===6?(modes[pi]??0):activeMode;
 function canWrite(w){return !W().some(x=>x.id!==w.id&&exact(x.ky)===exact(w.ky)&&(!w.pos||!x.pos||w.pos===x.pos));}
 function smartMode(w){const bits=S.skills[w.id]||0;if(!(bits&1))return 0;if(!(bits&2))return 1;if(!(bits&4)&&canWrite(w))return 2;if(!(bits&8))return ("speechSynthesis" in window)?3:1;return canWrite(w)?2:1;}
 function snapshot(){S.session=PQ.length&&pi<PQ.length?{ids:PQ.map(w=>w.id),mode:activeMode,pi,sc,xp:quizXP,missed:missed.map(w=>w.id),modes,answer:lastAnswer,options:optionIds}:null;}
-function resumeP(){const a=S.session;if(!a)return false;const by=new Map(W().map(w=>[w.id,w]));if(!a.ids.every(id=>by.has(id))){S.session=null;return false}activeMode=a.mode;$("mode").value=String(a.mode);$("numBox").classList.add("hid");$("blitzBox").classList.add("hid");$("quizBox").classList.remove("hid");$("quizMeta").textContent=$("mode").selectedOptions[0].textContent;PQ=a.ids.map(id=>by.get(id));pi=a.pi;sc=a.sc;quizXP=a.xp;missed=a.missed.map(id=>by.get(id)).filter(Boolean);modes=a.modes;lastAnswer=a.answer;optionIds=a.options;q(true);return true;}
+function resumeP(){const a=S.session;if(!a)return false;const by=new Map(W().map(w=>[w.id,w]));if(!a.ids.every(id=>by.has(id))){S.session=null;return false}activeMode=a.mode;$("mode").value=String(a.mode);syncQuizFilters();$("numBox").classList.add("hid");$("blitzBox").classList.add("hid");$("quizBox").classList.remove("hid");$("quizMeta").textContent=$("mode").selectedOptions[0].textContent;PQ=a.ids.map(id=>by.get(id));pi=a.pi;sc=a.sc;quizXP=a.xp;missed=a.missed.map(id=>by.get(id)).filter(Boolean);modes=a.modes;lastAnswer=a.answer;optionIds=a.options;q(true);return true;}
 function buildDeck(base,size,smart){const by=new Map(base.map(w=>[w.id,w])),pending=S.retry.map(id=>by.get(id)).filter(Boolean),pendingIds=new Set(pending.map(w=>w.id)),due=base.filter(w=>!pendingIds.has(w.id)&&stateMatch(w,'due')).sort((a,b)=>S.cards[a.id].d-S.cards[b.id].d),todayIds=new Set(S.notebook[today()]||[]),fresh=shuf(base.filter(w=>todayIds.has(w.id)&&!pendingIds.has(w.id)&&!stateMatch(w,'due')&&!S.manual.includes(w.id))),other=shuf(base.filter(w=>!pendingIds.has(w.id)&&!stateMatch(w,'due')&&!S.manual.includes(w.id))),out=[],used=new Set();const take=(arr,n)=>{let k=0;for(const w of arr){if(k>=n||out.length>=size)break;if(!used.has(w.id)){out.push(w);used.add(w.id);k++}}};take(pending,Math.ceil(size/2));take(due,smart?Math.ceil(size*.25):size);if(smart)take(fresh,Math.ceil(size*.3));take(due,size);take(fresh,size);take(other.filter(w=>S.cards[w.id]),smart?Math.ceil(size*.2):0);take(other,size);take(pending,size);return shuf(out)}
 function filteredPool(){
  const tp=$("ptopic").value,st=$("starOnlyPrac").checked;
  return W().filter(x=>matchCat(x,tp)&&posMatch(x,$("pracPos").value)&&(!st||isStar(x.id)));
 }
+function grammarDeck(base,size,onlyRetry=false){
+ const records=S.grammarStats;
+ const pool=base.filter(w=>grammarById.has(w.id)&&(!onlyRetry||records[w.id]?.needs));
+ return shuf(pool).sort((a,b)=>{const x=records[a.id],y=records[b.id];return Number(!!y?.needs)-Number(!!x?.needs)||(x?.last||0)-(y?.last||0)}).slice(0,size);
+}
+function syncQuizFilters(){const m=+$('mode').value;$('stdOpts').classList.toggle('hid',m===4||m===5);$('dueLabel').textContent=m===7?'Ката кеткен сүйлөмдөр гана':'Кайталоо керек болгон сөздөр гана';}
 function startP(customList=null){
  stopBlitz();
  const m=activeMode=+$("mode").value;$("quizOptions").hidden=true;$("quizSettings").setAttribute("aria-expanded","false");$("quizMeta").textContent=$("mode").selectedOptions[0].textContent;
@@ -174,14 +186,15 @@ function startP(customList=null){
  $("numBox").classList.toggle("hid",!isNum);
  $("blitzBox").classList.toggle("hid",!isBlitz);
  $("quizBox").classList.toggle("hid",isNum||isBlitz);
- $("stdOpts").classList.toggle("hid",isNum);
+ syncQuizFilters();
  if(isNum){save();nOk=nAll=0;nScore();nNext();return}
  if(isBlitz){save();prepBlitz();return}
 
  $("missWrap").classList.add("hid");$("rsmiss").classList.add("hid");
  const n=Date.now(),pool=filteredPool();quizXP=0;$("quizOptions").hidden=true;$("quizSettings").setAttribute("aria-expanded","false");$("quizMeta").textContent=$("mode").selectedOptions[0].textContent;
  const size=+$('quizSize').value||10,base=m===2?pool.filter(canWrite):pool;if(m===2)$("quizMeta").textContent+=" · Бир маанилүү тапшырмалар";
- if(Array.isArray(customList))PQ=shuf(m===2?customList.filter(canWrite):customList);
+ if(m===7)PQ=grammarDeck(Array.isArray(customList)?customList:pool,size,$("dueOnly").checked);
+ else if(Array.isArray(customList))PQ=shuf(m===2?customList.filter(canWrite):customList);
  else if($("dueOnly").checked)PQ=base.filter(x=>stateMatch(x,'due')).sort((a,b)=>S.cards[a.id].d-S.cards[b.id].d).slice(0,size);
  else PQ=buildDeck(base,size,m===6);
  modes=PQ.map(w=>m===6?smartMode(w):m);pi=0;sc=0;missed=[];lastAnswer=null;optionIds=[];q();snapshot();save();
@@ -210,8 +223,8 @@ function choices(word){
  return shuf(out);
 }
 function q(resume=false){if(!resume){lastAnswer=null;optionIds=[]}
- $("quizProgress").value=PQ.length?Math.min(100,pi/PQ.length*100):0;$("qsp").hidden=false;done=false;$("missWrap").classList.add("hid");$("fb").textContent="";$("nq").classList.remove("hid");$("rs").classList.add("hid");$("rsmiss").classList.add("hid");
- if(!PQ.length){$("qemo").classList.add("hid");$("qsp").classList.add("hid");$("qw").textContent="Бул шартка ылайык сөз жок";$("an").innerHTML="";$("qp").textContent="0 / 0";$("qs").textContent="Упай: 0";$("nq").classList.add("hid");$("rs").classList.remove("hid");return;}
+ $("grammarHint").hidden=true;$("grammarHint").textContent="";$("qw").classList.remove("sentence-question");$("quizProgress").value=PQ.length?Math.min(100,pi/PQ.length*100):0;$("qsp").hidden=false;done=false;$("missWrap").classList.add("hid");$("fb").textContent="";$("nq").classList.remove("hid");$("rs").classList.add("hid");$("rsmiss").classList.add("hid");
+ if(!PQ.length){$("qemo").classList.add("hid");$("qsp").classList.add("hid");$("qw").textContent=activeMode===7?"Бул шартка ылайык сүйлөм жок":"Бул шартка ылайык сөз жок";$("an").innerHTML="";$("qp").textContent="0 / 0";$("qs").textContent="Упай: 0";$("nq").classList.add("hid");$("rs").classList.remove("hid");return;}
  if(pi>=PQ.length){
   $("qemo").classList.add("hid");
   $("qw").textContent=Math.round(sc/PQ.length*100)+"%";$("qsp").hidden=true;$("an").innerHTML="";$("fb").textContent=sc+" туура · "+(PQ.length-sc)+" ката · +"+quizXP+" XP";done=true;pw=null;$("qp").textContent=PQ.length+" / "+PQ.length;
@@ -220,7 +233,7 @@ function q(resume=false){if(!resume){lastAnswer=null;optionIds=[]}
   if(missed.length){
    $("rsmiss").classList.add("hid");
    $("missWrap").classList.remove("hid");
-   $("missWrap").innerHTML="Ката кеткен "+missed.length+" сөз кийинки ылайыктуу тесттерге кошулат.";
+   $("missWrap").textContent="Ката кеткен "+missed.length+(activeMode===7?" сүйлөм кийинки грамматика тесттерине кошулат.":" сөз кийинки ылайыктуу тесттерге кошулат.");
   }
   return;
  }
@@ -229,6 +242,7 @@ function q(resume=false){if(!resume){lastAnswer=null;optionIds=[]}
  $("qemo").textContent=em;$("qemo").classList.add("hid");
  $("qp").textContent=(pi+1)+" / "+PQ.length;$("qs").textContent="Туура: "+sc;
  $("qp").style.setProperty("--p",(pi/PQ.length*100)+"%");$("qs").style.setProperty("--p",(sc/PQ.length*100)+"%");
+ if(m===7){const g=grammarById.get(pw.id);$("qw").textContent=g.sentence;$("qw").classList.add("sentence-question");$("grammarHint").hidden=false;$("grammarHint").textContent=g.ky;$("qsp").classList.add("hid");optionIds=[];$("an").innerHTML=g.options.map(v=>'<button class="ans" data-grammar="'+esc(v)+'" lang="ru">'+esc(v)+'</button>').join("");$("an").querySelectorAll("button").forEach(b=>b.onclick=()=>fin(b.dataset.grammar));if(resume&&lastAnswer!==null)paintAnswer(lastAnswer===g.answer,lastAnswer);return}
  if(m===3){$("qw").textContent="🎧 Ук жана танда";$("qsp").classList.remove("hid");say(pw.ru)}
  else{$("qw").textContent=m===0?sf(pw):pw.ky+(pw.pos?" · "+pw.pos:"");$("qsp").classList.toggle("hid",m!==0)}
  if(m===2){
@@ -245,19 +259,21 @@ function q(resume=false){if(!resume){lastAnswer=null;optionIds=[]}
  $("an").querySelectorAll("button").forEach(b=>b.onclick=()=>fin(b.dataset.i,b));if(resume&&lastAnswer!==null)paintAnswer(lastAnswer===pw.id,lastAnswer)
 }
 function writeOK(v,w){return exact(v)===exact(w.ru)}
+function recordMode(m,ok){const t=S.modeStats[m];if(t){t.total++;if(ok)t.correct++}}
+function finishGrammar(v){const g=grammarById.get(pw.id);if(!g||!g.options.includes(v))return;const id=pw.id,ok=v===g.answer,prevRank=rankFor(S.xp)[0];lastAnswer=v;const rec=S.grammarStats[id]||{total:0,correct:0,needs:0,last:0};rec.total++;rec.last=Date.now();S.answers++;recordMode(7,ok);if(ok){sc++;S.correct++;rec.correct++;rec.needs=Math.max(0,rec.needs-1);if(!((S.earned[id]||0)&32)){S.earned[id]=(S.earned[id]||0)|32;S.xp+=5;quizXP+=5}}else{rec.needs=2;if(!missed.some(w=>w.id===id))missed.push(pw)}S.grammarStats[id]=rec;bump();logHist(1);snapshot();save();if(rankFor(S.xp)[0]!==prevRank)announceRank(rankFor(S.xp)[0]);paintAnswer(ok,v)}
 function fin(v,b){
- if(done||!pw||storageBlocked)return;const m=questionMode();if(m===2&&!String(v).trim())return;if(m!==2&&!optionIds.includes(String(v)))return;const ok=m===2?writeOK(v,pw):v===pw.id;lastAnswer=String(v);if(ok)sc++;else if(!missed.some(x=>x.id===pw.id))missed.push(pw);
- const id=pw.id,wasRetry=S.retry.includes(id),prevRank=rankFor(S.xp)[0],old=S.cards[id],due=!old||old.d<=Date.now();S.answers++;
+ if(done||!pw||storageBlocked)return;const m=questionMode();if(m===7){finishGrammar(v);return}if(m===2&&!String(v).trim())return;if(m!==2&&!optionIds.includes(String(v)))return;const ok=m===2?writeOK(v,pw):v===pw.id;lastAnswer=String(v);if(ok)sc++;else if(!missed.some(x=>x.id===pw.id))missed.push(pw);
+ const id=pw.id,wasRetry=S.retry.includes(id),prevRank=rankFor(S.xp)[0],old=S.cards[id],due=!old||old.d<=Date.now();S.answers++;recordMode(m,ok);
  if(ok){S.correct++;S.skills[id]=(S.skills[id]||0)|(1<<m);if(wasRetry){S.retry=S.retry.filter(x=>x!==id);if(S.retryHits[id])delete S.retryHits[id];else{S.retryHits[id]=1;S.retry.push(id)}}if(S.nt.d!==today()){S.nt={d:today(),n:0};S.dailyCorrect=[]}if((S.notebook[today()]||[]).includes(id)&&!S.dailyCorrect.includes(id)){S.dailyCorrect.push(id);S.nt.n=S.dailyCorrect.length}}
  else{S.retry=S.retry.filter(x=>x!==id);S.retry.push(id);delete S.retryHits[id];S.manual=S.manual.filter(x=>x!==id);S.skills[id]=(S.skills[id]||0)&~(1<<m)}
  grade(id,ok,m===2);if(ok){let flags=S.earned[id]||0,gain=0;const reward=(bit,n)=>{if(!(flags&bit)){flags|=bit;gain+=n}};if(!S.manual.includes(id)){reward(1,5);if(m===2)reward(2,10);if(wasRetry&&!S.retry.includes(id))reward(4,10);if(due&&old&&old.b>=1)reward(8,5);if(S.cards[id]?.b>=3)reward(16,20)}if(flags)S.earned[id]=flags;S.xp+=gain;quizXP+=gain}
  snapshot();save();if(rankFor(S.xp)[0]!==prevRank)announceRank(rankFor(S.xp)[0]);paintAnswer(ok,lastAnswer);if(m!==3)say(pw.ru)
 }
-function paintAnswer(ok,v){done=true;const m=questionMode();$("quizProgress").value=(pi+1)/PQ.length*100;$("qs").textContent="Туура: "+sc;$("qs").style.setProperty("--p",(sc/PQ.length*100)+"%");$("qp").style.setProperty("--p",((pi+1)/PQ.length*100)+"%");if(m===2){$("ti").disabled=true;$("tc").disabled=true;$("fb").textContent=ok?"Туура!":"Туура жооп: "+sf(pw)}else{$("an").querySelectorAll("button").forEach(x=>{x.disabled=true;if(x.dataset.i===pw.id)x.classList.add("c");else if(!ok&&x.dataset.i===v)x.classList.add("x")});$("fb").textContent=ok?"Туура!":"Туура жооп: "+(m===1?sf(pw):pw.ky)}}
+function paintAnswer(ok,v){done=true;const m=questionMode();$("quizProgress").value=(pi+1)/PQ.length*100;$("qs").textContent="Туура: "+sc;$("qs").style.setProperty("--p",(sc/PQ.length*100)+"%");$("qp").style.setProperty("--p",((pi+1)/PQ.length*100)+"%");if(m===7){const g=grammarById.get(pw.id);$("an").querySelectorAll("button").forEach(x=>{x.disabled=true;if(x.dataset.grammar===g.answer)x.classList.add("c");else if(!ok&&x.dataset.grammar===v)x.classList.add("x")});$("fb").textContent=(ok?"Туура! ":"Туура жооп: "+g.answer+". ")+g.explanation;$("qw").textContent=g.sentence.replace("___",g.answer);$("qsp").classList.remove("hid");return}if(m===2){$("ti").disabled=true;$("tc").disabled=true;$("fb").textContent=ok?"Туура!":"Туура жооп: "+sf(pw)}else{$("an").querySelectorAll("button").forEach(x=>{x.disabled=true;if(x.dataset.i===pw.id)x.classList.add("c");else if(!ok&&x.dataset.i===v)x.classList.add("x")});$("fb").textContent=ok?"Туура!":"Туура жооп: "+(m===1?sf(pw):pw.ky)}}
 $("nq").onclick=()=>{if(!done||storageBlocked){$("fb").textContent="Адегенде жооп бер же сактоо маселесин чеч.";return}pi++;q();snapshot();save()};
 $("rs").onclick=()=>startP();$("rsmiss").onclick=()=>startP([...missed]);
-$("mode").onchange=()=>$("stdOpts").classList.toggle("hid",+$("mode").value===4);$("quizSettings").onclick=()=>{const el=$("quizOptions");el.hidden=!el.hidden;$("quizSettings").setAttribute("aria-expanded",String(!el.hidden))};$("applyQuiz").onclick=()=>{if(S.session&&!confirm("Учурдагы тестти алмаштырасыңбы?"))return;S.quizSize=+$("quizSize").value;startP()};$("exitQuiz").onclick=()=>document.querySelector('[data-p="daily"]').click();
-$("qsp").onclick=()=>pw&&say(pw.ru);
+$("mode").onchange=syncQuizFilters;$("quizSettings").onclick=()=>{const el=$("quizOptions");el.hidden=!el.hidden;$("quizSettings").setAttribute("aria-expanded",String(!el.hidden))};$("applyQuiz").onclick=()=>{if(S.session&&!confirm("Учурдагы тестти алмаштырасыңбы?"))return;S.quizSize=+$("quizSize").value;startP()};$("exitQuiz").onclick=()=>document.querySelector('[data-p="daily"]').click();
+$("qsp").onclick=()=>{if(pw){if(questionMode()===7){const g=grammarById.get(pw.id);if(done&&g)say(g.sentence.replace("___",g.answer))}else say(pw.ru)}};
 
 /* 60s blitz mode (isolated from SRS & daily goal) */
 let bTimer=null,bSec=60,bScore=0,bDeck=[],bCur=null,bActive=false,bLocked=false;
@@ -334,8 +350,17 @@ $("bKind").onchange=prepBlitz;
 $("bsp").onclick=()=>bCur&&say(bCur.ru);
 
 /* weekly stats & difficult words */
+function renderSkills(){
+ const rows=SKILL_MODES.map(([m,label])=>{const t=S.modeStats[m],pct=t.total?Math.round(100*t.correct/t.total):null;return {m,label,...t,pct}});
+ $("skillStats").innerHTML=rows.map(t=>'<div class="skill-row"><div class="skill-label"><span>'+esc(t.label)+'</span><b>'+(t.pct===null?'—':t.pct+'%')+'</b></div>'+(t.pct===null?'<div class="m sm">Маалымат жок</div>':'<progress max="100" value="'+t.pct+'" aria-label="'+esc(t.label)+'"></progress><div class="m sm">'+t.correct+' / '+t.total+' туура'+(t.total<5?' · маалымат аз':'')+'</div>')+'</div>').join('');
+ const ready=rows.filter(t=>t.total>=5).sort((a,b)=>a.pct-b.pct),weak=ready[0];
+ $("skillAdvice").textContent=!weak?'Сунуш үчүн бир режимде кеминде 5 жооп бер.':weak.pct<80?'Көбүрөөк машыгуу сунушталат: '+weak.label+'.':'Текшерилген көндүмдөр жакшы. Азыраак машыккан режимдерди да колдон.';
+ const recs=Object.entries(S.grammarStats),pending=recs.filter(([,v])=>v.needs).length;
+ const top=recs.filter(([,v])=>v.total>v.correct).sort((a,b)=>(b[1].total-b[1].correct)-(a[1].total-a[1].correct)).slice(0,5);$("grammarErrors").hidden=!top.length;$("grammarErrorList").innerHTML=top.map(([id,v])=>'<p class="sm">'+esc(grammarById.get(id).sentence)+' · '+(v.total-v.correct)+' ката'+(v.needs?' · кайталоо керек':'')+'</p>').join("");
+ $("grammarSummary").textContent='Грамматика: '+recs.length+' / '+GDATA.length+' тапшырма сыналды · '+pending+' кайталоо керек.';
+}
 function renderAnalytics(){
- renderProfile();const days=[];
+ renderProfile();renderSkills();const days=[];
  for(let i=6;i>=0;i--){const d=locDay(-i);days.push({d,lbl:d.slice(5),v:S.hist[d]||0})}
  const mx=Math.max(1,...days.map(x=>x.v));
  $("wkChart").innerHTML=days.map(x=>{

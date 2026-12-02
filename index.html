@@ -2,8 +2,8 @@
 <html lang="ky"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Орус тилин кыргызча үйрөнүү: сөздүк, практика жана кайталоо."><link rel="icon" href="./icon-192.png"><meta name="theme-color" content="#14213d">
-<title>Орусча үйрөнөм — v12.6.1.2</title>
-<link rel="stylesheet" href="./style.css?v=12.6.1.2"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"></head><body>
+<title>Орусча үйрөнөм — v12.6.2</title>
+<link rel="stylesheet" href="./style.css?v=12.6.2"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"></head><body>
 <header>
 <div class="w">
   <div class="htop">
@@ -55,13 +55,14 @@
 <option value="1">Кыргызча → орусча (тандоо)</option>
 <option value="2">Кыргызча → орусча (жазуу)</option>
 <option value="3">Угуу боюнча (аудио → тандоо)</option>
+<option value="7">Сүйлөмдү толукта (грамматика)</option>
 <option value="4">Сандарды угуп жазуу (цифра)</option>
 <option value="5">⚡ 60 секундалык оюн (өзүнчө эсеп)</option>
 </select>
 <label class="m sm">Суроолордун саны<select id="quizSize"><option>10</option><option>20</option><option>30</option><option>50</option></select></label><div id="stdOpts">
 <div class="daily-controls"><label>Тема<select id="ptopic"></select></label><label>Сөз түркүмү<select id="pracPos"></select></label></div>
 <div class="opt-row">
-<label><input type="checkbox" id="dueOnly"> Кайталоо керек болгон сөздөр гана</label>
+<label><input type="checkbox" id="dueOnly"> <span id="dueLabel">Кайталоо керек болгон сөздөр гана</span></label>
 <label><input type="checkbox" id="starOnlyPrac"> ⭐ Кыйын сөздөр гана</label>
 </div>
 </div>
@@ -100,7 +101,7 @@
 <div class="row quiz-count"><span id="qp"></span><span id="qs"></span></div><progress id="quizProgress" max="100" value="0" aria-label="Тесттин прогресси"></progress>
 <div class="card" style="min-height:120px">
 <div class="emo hid" id="qemo"></div>
-<div class="big" id="qw"></div>
+<div class="big" id="qw"></div><p class="m sm" id="grammarHint" hidden></p>
 <button class="btn n" id="qsp" style="margin-top:8px">🔊 Угуу</button>
 </div>
 <div id="an"></div><p id="fb" class="m"></p>
@@ -112,7 +113,7 @@
 </div>
 </div>
 
-</section><section id="profile" class="pg p hid"><div class="section-head"><h2>Профиль</h2><button id="profileBack" class="btn n sm">Артка</button></div><div id="rankCard"></div><div id="profileStats" class="profile-grid"></div><h3>Жетишкендиктер</h3><div id="achievements" class="profile-grid"></div><h3>Апталык статистика</h3>
+</section><section id="profile" class="pg p hid"><div class="section-head"><h2>Профиль</h2><button id="profileBack" class="btn n sm">Артка</button></div><div id="rankCard"></div><div id="profileStats" class="profile-grid"></div><h3>Көндүмдөр боюнча анализ</h3><p class="m sm">Бул версиядан баштап берилген жооптор. Мурунку жалпы статистика сакталат.</p><div id="skillStats" class="skill-stats"></div><p id="skillAdvice" class="m sm" aria-live="polite"></p><p id="grammarSummary" class="m sm"></p><details id="grammarErrors" hidden><summary>Грамматикадагы көп кеткен каталар</summary><div id="grammarErrorList"></div></details><h3>Жетишкендиктер</h3><div id="achievements" class="profile-grid"></div><h3>Апталык статистика</h3>
 <p class="m sm">Соңку 7 күндөгү машыгуу активдүүлүгү жана эң көп ката кеткен сөздөр:</p>
 <div class="wk-bars" id="wkChart"></div>
 <div id="errBox" class="miss-box" style="margin-top:10px"></div>
@@ -150,7 +151,7 @@
 </div>
 <button class="btn n sm" id="restoreBackup">Автоматтык көчүрмөнү калыбына келтирүү</button><p id="bkMsg" class="m sm"></p>
 </section>
-<div id="storageWarning" role="alert" hidden><span id="storageText"></span><div class="row"><button class="btn n sm" id="emergencyExport">JSON экспорт</button><button class="btn n sm" id="storageReload">Кайра ачуу</button></div></div><p class="m sm" style="text-align:center">Прогресс ушул түзмөктө сакталат · v12.6.1.2</p>
+<div id="storageWarning" role="alert" hidden><span id="storageText"></span><div class="row"><button class="btn n sm" id="emergencyExport">JSON экспорт</button><button class="btn n sm" id="storageReload">Кайра ачуу</button></div></div><p class="m sm" style="text-align:center">Прогресс ушул түзмөктө сакталат · v12.6.2</p>
 </main>
-<script src="./app.js?v=12.6.1.2"></script>
-<script src="./pwa.js?v=12.6.1.2"></script></body></html>
+<script src="./app.js?v=12.6.2"></script>
+<script src="./pwa.js?v=12.6.2"></script></body></html>
