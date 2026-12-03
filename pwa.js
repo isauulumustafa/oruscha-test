@@ -1,11 +1,30 @@
-(function(){try{
-const status=document.getElementById('pwaStatus'),install=document.getElementById('pwaInstall'),update=document.getElementById('pwaUpdate');let prompt=null,ready=false,reg=null,hadController=!!navigator.serviceWorker?.controller;
-function show(){status.textContent=ready?(navigator.onLine?'✓ Интернетсиз колдонууга даяр':'✓ Интернетсиз режим'):'Интернетсиз режим азырынча даяр эмес'}
-async function verify(){try{const scope=new URL('./',location.href).href;const c=await caches.open('oruscha-offline:'+scope+':v12.6.5-1');const files=['index.html','words.json?v=12.6.5','phrases.json?v=12.6.5','grammar.json?v=12.6.5','app.js?v=12.6.5','pwa.js?v=12.6.5','style.css?v=12.6.5','manifest.webmanifest','icon-192.png','icon-512.png'];ready=!!navigator.serviceWorker.controller&&(await Promise.all(files.map(f=>c.match(new URL(f,scope).href)))).every(Boolean)}catch(_){ready=false}show()}
-window.addEventListener('online',()=>{verify();reg?.update().catch(()=>{})});window.addEventListener('offline',show);
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();prompt=e;install.hidden=false});install.onclick=async()=>{if(prompt){const p=prompt;prompt=null;install.hidden=true;await p.prompt()}};window.addEventListener('appinstalled',()=>{install.hidden=true;prompt=null});
-if(!('serviceWorker'in navigator)||!isSecureContext){show();return}
-navigator.serviceWorker.addEventListener('controllerchange',()=>{verify();if(hadController){update.hidden=false;update.textContent='Жаңы версия · ачуу';update.onclick=()=>location.reload()}hadController=true});
-update.onclick=()=>location.reload();navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(async r=>{reg=r;await navigator.serviceWorker.ready;await verify();r.addEventListener('updatefound',()=>{const worker=r.installing;worker?.addEventListener('statechange',()=>{if(worker.state==='installed'&&hadController){update.hidden=false;update.textContent='Жаңы версия · ачуу'}})});r.update().catch(()=>{})}).catch(e=>{console.warn(e);show()});
-setInterval(()=>{if(navigator.onLine)reg?.update().catch(()=>{})},300000);show();
-}catch(e){console.warn('PWA',e)}})();
+'use strict';
+(() => {
+ const service=navigator.serviceWorker, status=document.getElementById('pwaStatus');
+ const install=document.getElementById('pwaInstall'), update=document.getElementById('pwaUpdate');
+ let prompt=null,reg=null,ready=false,sequence=0,controlled=!!service?.controller;
+ function show(){status.textContent=ready?(navigator.onLine?'✓ Интернетсиз колдонууга даяр':'✓ Интернетсиз режим'):'Интернетсиз режим азырынча даяр эмес'}
+ async function verify(){
+   const current=++sequence,worker=service?.controller;
+   if(!worker){ready=false;show();return}
+   const channel=new MessageChannel();
+   const ok=await new Promise(resolve=>{
+     const timeout=setTimeout(()=>resolve(false),25000);
+     channel.port1.onmessage=e=>{clearTimeout(timeout);resolve(e.data?.ok&&e.data?.version==='12.7.0')};
+     try{worker.postMessage({type:'verify'},[channel.port2])}catch{clearTimeout(timeout);resolve(false)}
+   });
+   channel.port1.close();if(current===sequence){ready=!!ok;show()}
+ }
+ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();prompt=e;install.hidden=false});
+ install.onclick=async()=>{if(prompt){const p=prompt;prompt=null;install.hidden=true;await p.prompt()}};
+ window.addEventListener('appinstalled',()=>{install.hidden=true;prompt=null});
+ show();if(!service||!isSecureContext)return;
+ update.onclick=()=>location.reload();
+ service.addEventListener('controllerchange',()=>{if(controlled){update.hidden=false;update.textContent='Жаңы версия · кайра ачуу'}controlled=true;verify()});
+ window.addEventListener('online',()=>{verify();reg?.update().catch(()=>{})});
+ window.addEventListener('offline',verify);
+ service.register('./sw.js',{updateViaCache:'none'}).then(async r=>{
+   reg=r;await service.ready;await verify();
+   setInterval(()=>{if(navigator.onLine)r.update().catch(()=>{})},300000);
+ }).catch(()=>{ready=false;show()});
+})();

@@ -1,0 +1,6 @@
+'use strict';
+const ReleaseData = {
+  "words": "6f562d6992224cf489b9a3f119bd995a321535a9c7d92f50590ccbd16758a3b4",
+  "phrases": "786a2ea4fe1bb867d57ca80cb5b517087bef348b2738f58988c4a460e314e482",
+  "grammar": "2e377c5e6d9a9945b34bdad9f1e6650d028dc852cc17515350800b5da6acd939"
+};

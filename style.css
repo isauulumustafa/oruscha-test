@@ -166,3 +166,6 @@ main{max-width:1100px;margin:24px auto;padding:0 20px 36px}.st{gap:12px}.s{paddi
 
 /* Grammar & per-skill analytics */
 #quizBox .sentence-question{font-size:clamp(20px,5.2vw,30px);overflow-wrap:anywhere}#grammarHint{margin:8px 0 0;line-height:1.4}#grammarHint[hidden]{display:none}.skill-stats{display:grid;gap:12px;border:1px solid var(--line);border-radius:12px;padding:13px;background:var(--bg)}.skill-row{display:grid;gap:5px}.skill-label{display:flex;justify-content:space-between;gap:8px;font-size:14px}.skill-label b{white-space:nowrap}.skill-row progress{height:7px}.skill-row .sm{font-size:12px}#skillAdvice{margin:10px 0 4px}#grammarSummary{margin:4px 0 16px}
+#copyFallback:not([hidden]){display:block;width:100%;min-height:7rem;user-select:text;font:inherit}
+:focus-visible{outline:3px solid #507bdf;outline-offset:2px}
+@media(pointer:coarse){.word-row button,.hchip,.daily-actions button,.ans{min-height:44px}}

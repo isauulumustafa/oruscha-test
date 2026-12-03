@@ -2,8 +2,8 @@
 <html lang="ky"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Орус тилин кыргызча үйрөнүү: сөздүк, практика жана кайталоо."><link rel="icon" href="./icon-192.png"><meta name="theme-color" content="#14213d">
-<title>Орусча үйрөнөм — v12.6.5</title>
-<link rel="stylesheet" href="./style.css?v=12.6.5"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"></head><body>
+<title>Орусча үйрөнөм — v12.7.0</title>
+<link rel="stylesheet" href="./style.css?v=12.7.0" integrity="sha256-ketEoouuziC12iAxgepFPTAzR6i/y6c8LEeZUgaYGho="><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"></head><body>
 <header>
 <div class="w">
   <div class="htop">
@@ -41,7 +41,7 @@
 <details id="dailySettingsPanel"><summary class="sr-only">Тизме жөндөөлөрү</summary><div class="daily-controls"><label>Сөздөрдүн саны<select id="dailySize"><option>10</option><option selected>20</option><option>30</option><option>50</option></select></label><label>Тема<select id="dailyCat"></select></label><label>Деңгээл<select id="dailyLv"><option value="">Баары</option><option>A1</option><option>A2</option><option>B1</option></select></label><label>Сөз түркүмү<select id="dailyPos"></select></label></div><p class="m sm">Саны бүгүнкү тизмеге дароо колдонулат. Тема, деңгээл жана сөз түркүмү жаңы кошулуучу сөздөргө колдонулат. Архив өзгөрбөйт.</p><button class="btn n sm" id="dailySettingsDone">Даяр</button></details>
 <div class="compact-line"><p class="m sm" id="dailyInfo" role="status"></p><button class="btn sm" id="dailyCreate">Тизме түзүү</button></div>
 <div class="daily-table"><table><thead><tr><th>№</th><th>Орусча</th><th>Кыргызча</th><th><span class="sr-only">Угуу</span></th></tr></thead><tbody id="dailyRows"></tbody></table></div><div id="dailyPager" class="pager"></div>
-<div class="row daily-actions"><button class="btn n" id="dailyHide">Котормону жашыруу</button><button class="btn n" id="dailyCopy">Көчүрүү</button><button class="btn" id="dailyQuiz">Ушул сөздөр боюнча тест</button></div><p class="m sm" id="dailyMsg" role="status"></p><button class="btn n sm" id="dailyUndo" hidden>↶ Артка кайтаруу</button><p class="m sm" id="swipeHint">Билген сөздү солго сүрүп, «Билем» бас. Же сөздү басып, карточкасынан алмаштыр. Клавиатура: Shift+←.</p>
+<div class="row daily-actions"><button class="btn n" id="dailyHide">Котормону жашыруу</button><button class="btn n" id="dailyCopy">Көчүрүү</button><button class="btn" id="dailyQuiz">Ушул сөздөр боюнча тест</button></div><textarea id="copyFallback" aria-label="Көчүрүлө турган текст" readonly hidden></textarea><p class="m sm" id="dailyMsg" role="status"></p><button class="btn n sm" id="dailyUndo" hidden>↶ Артка кайтаруу</button><p class="m sm" id="swipeHint">Билген сөздү солго сүрүп, «Билем» бас. Же сөздү басып, карточкасынан алмаштыр. Клавиатура: Shift+←.</p>
 </section>
 <section id="learn" class="pg p hid"><div class="section-head"><h2>Кайталоо</h2></div>
 <div class="review-grid" id="reviewGroups"></div>
@@ -74,7 +74,7 @@
 <div class="card" style="min-height:110px"><div class="big" id="nw">🎧</div><button class="btn n" id="nsp" style="margin-top:8px">🔊 Угуу</button></div>
 <input id="ni" aria-label="Санды жазуу" inputmode="numeric" autocomplete="off" placeholder="Цифра менен жаз…">
 <div class="row" style="margin-top:8px"><button class="btn" id="nck">Текшерүү</button><button class="btn n" id="nnx">Кийинки →</button></div>
-<p id="nfb" class="m"></p>
+<p aria-live="polite" id="nfb" class="m"></p>
 </div>
 
 <div id="blitzBox" class="hid">
@@ -104,7 +104,7 @@
 <div class="big" id="qw"></div><p class="m sm" id="grammarHint" hidden></p>
 <button class="btn n" id="qsp" style="margin-top:8px">🔊 Угуу</button>
 </div>
-<div id="an"></div><p id="fb" class="m"></p>
+<div id="an"></div><p aria-live="polite" id="fb" class="m"></p>
 <div id="missWrap" class="miss-box hid"></div>
 <div class="row" style="margin-top:10px">
 <button class="btn" id="nq">Кийинки →</button>
@@ -151,7 +151,14 @@
 </div>
 <button class="btn n sm" id="restoreBackup">Автоматтык көчүрмөнү калыбына келтирүү</button><p id="bkMsg" class="m sm"></p>
 </section>
-<div id="storageWarning" role="alert" hidden><span id="storageText"></span><div class="row"><button class="btn n sm" id="emergencyExport">JSON экспорт</button><button class="btn n sm" id="storageReload">Кайра ачуу</button></div></div><p class="m sm" style="text-align:center">Прогресс ушул түзмөктө сакталат · v12.6.5</p>
+<div id="storageWarning" role="alert" hidden><span id="storageText"></span><div class="row"><button class="btn n sm" id="emergencyExport">JSON экспорт</button><button class="btn n sm" id="ackLegacy" hidden>Эски өзгөрүүлөрдү резервге сактоо</button><button class="btn n sm" id="startClean" hidden>Түп нусканы сактап, бош профиль ачуу</button><button class="btn n sm" id="storageReload">Кайра ачуу</button></div></div><p class="m sm" style="text-align:center">Прогресс ушул түзмөктө сакталат · v12.7.0</p>
 </main>
-<script src="./app.js?v=12.6.5"></script>
-<script src="./pwa.js?v=12.6.5"></script></body></html>
+<script src="./release-data.js?v=12.7.0" integrity="sha256-IKZFJEnHbRwsxEsatXnnmShLbz0Y8rwXMOwmJ1OPIVY="></script>
+<script src="./storage.js?v=12.7.0" integrity="sha256-Hp+MTwQDgrsQLdonBWv+M/sqOb78nSD8MBrDPkFErbs="></script>
+<script src="./dictionary.js?v=12.7.0" integrity="sha256-ZHkmPDkZLOmHoohPfVtcPVOOUCOSz6ftCmokJKsCgGM="></script>
+<script src="./profile.js?v=12.7.0" integrity="sha256-FlVbYMAihczUk2ev2leIKwTgvMY7qEYqlMK28XxwzR4="></script>
+<script src="./learning.js?v=12.7.0" integrity="sha256-cy8RNya5ci5aXDY1nqIWNNxUZIudGe6CRJPsaAVzurQ="></script>
+<script src="./practice.js?v=12.7.0" integrity="sha256-Rx9ZaxwbRbG64D29bXAn1hC/op1shL4ilr0KIrmHe8M="></script>
+<script src="./audio.js?v=12.7.0" integrity="sha256-oT1fyuzysFg0kzHI5yHsl7jpawB+ZiHskwbG/iQegVM="></script>
+<script src="./app.js?v=12.7.0" integrity="sha256-pTvcs7dTBwTYElj4Yjgp1MW6IiC3//kuOy2ZwC13Xxs="></script>
+<script src="./pwa.js?v=12.7.0" integrity="sha256-ZkBqjD7KMJzWZku7ysBPNvnRtjpT6ycxLbPpuKi+KRY="></script></body></html>
