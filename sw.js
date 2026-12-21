@@ -1,25 +1,32 @@
 'use strict';
-const VERSION='12.7.0';
+const VERSION='13.0.0';
 const ROOT=self.registration.scope, PREFIX='oruscha-offline:'+ROOT+':';
-const CACHE=PREFIX+'v'+VERSION+'-d8f521082120';
+const CACHE=PREFIX+'v'+VERSION+'-342a2b2f62b5';
 const HASHES={
-  "app.js?v=12.7.0": "a53bdcb3b7530704d81258f8623829d4c5ba2220b7fff92e3b2d99c02d775f1b",
-  "audio.js?v=12.7.0": "a13d5fcaecf2b058349331c8e721ec97b8e96b007e6621ec9306c6fe241e8153",
-  "dictionary.js?v=12.7.0": "6479263c39192ce987a2884f7d5b5c3d538e502392cfa7ed0a6a2424ab028063",
-  "grammar.json?v=12.7.0": "2e377c5e6d9a9945b34bdad9f1e6650d028dc852cc17515350800b5da6acd939",
+  "app.js?v=13.0.0": "b22d63f01df969b501f6d1956df1c1fa2118f77bbd206fde664bd098590e2ec2",
+  "audio.js?v=13.0.0": "a13d5fcaecf2b058349331c8e721ec97b8e96b007e6621ec9306c6fe241e8153",
+  "de-grammar.json?v=13.0.0": "0372ef9ae48b4bf8b45a0274981a755abbb83f6a0ce6987f9296144236c91b38",
+  "de-phrases.json?v=13.0.0": "fd70959b9592672f4e5c24d809ec5c456b50becefb9a3a88fb4c37404948e7ea",
+  "de-words.json?v=13.0.0": "1d55ef36714e6204e0cce7059d2ee97ab86e59d62299737e9391a6d9cd533dd6",
+  "dictionary.js?v=13.0.0": "d62d4fc95f339cd10854a3f12903f375af04f939360b89a6764085fc12ff2b40",
+  "en-grammar.json?v=13.0.0": "1e526e84b4847c97f112b22633f7c772c08254f89412c86f3af6c506e8908202",
+  "en-phrases.json?v=13.0.0": "0b341cf47bbdc37be9bf090beec8a8e28673bcc6eee12e1ebb3677a55edd7021",
+  "en-words.json?v=13.0.0": "89b760c7b5ec83d3d2f1976292f1fc077957bb03e78c497b508af19687d1964d",
+  "grammar.json?v=13.0.0": "2e377c5e6d9a9945b34bdad9f1e6650d028dc852cc17515350800b5da6acd939",
   "icon-192.png": "25ac2f5a65ab6db9becfe28b766cc8f400217fbfeb5e789dbaee8fb3c8537af1",
   "icon-512.png": "0664f32c3b420723ba3ac13c8b11c65371e8bd85a960217b21bd183bbf034b48",
-  "index.html": "d31f9fcb0ffd40f9279f2b87db52f1603aad821acf7206f13ca70b0ae11bde10",
-  "learning.js?v=12.7.0": "732f113726b9722e5a5c36359ea21634dc54648b9d19ee824493ec680573bab4",
-  "manifest.webmanifest": "f2592b75d655d7b1b2c8f620ddddca14dbea7ea07aaa11aa16537ff80018f70e",
-  "phrases.json?v=12.7.0": "786a2ea4fe1bb867d57ca80cb5b517087bef348b2738f58988c4a460e314e482",
-  "practice.js?v=12.7.0": "471f596b1c1b45b1bae03dbd6d7027d610bfa29d6c84be2296bd0a22b9877bc3",
-  "profile.js?v=12.7.0": "16555b60c02285ccd49367afda57882b04e0bcc63ba8462a94c2b6f17c70cd1e",
-  "pwa.js?v=12.7.0": "66406a8c3eca309cd6664bbbcac04f36f9d1b63a53eb27312db3e9b8a8be2916",
-  "release-data.js?v=12.7.0": "20a6452449c76d1c2cc44b1ab579e799284b6f3d18f2bc1730ec2627538f2156",
-  "storage.js?v=12.7.0": "1e9f8c4f040382bb102dda27056bfe33fb2a39befc9d20fc301ac33e4144adbb",
-  "style.css?v=12.7.0": "91eb44a28baece20b5da203181ea453d303347a8bfcba73c2c47995206981a1a",
-  "words.json?v=12.7.0": "6f562d6992224cf489b9a3f119bd995a321535a9c7d92f50590ccbd16758a3b4"
+  "index.html": "342a2b2f62b5725f317baa7e8d49c65c8f80960837c42194dfebbf31a6bc065b",
+  "languages.js?v=13.0.0": "15d3816c96a7f71e107bb400d50e316b715681e3d8b73cc7833bfdc4e11e6aaf",
+  "learning.js?v=13.0.0": "732f113726b9722e5a5c36359ea21634dc54648b9d19ee824493ec680573bab4",
+  "manifest.webmanifest": "0c8c3196d500196b339b4bacbdcc88a74003e3eba2254b6a199aa64bdc65ae72",
+  "phrases.json?v=13.0.0": "786a2ea4fe1bb867d57ca80cb5b517087bef348b2738f58988c4a460e314e482",
+  "practice.js?v=13.0.0": "471f596b1c1b45b1bae03dbd6d7027d610bfa29d6c84be2296bd0a22b9877bc3",
+  "profile.js?v=13.0.0": "d3c0ed774047a9c3391662559c0c7cf7f0466ed2f8d36f55ab8755694633fe13",
+  "pwa.js?v=13.0.0": "df130fb9a5acb00769c6376e62161a49a6da00ab53a93d392853c50b921ae18d",
+  "release-data.js?v=13.0.0": "e0eb5da950b33d923d43e6057bce46334a6fc95d50e52f04d32370f8f148b639",
+  "storage.js?v=13.0.0": "089308080fc5214bf164a637402305769e6b2ac76873fa1460461ce6fef046d9",
+  "style.css?v=13.0.0": "2f959ad9296bc7cfe3d007d8884fb34807af965044956960cf8a68ec830ea413",
+  "words.json?v=13.0.0": "6f562d6992224cf489b9a3f119bd995a321535a9c7d92f50590ccbd16758a3b4"
 };
 const assets=new Map(Object.entries(HASHES).map(([name,hash])=>[new URL(name,ROOT).href,hash]));
 const home=new URL('index.html',ROOT).href;

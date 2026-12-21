@@ -169,3 +169,16 @@ main{max-width:1100px;margin:24px auto;padding:0 20px 36px}.st{gap:12px}.s{paddi
 #copyFallback:not([hidden]){display:block;width:100%;min-height:7rem;user-select:text;font:inherit}
 :focus-visible{outline:3px solid #507bdf;outline-offset:2px}
 @media(pointer:coarse){.word-row button,.hchip,.daily-actions button,.ans{min-height:44px}}
+
+.courses{display:flex;gap:5px;padding:4px;border:1px solid #ffffff30;background:#06122945;border-radius:16px;margin:5px auto 9px}
+.courses button{display:flex;flex:1;min-width:0;align-items:center;justify-content:center;gap:7px;background:transparent;color:white;border:0;border-radius:12px;min-height:43px;font:600 15px system-ui;cursor:pointer;padding:4px}
+.courses button span{font-size:11px;font-weight:800;letter-spacing:.05em;opacity:.8}
+.courses button[aria-pressed=true]{background:#fff;color:#163465;box-shadow:0 2px 8px #06122938}
+.courses button:focus-visible{outline:3px solid #ffbf4d}
+header .brand-flag{background:#ffffff1a;color:white;font:800 22px system-ui;display:grid;place-items:center;padding:0;border:1px solid #ffffff40;border-radius:15px}
+[data-course=en] header{background:linear-gradient(125deg,#063e49,#087462)}
+[data-course=de] header{background:linear-gradient(125deg,#322557,#6541a0)}
+[data-course=ru] header .brand-flag{background:#ffffff20}
+.word-row>*,.phr b,.ans,#qw,td{overflow-wrap:anywhere}
+@media(max-width:540px){.courses button span{display:none}.courses button{font-size:13px}.brand-copy h1{font-size:clamp(15px,4.5vw,21px)}.htop{gap:5px}.brand{gap:7px}.header-actions .tbtn{padding:5px}header .brand-flag{width:36px;height:36px;font-size:15px;flex-shrink:0}}
+@media(max-width:385px){header .brand-flag{display:none}.courses{gap:2px}.courses button{font-size:12px}}

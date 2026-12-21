@@ -1,7 +1,7 @@
 'use strict';
 const Vocabulary = (() => {
-  const languages = {source:'ru', target:'ky', voice:'ru-RU'};
-  const exact = s => String(s).normalize('NFC').toLowerCase().replace(/́/g,'').replace(/\s+/g,' ').trim();
+  const languages = {source:Course.lang, target:'ky', voice:Course.voice};
+  const exact = s => String(s).normalize('NFC').replace(/[’‘]/g,"'").toLowerCase().replace(/́/g,'').replace(/\s+/g,' ').trim();
   const searchKey = s => exact(s).replace(/ё/g,'е');
   const idFor = s => 'w-'+Array.from(exact(s),c=>c.codePointAt(0).toString(16)).join('-');
   function availableId(text,used) {
@@ -36,7 +36,7 @@ const Vocabulary = (() => {
       if(w.senses?.length>1 || w.unscored) continue;
       if(search.get(w.id).terms.every(t=>unambiguous(t,w))) eligible.add(w.id);
     }
-    function answersMatch(value,w){const x=exact(value);return x===exact(w.ru)||(!byRu.has(x)&&!w.strictYo&&exact(w.ru).includes('ё')&&x===exact(w.ru).replace(/ё/g,'е'))||(w.accepted||[]).some(a=>exact(a)===x)}
+    function answersMatch(value,w){const x=exact(value);return (w.article&&x===exact(w.article+" "+w.ru))||x===exact(w.ru)||(!byRu.has(x)&&!w.strictYo&&exact(w.ru).includes('ё')&&x===exact(w.ru).replace(/ё/g,'е'))||(w.accepted||[]).some(a=>exact(a)===x)}
     function choices(w) {
       const out=[w],ru=new Set([searchKey(w.ru)]),terms=new Set(search.get(w.id).terms);
       function take(v){

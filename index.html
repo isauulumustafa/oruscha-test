@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ky"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Орус тилин кыргызча үйрөнүү: сөздүк, практика жана кайталоо."><link rel="icon" href="./icon-192.png"><meta name="theme-color" content="#14213d">
-<title>Орусча үйрөнөм — v12.7.0</title>
-<link rel="stylesheet" href="./style.css?v=12.7.0" integrity="sha256-ketEoouuziC12iAxgepFPTAzR6i/y6c8LEeZUgaYGho="><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"></head><body>
+<meta name="description" content="Орус, англис жана немис тилдерин кыргызча үйрөнүү: сөздүк, практика жана кайталоо."><link rel="icon" href="./icon-192.png"><meta name="theme-color" content="#14213d">
+<title>Орусча үйрөнөм — v13.0.0</title>
+<link rel="stylesheet" href="./style.css?v=13.0.0" integrity="sha256-L5Wa2Slrx8/j0AfYiE+zSAevllBElWlgz4po7IMOpBM="><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"></head><body>
 <header>
 <div class="w">
   <div class="htop">
@@ -17,7 +17,7 @@
     <div class="header-actions"><button class="tbtn" id="profileBtn" aria-label="Профиль">♙ <span id="rankMini">BRONZE</span></button><button class="tbtn" id="thBtn" type="button" title="Караңгы режимге өтүү" aria-label="Теманы алмаштыруу">🌙</button></div>
   </div>
 </div>
-<div class="w pwa-status"><span id="pwaStatus" role="status">Оффлайн режим текшерилүүдө…</span><button id="pwaInstall" class="pwa-install" type="button" hidden>Орнотуу</button><button id="pwaUpdate" class="pwa-install" type="button" hidden>Жаңыртуу</button></div>
+<div class="w courses" role="group" aria-label="Үйрөнүү тили"></div><div class="w pwa-status"><span id="pwaStatus" role="status">Оффлайн режим текшерилүүдө…</span><button id="pwaInstall" class="pwa-install" type="button" hidden>Орнотуу</button><button id="pwaUpdate" class="pwa-install" type="button" hidden>Жаңыртуу</button></div>
 </header>
 <main>
 <section class="st">
@@ -151,14 +151,15 @@
 </div>
 <button class="btn n sm" id="restoreBackup">Автоматтык көчүрмөнү калыбына келтирүү</button><p id="bkMsg" class="m sm"></p>
 </section>
-<div id="storageWarning" role="alert" hidden><span id="storageText"></span><div class="row"><button class="btn n sm" id="emergencyExport">JSON экспорт</button><button class="btn n sm" id="ackLegacy" hidden>Эски өзгөрүүлөрдү резервге сактоо</button><button class="btn n sm" id="startClean" hidden>Түп нусканы сактап, бош профиль ачуу</button><button class="btn n sm" id="storageReload">Кайра ачуу</button></div></div><p class="m sm" style="text-align:center">Прогресс ушул түзмөктө сакталат · v12.7.0</p>
+<div id="storageWarning" role="alert" hidden><span id="storageText"></span><div class="row"><button class="btn n sm" id="emergencyExport">JSON экспорт</button><button class="btn n sm" id="ackLegacy" hidden>Эски өзгөрүүлөрдү резервге сактоо</button><button class="btn n sm" id="startClean" hidden>Түп нусканы сактап, бош профиль ачуу</button><button class="btn n sm" id="storageReload">Кайра ачуу</button></div></div><p class="m sm" style="text-align:center">Прогресс ушул түзмөктө сакталат · v13.0.0</p>
 </main>
-<script src="./release-data.js?v=12.7.0" integrity="sha256-IKZFJEnHbRwsxEsatXnnmShLbz0Y8rwXMOwmJ1OPIVY="></script>
-<script src="./storage.js?v=12.7.0" integrity="sha256-Hp+MTwQDgrsQLdonBWv+M/sqOb78nSD8MBrDPkFErbs="></script>
-<script src="./dictionary.js?v=12.7.0" integrity="sha256-ZHkmPDkZLOmHoohPfVtcPVOOUCOSz6ftCmokJKsCgGM="></script>
-<script src="./profile.js?v=12.7.0" integrity="sha256-FlVbYMAihczUk2ev2leIKwTgvMY7qEYqlMK28XxwzR4="></script>
-<script src="./learning.js?v=12.7.0" integrity="sha256-cy8RNya5ci5aXDY1nqIWNNxUZIudGe6CRJPsaAVzurQ="></script>
-<script src="./practice.js?v=12.7.0" integrity="sha256-Rx9ZaxwbRbG64D29bXAn1hC/op1shL4ilr0KIrmHe8M="></script>
-<script src="./audio.js?v=12.7.0" integrity="sha256-oT1fyuzysFg0kzHI5yHsl7jpawB+ZiHskwbG/iQegVM="></script>
-<script src="./app.js?v=12.7.0" integrity="sha256-pTvcs7dTBwTYElj4Yjgp1MW6IiC3//kuOy2ZwC13Xxs="></script>
-<script src="./pwa.js?v=12.7.0" integrity="sha256-ZkBqjD7KMJzWZku7ysBPNvnRtjpT6ycxLbPpuKi+KRY="></script></body></html>
+<script src="./languages.js?v=13.0.0" integrity="sha256-FdOBbJan9x4Qe7QA1Q4xa3FWgePYtzzHgzv9xOEeaq8="></script>
+<script src="./release-data.js?v=13.0.0" integrity="sha256-4OtdqVCzPZI9Q+YFe85GM0pvyV1Q5S8E0yNw+PFItjk="></script>
+<script src="./storage.js?v=13.0.0" integrity="sha256-CJMICA/FIUvxZKY3QCMFdp5rKsdoc/oUYEYc5v7wRtk="></script>
+<script src="./dictionary.js?v=13.0.0" integrity="sha256-1i1PyV8znNEIVKPxKQPzda8E+Tk2C4mmdkCF/BL/K0A="></script>
+<script src="./profile.js?v=13.0.0" integrity="sha256-08Dtd0BHqcM5FmJVnAx89/BGbtL4029Vq4dVaUYz/hM="></script>
+<script src="./learning.js?v=13.0.0" integrity="sha256-cy8RNya5ci5aXDY1nqIWNNxUZIudGe6CRJPsaAVzurQ="></script>
+<script src="./practice.js?v=13.0.0" integrity="sha256-Rx9ZaxwbRbG64D29bXAn1hC/op1shL4ilr0KIrmHe8M="></script>
+<script src="./audio.js?v=13.0.0" integrity="sha256-oT1fyuzysFg0kzHI5yHsl7jpawB+ZiHskwbG/iQegVM="></script>
+<script src="./app.js?v=13.0.0" integrity="sha256-si1j8B35abUB9tGVbfHB+iEY93u9IG/eZkvQmFkOLsI="></script>
+<script src="./pwa.js?v=13.0.0" integrity="sha256-3xMPuaWssAdpxjduYhYaSabaAKtTqT05KFPFC5Ia4Y0="></script></body></html>

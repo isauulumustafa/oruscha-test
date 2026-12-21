@@ -11,7 +11,7 @@ function cleanState(raw){
  const str=(x,max=500)=>typeof x==="string"?x.slice(0,max):"";
  const date=x=>ProfileStorage.validDay(x)?x:"";
  const custom=[],map=new Map(),used=new Set(builtinIds),seen=new Set();
- LEGACY_WORDS.forEach((ru,i)=>map.set(String(i),legacyId(ru)));
+ if(!Course.prefix)LEGACY_WORDS.forEach((ru,i)=>map.set(String(i),legacyId(ru)));
  for (const w of raw.custom||[]) {
    const ru=w.ru.trim(), ky=w.ky.trim(), name=exact(ru), builtin=builtinByRu.get(name);
    if(seen.has(name))throw Error('Жеке сөз кайталанган: '+ru);

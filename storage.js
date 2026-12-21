@@ -63,7 +63,7 @@ const ProfileStorage = (() => {
     let raw=null, source=key, baseline=null, recovery=false, failedRead=false, conflict=false, data={cards:{}};
     try {
       baseline=db.getItem(key);legacyRaw=db.getItem(legacyBase);
-      for (const k of [key,old,'orus_v12','orus_v7','orus_v6','orus_v4','oruscha_words_v3']) {
+      for (const k of Course.prefix?[key]:[key,old,'orus_v12','orus_v7','orus_v6','orus_v4','oruscha_words_v3']) {
         const value=k===key?baseline:db.getItem(k);
         if (value === null) continue;
         raw=value; source=k;
@@ -107,7 +107,7 @@ const ProfileStorage = (() => {
       raw=baseline=text; source=key; recovery=false;
     }
     function backups() {
-      const keys=[key+':before-restore',key+':before-import',old,old+':before-restore',old+':before-import',old+':before-v12.6.1',old+':before-v12.6','orus_v12','orus_v7','orus_v6','orus_v4'];
+      const keys=Course.prefix?[key+":before-restore",key+":before-import"]:[key+':before-restore',key+':before-import',old,old+':before-restore',old+':before-import',old+':before-v12.6.1',old+':before-v12.6','orus_v12','orus_v7','orus_v6','orus_v4'];
       for(let i=0;i<db.length;i++){
         const item=db.key(i);
         if((item?.startsWith(key+':before-')||item?.startsWith(key+':legacy-branch'))&&!keys.includes(item))keys.unshift(item);
