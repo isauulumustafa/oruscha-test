@@ -20,6 +20,13 @@ const Learning = (() => {
     if(stage===1&&now<deadline)return {stage,deadline};
     return {stage:0,deadline:0};
   }
+  function lessonGrade(previous,ok,now=Date.now()){
+    const intervals=[1,3,7,14,30],v=previous&&Number.isInteger(previous.stage)&&previous.stage>=0&&previous.stage<=5&&Number.isFinite(previous.due)&&previous.due>=0?previous:{stage:0,due:0};
+    if(!ok)return {stage:0,due:now};
+    if(v.due>now)return {stage:v.stage,due:v.due};
+    const stage=Math.min(5,v.stage+1);
+    return {stage,due:midnightAfter(intervals[stage-1],now)};
+  }
   function digits(value){const text=String(value).trim();return /^[0-9]+$/.test(text)?Number(text):null}
-  return {day,grade,correction,digits};
+  return {day,grade,correction,lessonGrade,digits};
 })();

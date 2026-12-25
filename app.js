@@ -3,20 +3,23 @@ try {
 async function load(name){
  name=Course.prefix+name;
  if(typeof EmbeddedData!=='undefined')return EmbeddedData[name];
- const response=await fetch('./'+name+'.json?v=13.1.0');
+ const response=await fetch('./'+name+'.json?v=13.2.0');
  if(!response.ok)throw Error(name+' '+response.status);
  const bytes=await response.arrayBuffer();
  const digest=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes));
  if(Array.from(digest,b=>b.toString(16).padStart(2,'0')).join('')!==ReleaseData[name])throw Error('Invalid release data: '+name);
  return JSON.parse(new TextDecoder().decode(bytes));
 }
-const [ST,PDATA,GDATA]=await Promise.all([load('words'),load('phrases'),load('grammar')]);
+const [ST,PDATA,GDATA,REFDATA]=await Promise.all([load('words'),load('phrases'),load('grammar'),Course.lang==='ru'?load('reference-ru'):Promise.resolve([])]);
 if(!Array.isArray(ST)||!ST.length||new Set(ST.map(w=>w.id)).size!==ST.length||!Array.isArray(PDATA))throw Error('Invalid vocabulary');
 const builtinById=new Map(ST.map(w=>[w.id,w]));
 const grammarById=new Map(GDATA.map(g=>[g.wordId,g]));
 if(!Array.isArray(GDATA)||grammarById.size!==GDATA.length||GDATA.some(g=>!builtinById.has(g.wordId)||typeof g.sentence!=="string"||g.sentence.split("___").length!==2||typeof g.ky!=="string"||typeof g.explanation!=="string"||!Array.isArray(g.options)||g.options.length!==4||new Set(g.options).size!==4||!g.options.includes(g.answer)))throw Error("Invalid grammar data");
 const SKILL_MODES=[[0,Course.title+" → кыргызча"],[1,"Кыргызча → "+Course.title.toLowerCase()],[2,"Өз алдынча жазуу"],[3,"Угуп түшүнүү"],[7,"Грамматика"]];
 const {exact,idFor:stableId,shuffle:shuf,searchKey:nz}=Vocabulary;
+const refKeys=new Set(ST.map(w=>nz(w.ru)));
+if(!Array.isArray(REFDATA)||REFDATA.some(w=>{const k=nz(w.ru);if(!w||typeof w.ru!=="string"||!Array.isArray(w.ky)||!w.ky.length||w.ky.length>3||w.ky.some(v=>typeof v!=="string"||!v.trim())||!["exact","list"].includes(w.kind)||refKeys.has(k))return true;refKeys.add(k);return false}))throw Error("Invalid reference dictionary");
+const referenceIndex=REFDATA.map(w=>({...w,reference:true,rkey:nz(w.ru),kkey:nz(w.ky.join(" "))}));
 const CATMAP={"Күнүмдүк": "Үй жана күнүмдүк жашоо", "Кыска сөздөр": "Үй жана күнүмдүк жашоо", "Жалпы сөздөр": "Үй жана күнүмдүк жашоо", "Үй": "Үй жана күнүмдүк жашоо", "Үй жана буюмдар": "Үй жана күнүмдүк жашоо", "Ашкана": "Үй жана күнүмдүк жашоо", "Этиштер": "Үй жана күнүмдүк жашоо", "Сын атоочтор": "Үй жана күнүмдүк жашоо", "Түстөр": "Үй жана күнүмдүк жашоо", "Көлөм жана салыштыруу": "Үй жана күнүмдүк жашоо", "Кыймыл жана аракет": "Үй жана күнүмдүк жашоо", "Сапат жана абал": "Үй жана күнүмдүк жашоо", "Эмоциялар": "Эмоциялар жана сезимдер", "Адамдар": "Адамдар жана мамилелер", "Үй-бүлө": "Адамдар жана мамилелер", "Сүйлөшүү жана мамиле": "Адамдар жана мамилелер", "Өзгөрүү жана мамиле": "Адамдар жана мамилелер", "Коом жана маалымат": "Адамдар жана мамилелер", "Тамак-аш": "Тамак-аш жана соода", "Дүкөн": "Тамак-аш жана соода", "Соода": "Тамак-аш жана соода", "Кийим": "Кийим жана буюмдар", "Ден соолук": "Ден соолук жана дене", "Дене мүчөсү": "Ден соолук жана дене", "Билим": "Билим жана университет", "Университет": "Билим жана университет", "Тилдер": "Билим жана университет", "Техника": "Техника жана инженерия", "Инженерия": "Техника жана инженерия", "IT жана санарип": "Техника жана инженерия", "Жумуш": "Жумуш жана бизнес", "Кесиптер": "Жумуш жана бизнес", "Иш жана пландоо": "Жумуш жана бизнес", "Транспорт": "Транспорт жана саякат", "Транспорт жана шаар": "Транспорт жана саякат", "Шаар": "Транспорт жана саякат", "Өлкө жана география": "Транспорт жана саякат", "Эс алуу жана саякат": "Транспорт жана саякат", "Жаратылыш": "Жаратылыш жана аба ырайы", "Жаныбарлар": "Жаратылыш жана аба ырайы", "Убакыт": "Убакыт жана сандар", "Сандар": "Убакыт жана сандар"};
 const CATLIST=[...new Set(Object.values(CATMAP)),"Жалпы аракеттер","Сапат жана абал","Байланыш жана жалпы сөздөр"];
 const catNorm=c=>CATLIST.includes(c)?c:(CATMAP[c]||CATLIST[0]);
@@ -421,12 +424,18 @@ function fillC(){fillT();for(const id of ["dc","reviewCat","dailyCat"])categoryO
 let dictPage=0,dictTimer;
 function rd(){
  const t=nz($("se").value),c=$("dc").value,stOnly=$("dstar").value,pos=$("dpos").value;
- const a=W().filter(w=>matchCat(w,c)&&(stOnly==="1"?isStar(w.id):stateMatch(w,stOnly))&&(!pos||(pos==="?"?!w.pos:w.pos===pos))&&(index.search.get(w.id).ru.includes(t)||index.search.get(w.id).ky.includes(t)));
+ const tier=Course.lang==="ru"?$("dictTier").value:"learn";
+ const learning=tier==="ref"?[]:W().filter(w=>matchCat(w,c)&&(stOnly==="1"?isStar(w.id):stateMatch(w,stOnly))&&(!pos||(pos==="?"?!w.pos:w.pos===pos))&&(index.search.get(w.id).ru.includes(t)||index.search.get(w.id).ky.includes(t)));
+ const customKeys=new Set(S.custom.map(w=>nz(w.ru)));
+ const existingReference=referenceIndex.filter(w=>!customKeys.has(w.rkey));
+ const ref=tier==="learn"||c||stOnly||pos?[]:existingReference.filter(w=>w.rkey.includes(t)||w.kkey.includes(t));
+ const a=[...learning,...ref];
+ if(Course.lang==="ru")$("dictCorpusCount").textContent=(W().length+existingReference.length)+" сөз жалпы · "+W().length+" окуу · "+existingReference.length+" маалымдама"+((c||stOnly||pos)&&tier!=="learn"?" · чыпкалар окуу сөздөрүнө гана тиешелүү":"");
  const cIds=new Set(S.custom.map(x=>x.id));
  dictPage=Math.min(dictPage,Math.max(0,Math.ceil(a.length/10)-1));
  $('dictSummary').textContent=(c||'Бардык темалар')+' · '+a.length+' сөз';
  $('dictActive').textContent=[a.length+' сөз',c,pos&&pos!=='?'?pos:'',stOnly?$('dstar').selectedOptions[0].textContent:''].filter(Boolean).join(' · ');
- $('wl').innerHTML=a.slice(dictPage*10,dictPage*10+10).map((w,i)=>compactRows([w],dictPage*10+i)+(cIds.has(w.id)?'<button class="btn r sm" data-del="'+esc(w.id)+'">Жеке сөздү өчүрүү</button>':'')).join('')||'<p class="m">Табылган жок.</p>';
+ $('wl').innerHTML=a.slice(dictPage*10,dictPage*10+10).map((w,i)=>w.reference?'<article class="reference-row"><span class="m sm">'+(dictPage*10+i+1)+'</span><div><strong lang="ru">'+esc(w.ru)+'</strong><span class="reference-note">Маалымдама · Юдахин · текшерүү керек</span></div><span lang="ky">'+esc(w.ky.join("; "))+'</span></article>':compactRows([w],dictPage*10+i)+(cIds.has(w.id)?'<button class="btn r sm" data-del="'+esc(w.id)+'">Жеке сөздү өчүрүү</button>':'')).join('')||'<p class="m">Табылган жок.</p>';
  pager('dictPager',a.length,dictPage,n=>{dictPage=n;rd()});bindWordRows($('wl'));
  $("wl").querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{
   const id=b.dataset.del;
@@ -445,6 +454,7 @@ function rd(){
   if(!save())return;reindex();fillC();build();renderDaily();rd()
  });
 }
+$("dictTier").onchange=()=>{if($("dictTier").value==="ref")for(const id of ["dc","dstar","dpos"])$(id).value="";dictPage=0;rd()};
 $("dictClear").onclick=()=>{for(const id of ["dc","dstar","dpos"])$(id).value="";dictPage=0;rd()};$("se").oninput=()=>{clearTimeout(dictTimer);dictTimer=setTimeout(()=>{dictPage=0;rd()},180)};$("dc").onchange=$("dstar").onchange=$("dpos").onchange=()=>{dictPage=0;rd()};
 
 $("ad").onclick=()=>{
@@ -575,13 +585,38 @@ function nCheck(){if(nDone)return;const v=Learning.digits($("ni").value);if(v===
 $("nsp").onclick=()=>nDone?say(ruNum(nCur)):playNumber();$("nck").onclick=nCheck;$("nnx").onclick=nNext;$("ni").onkeydown=e=>{if(e.key==="Enter"){nDone?nNext():nCheck()}};$("nlv").onchange=()=>{nOk=nAll=0;nScore();nNext()};
 
 window.addEventListener("focus",()=>{stats();if(!$("daily").classList.contains("hid"))renderDaily();if(!$("learn").classList.contains("hid"))renderReview()});
-document.querySelectorAll(".lesson-check").forEach(b=>b.onclick=()=>{const area=b.closest("fieldset"),choice=area.querySelector("input:checked"),out=area.querySelector(".lesson-result");out.textContent=choice?(choice.value===b.dataset.right?"Туура! ":"Кайра кара: ")+b.dataset.explanation:"Жоопту танда."});
+const lessonButtons=[...document.querySelectorAll(".lesson-check")],lessonIds=new Set(lessonButtons.map(b=>b.dataset.qid));let lessonDueOnly=false;
+function cleanLessonReview(){const obj=S.lessonReview,clean={};if(!obj||typeof obj!=="object"||Array.isArray(obj))return clean;for(const id of lessonIds){const v=obj[id];if(v&&Number.isInteger(v.stage)&&v.stage>=0&&v.stage<=5&&Number.isFinite(v.due)&&v.due>=0&&v.due<=8640000000000000)clean[id]={stage:v.stage,due:v.due}}return clean}
+function renderLessonOverview(filter=false){
+ if(Course.lang!=="ru")return;
+ const records=cleanLessonReview(),now=Date.now(),newCount=lessonButtons.filter(b=>!records[b.dataset.qid]).length,dueCount=lessonButtons.filter(b=>records[b.dataset.qid]?.due<=now).length;
+ $("lessonOverview").textContent=lessonButtons.length+" көнүгүү · жаңы "+newCount+" · кайталоо "+dueCount+" · кийин "+(lessonButtons.length-newCount-dueCount);
+ $("lessonAll").setAttribute("aria-pressed",String(!lessonDueOnly));$("lessonDue").setAttribute("aria-pressed",String(lessonDueOnly));
+ if(filter)for(const d of document.querySelectorAll(".grammar-lesson"))d.hidden=lessonDueOnly&&![...d.querySelectorAll(".lesson-check")].some(b=>!records[b.dataset.qid]||records[b.dataset.qid].due<=now);
+}
+if(Course.lang==="ru"){
+ $("lessonAll").onclick=()=>{lessonDueOnly=false;renderLessonOverview(true)};
+ $("lessonDue").onclick=()=>{lessonDueOnly=true;renderLessonOverview(true)};
+ lessonButtons.forEach(b=>b.onclick=()=>{const area=b.closest("fieldset"),choice=area.querySelector("input:checked"),out=area.querySelector(".lesson-result");
+ if(!choice){out.textContent="Жоопту танда.";return}
+ const ok=choice.value===b.dataset.right,records=cleanLessonReview();
+ out.textContent=(ok?"Туура! ":"Кайра кара: ")+b.dataset.explanation;
+ if(storageBlocked){out.textContent+=" · Прогресс сакталган жок.";return}
+ records[b.dataset.qid]=Learning.lessonGrade(records[b.dataset.qid],ok);
+ S.lessonReview=records;
+ if(!save()){out.textContent+=" · Прогресс сакталган жок.";return}
+ if(ok)out.textContent+=" · Кийинки кайталоо: "+Learning.day(0,records[b.dataset.qid].due);
+ renderLessonOverview();
+ });
+ renderLessonOverview();
+}
+
 document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{
  stopBlitz();
  document.querySelectorAll(".tab").forEach(x=>{x.classList.toggle("on",x===b);if(x===b)x.setAttribute("aria-current","page");else x.removeAttribute("aria-current")});
  document.querySelectorAll(".pg").forEach(x=>x.classList.toggle("hid",x.id!==b.dataset.p));document.body.classList.toggle("quiz-screen",b.dataset.p==="prac");lastPage=b.dataset.p;window.scrollTo(0,0);
  if(b.dataset.p==="prac"){if(!launchingCustom&&!resumeP())startP()}
- if(b.dataset.p==="dict")rd();
+ if(b.dataset.p==="dict")rd();if(b.dataset.p==="courseGrammar")renderLessonOverview(true);
  if(b.dataset.p==="learn")renderReview();if(b.dataset.p==="daily")renderDaily()
 });
 
