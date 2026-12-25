@@ -1,9 +1,10 @@
 <!doctype html>
-<html lang="ky"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+<html lang="ky" data-course="ru"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Орус, англис жана немис тилдерин кыргызча үйрөнүү: сөздүк, практика жана кайталоо."><link rel="icon" href="./icon-192.png"><meta name="theme-color" content="#14213d">
-<title>Орусча үйрөнөм — v13.4.1</title>
-<link rel="stylesheet" href="./style.css?v=13.4.1" integrity="sha256-9FTlM2CNLZx4VkLZABWSNRC+EdjCf+lEn4/Gm9WT/ZU="><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"></head><body>
+<title>Орусча үйрөнөм — v13.5.0</title>
+<script src="./course-init.js?v=13.5.0" integrity="sha256-P41CmaE+n8cW5pFdLqGcecPgf+94M+I8oYxt3iOaL8s="></script>
+<link rel="stylesheet" href="./style.css?v=13.5.0" integrity="sha256-T/33Muj8zM6sf821WGfd7IS/vQGewGEGO9KsMkchNNY="><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"></head><body>
 <header>
 <div class="w">
   <div class="htop">
@@ -11,7 +12,7 @@
       <div class="brand-flag" aria-hidden="true">🇷🇺</div>
       <div class="brand-copy">
         <h1>Орусча үйрөнөм</h1>
-        <span class="brand-tag">Сүйлө! · <span id="releaseVersion">v13.4.1</span></span>
+        <span class="brand-tag">Сүйлө! · <span id="releaseVersion">v13.5.0</span></span>
       </div>
     </div>
     <div class="header-actions"><button class="tbtn" id="profileBtn" aria-label="Профиль">♙ <span id="rankMini">BRONZE</span></button><button class="tbtn" id="thBtn" type="button" title="Караңгы режимге өтүү" aria-label="Теманы алмаштыруу">🌙</button></div>
@@ -27,7 +28,7 @@
 <div class="s"><b id="a4">0</b><span>Катар күн 🔥</span></div>
 </section>
 <section class="release-card" aria-label="Акыркы жаңыртуу"><div><b id="releaseCount">Жаңыртуу · 40 карточка</b><p id="releaseBlurb">Жаңы окуу карточкаларын бул жерден ач.</p></div><button class="btn" type="button" id="releaseWords">Жаңы 40 сөздү көрүү</button></section>
-<div class="ru-only expanded-home"><b id="extHomeCount">10 000 сөз</b><p>3 114 негизги окуу · 6 886 булактык сөз (текшерүү керек). Баары карточка жана кайталоо үчүн жеткиликтүү; 40 булактык сөзгө заманбап мааниси, басымы жана мисалы кошулду.</p><button type="button" class="btn" id="extOpen">10 000 сөздү үйрөнүү</button><div class="daily-route"><b>Бүгүн 15 мүнөт</b><p>1. Жаңы же кайталоодогу 5 сөздү үн чыгарып айт. 2. Бир грамматика темасын окуп 2 суроого жооп бер.</p><button type="button" class="btn n" id="extToday">1. Практикалык сөздөр · 40</button><button type="button" class="btn n" id="extGrammar">2. Бүгүнкү грамматика</button></div></div>
+<div class="ru-only expanded-home"><b id="extHomeCount">10 000 сөз</b><p>3 114 негизги окуу · 6 886 булактык сөз (текшерүү керек). Баары карточка жана кайталоо үчүн жеткиликтүү; 80 булактык сөзгө заманбап мааниси, басымы жана мисалы кошулду.</p><button type="button" class="btn" id="extOpen">10 000 сөздү үйрөнүү</button><div class="daily-route"><b>Бүгүн 15 мүнөт</b><p>1. Жаңы же кайталоодогу 5 сөздү үн чыгарып айт. 2. Бир грамматика темасын окуп 2 суроого жооп бер.</p><button type="button" class="btn n" id="extToday">1. Практикалык сөздөр · 80</button><button type="button" class="btn n" id="extGrammar">2. Бүгүнкү грамматика</button></div></div>
 <nav class="tabs" aria-label="Негизги бөлүмдөр">
 <button class="tab on" data-p="daily">Күнүмдүк</button>
 <button class="tab" data-p="learn">Кайталоо</button>
@@ -42,7 +43,7 @@
 <section id="extended" class="pg p hid ru-only">
 <h2>Сөз карточкалары · 10 000</h2>
 <p class="m sm">Бул бөлүмдө бардык 10 000 сөз бар. Кааласаң негизги же булактык сөздөрдү өзүнчө танда. Юдахиндин булактык котормолору контексттик текшерүүгө муктаж; тесттин упайына кошулбайт. Бул жерде өзүңдүн жообуңду баалайсың.</p>
-<label>Сөздөрдүн тобу<select id="extMode"><option value="all">Бардык 10 000</option><option value="curated">Негизги 3 114</option><option value="source">Булактык 6 886</option><option value="enriched">Практикалык жаңыртылган 40</option></select></label>
+<label>Сөздөрдүн тобу<select id="extMode"><option value="all">Бардык 10 000</option><option value="curated">Негизги 3 114</option><option value="source">Булактык 6 886</option><option value="enriched">Практикалык жаңыртылган 80</option><option value="latest">V13.5 · акыркы 40</option></select></label>
 <label>Издөө<input id="extSearch" placeholder="Орусча же кыргызча"></label>
 <p id="extStats" role="status"></p>
 <div class="row"><button id="extDue" class="btn n sm">Кайталоо / жаңы сөз</button><button id="extPrev" class="btn n sm">‹ Мурунку</button><button id="extNext" class="btn n sm">Кийинки ›</button></div>
@@ -145,7 +146,7 @@
 </section>
 
 <section id="dict" class="pg p hid">
-<h2>Сөздүк</h2><div id="releaseDictControls"><button type="button" class="btn n sm" id="dictRelease" aria-pressed="false">Жаңыртылган 40 сөз</button><span id="dictReleaseStatus" class="m sm" role="status"></span></div><div class="ru-only dict-reference-controls"><p id="dictCorpusCount" role="status"></p><label>Сөздүк бөлүмү<select id="dictTier"><option value="all">Баары (окуу + маалымдама)</option><option value="learn">Окуу карточкалары</option><option value="ref">Кеңейтилген маалымдама</option></select></label><p class="m sm">Маалымдамадагы сөздөр Юдахиндин кыргызча-орусча сөздүгүнөн тескери алынган. Котормолор өзүнчө редактордук текшерүүгө муктаж; 40 сөзгө басымы жана мисалы кошулду; калгандарынын басымы, мисалы жана CEFR деңгээли азырынча кошулган эмес. Алар өзүнчө 10 000 сөз карточкасында үйрөнүлөт; упайлуу тестке же XPге кирбейт. Дефис менен аяктаган кыргызча сөз — этиштин түбү.</p><p class="m sm">Булак жана уруксат: <a href="./reference-license.txt" target="_blank" rel="noopener">CC BY-NC 4.0, атрибуция жана чектөөлөр</a>.</p></div>
+<h2>Сөздүк</h2><div id="releaseDictControls"><button type="button" class="btn n sm" id="dictRelease" aria-pressed="false">Жаңыртылган 40 сөз</button><span id="dictReleaseStatus" class="m sm" role="status"></span></div><div class="ru-only dict-reference-controls"><p id="dictCorpusCount" role="status"></p><label>Сөздүк бөлүмү<select id="dictTier"><option value="all">Баары (окуу + маалымдама)</option><option value="learn">Окуу карточкалары</option><option value="ref">Кеңейтилген маалымдама</option></select></label><p class="m sm">Маалымдамадагы сөздөр Юдахиндин кыргызча-орусча сөздүгүнөн тескери алынган. Котормолор өзүнчө редактордук текшерүүгө муктаж; 80 сөзгө басымы жана мисалы кошулду; калгандарынын басымы, мисалы жана CEFR деңгээли азырынча кошулган эмес. Алар өзүнчө 10 000 сөз карточкасында үйрөнүлөт; упайлуу тестке же XPге кирбейт. Дефис менен аяктаган кыргызча сөз — этиштин түбү.</p><p class="m sm">Булак жана уруксат: <a href="./reference-license.txt" target="_blank" rel="noopener">CC BY-NC 4.0, атрибуция жана чектөөлөр</a>.</p></div>
 <input aria-label="Сөздүктөн издөө" id="se" placeholder="Издөө: орусча же кыргызча…">
 <details class="filter-panel"><summary id="dictSummary">Категория жана чыпкалар</summary><div class="row" style="margin:10px 0">
 <select aria-label="Сөздүк категориясы" id="dc"></select>
@@ -168,15 +169,15 @@
 </div>
 <button class="btn n sm" id="restoreBackup">Автоматтык көчүрмөнү калыбына келтирүү</button><p id="bkMsg" class="m sm"></p>
 </section>
-<div id="storageWarning" role="alert" hidden><span id="storageText"></span><div class="row"><button class="btn n sm" id="emergencyExport">JSON экспорт</button><button class="btn n sm" id="ackLegacy" hidden>Эски өзгөрүүлөрдү резервге сактоо</button><button class="btn n sm" id="startClean" hidden>Түп нусканы сактап, бош профиль ачуу</button><button class="btn n sm" id="storageReload">Кайра ачуу</button></div></div><p class="m sm" style="text-align:center">Прогресс ушул түзмөктө сакталат · v13.4.1</p>
+<div id="storageWarning" role="alert" hidden><span id="storageText"></span><div class="row"><button class="btn n sm" id="emergencyExport">JSON экспорт</button><button class="btn n sm" id="ackLegacy" hidden>Эски өзгөрүүлөрдү резервге сактоо</button><button class="btn n sm" id="startClean" hidden>Түп нусканы сактап, бош профиль ачуу</button><button class="btn n sm" id="storageReload">Кайра ачуу</button></div></div><p class="m sm" style="text-align:center">Прогресс ушул түзмөктө сакталат · v13.5.0</p>
 </main>
-<script src="./languages.js?v=13.4.1" integrity="sha256-6AfdZyLMOSMAfavDv/Kh6lTFTkcco5X02YPhJkgCcDY="></script>
-<script src="./release-data.js?v=13.4.1" integrity="sha256-9R4RtdEJLhIkLo+3HjV1h2k5daArSxW043KRgmprEAQ="></script>
-<script src="./storage.js?v=13.4.1" integrity="sha256-CJMICA/FIUvxZKY3QCMFdp5rKsdoc/oUYEYc5v7wRtk="></script>
-<script src="./dictionary.js?v=13.4.1" integrity="sha256-1i1PyV8znNEIVKPxKQPzda8E+Tk2C4mmdkCF/BL/K0A="></script>
-<script src="./profile.js?v=13.4.1" integrity="sha256-08Dtd0BHqcM5FmJVnAx89/BGbtL4029Vq4dVaUYz/hM="></script>
-<script src="./learning.js?v=13.4.1" integrity="sha256-NbhF133aGXbSTsjrQNSs0ZMvtmrtgqsD7g0ZRyV+i+8="></script>
-<script src="./practice.js?v=13.4.1" integrity="sha256-Rx9ZaxwbRbG64D29bXAn1hC/op1shL4ilr0KIrmHe8M="></script>
-<script src="./audio.js?v=13.4.1" integrity="sha256-oT1fyuzysFg0kzHI5yHsl7jpawB+ZiHskwbG/iQegVM="></script>
-<script src="./app.js?v=13.4.1" integrity="sha256-OtH9KWSkX+00LQf4Bnvv5q6pdORd04WeZMMidZI+v4c="></script>
-<script src="./pwa.js?v=13.4.1" integrity="sha256-wsiiiCKZ7aWqQRxSJccDH0AZ4hVxMoKKKB7bKCo8dPw="></script></body></html>
+<script src="./languages.js?v=13.5.0" integrity="sha256-rn9kr2qABgE0hWUiNLZwzykdP1h1kC5GyhXdac0t8Ys="></script>
+<script src="./release-data.js?v=13.5.0" integrity="sha256-9pi7bLq3u4///web8BmoqpHsFmzMjJYuWSFHBO165M4="></script>
+<script src="./storage.js?v=13.5.0" integrity="sha256-CJMICA/FIUvxZKY3QCMFdp5rKsdoc/oUYEYc5v7wRtk="></script>
+<script src="./dictionary.js?v=13.5.0" integrity="sha256-1i1PyV8znNEIVKPxKQPzda8E+Tk2C4mmdkCF/BL/K0A="></script>
+<script src="./profile.js?v=13.5.0" integrity="sha256-08Dtd0BHqcM5FmJVnAx89/BGbtL4029Vq4dVaUYz/hM="></script>
+<script src="./learning.js?v=13.5.0" integrity="sha256-NbhF133aGXbSTsjrQNSs0ZMvtmrtgqsD7g0ZRyV+i+8="></script>
+<script src="./practice.js?v=13.5.0" integrity="sha256-Rx9ZaxwbRbG64D29bXAn1hC/op1shL4ilr0KIrmHe8M="></script>
+<script src="./audio.js?v=13.5.0" integrity="sha256-oT1fyuzysFg0kzHI5yHsl7jpawB+ZiHskwbG/iQegVM="></script>
+<script src="./app.js?v=13.5.0" integrity="sha256-IlCYcc2NdGw+lgSK+JXz73xcbLbvHaRfBo0OrN6NzAY="></script>
+<script src="./pwa.js?v=13.5.0" integrity="sha256-eAZg6AGno5gpG+5F8QXU21TYAFw+Bj8p7ktHFMYhjHw="></script></body></html>

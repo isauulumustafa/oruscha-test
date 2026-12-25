@@ -192,3 +192,5 @@ html:not([data-course="ru"]) .dict-reference-controls{display:none!important} .d
 .courses{min-height:53px;box-sizing:border-box}.pwa-status{min-height:22px}.daily-route{border-top:1px solid var(--line);margin-top:12px;padding-top:10px}.daily-route p{line-height:1.55}.daily-route .btn{white-space:normal}
 
 .release-card{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0;background:var(--b2)}.release-card p{margin:5px 0;line-height:1.45;font-size:13px}.release-card .btn{flex-shrink:0;white-space:normal;min-height:44px}#dictRelease[aria-pressed=true]{font-weight:700;outline:2px solid var(--line)}#dictReleaseStatus{margin-left:8px}.pwa-status{min-height:42px;display:flex;flex-wrap:wrap;align-items:center;gap:5px}.courses{min-height:53px}.brand-tag{display:block;min-height:18px}@media(max-width:500px){.release-card{flex-direction:column;align-items:stretch}.release-card .btn{width:100%}}
+
+.pwa-status{min-height:64px}.release-card p{min-height:2.9em}.st{min-height:60px}@media(min-width:501px){.pwa-status{min-height:42px}.release-card p{min-height:1.45em}}
