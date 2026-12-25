@@ -3,7 +3,7 @@ try {
 async function load(name){
  name=Course.prefix+name;
  if(typeof EmbeddedData!=='undefined')return EmbeddedData[name];
- const response=await fetch('./'+name+'.json?v=13.3.0');
+ const response=await fetch('./'+name+'.json?v=13.4.0');
  if(!response.ok)throw Error(name+' '+response.status);
  const bytes=await response.arrayBuffer();
  const digest=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes));
@@ -19,7 +19,7 @@ const SKILL_MODES=[[0,Course.title+" → кыргызча"],[1,"Кыргызча
 const {exact,idFor:stableId,shuffle:shuf,searchKey:nz}=Vocabulary;
 const refKeys=new Set(ST.map(w=>nz(w.ru)));
 if(!Array.isArray(REFDATA)||REFDATA.some(w=>{const k=nz(w.ru);if(!w||typeof w.ru!=="string"||!Array.isArray(w.ky)||!w.ky.length||w.ky.length>3||w.ky.some(v=>typeof v!=="string"||!v.trim())||!["exact","list"].includes(w.kind)||refKeys.has(k))return true;refKeys.add(k);return false}))throw Error("Invalid reference dictionary");
-const referenceIndex=REFDATA.map(w=>({...w,reference:true,rkey:nz(w.ru),kkey:nz(w.ky.join(" "))}));
+const referenceIndex=REFDATA.map(w=>({...w,reference:true,rkey:nz(w.ru),kkey:nz(w.ky.join(" ")+" "+(w.learning?.ky||""))}));
 const CATMAP={"Күнүмдүк": "Үй жана күнүмдүк жашоо", "Кыска сөздөр": "Үй жана күнүмдүк жашоо", "Жалпы сөздөр": "Үй жана күнүмдүк жашоо", "Үй": "Үй жана күнүмдүк жашоо", "Үй жана буюмдар": "Үй жана күнүмдүк жашоо", "Ашкана": "Үй жана күнүмдүк жашоо", "Этиштер": "Үй жана күнүмдүк жашоо", "Сын атоочтор": "Үй жана күнүмдүк жашоо", "Түстөр": "Үй жана күнүмдүк жашоо", "Көлөм жана салыштыруу": "Үй жана күнүмдүк жашоо", "Кыймыл жана аракет": "Үй жана күнүмдүк жашоо", "Сапат жана абал": "Үй жана күнүмдүк жашоо", "Эмоциялар": "Эмоциялар жана сезимдер", "Адамдар": "Адамдар жана мамилелер", "Үй-бүлө": "Адамдар жана мамилелер", "Сүйлөшүү жана мамиле": "Адамдар жана мамилелер", "Өзгөрүү жана мамиле": "Адамдар жана мамилелер", "Коом жана маалымат": "Адамдар жана мамилелер", "Тамак-аш": "Тамак-аш жана соода", "Дүкөн": "Тамак-аш жана соода", "Соода": "Тамак-аш жана соода", "Кийим": "Кийим жана буюмдар", "Ден соолук": "Ден соолук жана дене", "Дене мүчөсү": "Ден соолук жана дене", "Билим": "Билим жана университет", "Университет": "Билим жана университет", "Тилдер": "Билим жана университет", "Техника": "Техника жана инженерия", "Инженерия": "Техника жана инженерия", "IT жана санарип": "Техника жана инженерия", "Жумуш": "Жумуш жана бизнес", "Кесиптер": "Жумуш жана бизнес", "Иш жана пландоо": "Жумуш жана бизнес", "Транспорт": "Транспорт жана саякат", "Транспорт жана шаар": "Транспорт жана саякат", "Шаар": "Транспорт жана саякат", "Өлкө жана география": "Транспорт жана саякат", "Эс алуу жана саякат": "Транспорт жана саякат", "Жаратылыш": "Жаратылыш жана аба ырайы", "Жаныбарлар": "Жаратылыш жана аба ырайы", "Убакыт": "Убакыт жана сандар", "Сандар": "Убакыт жана сандар"};
 const CATLIST=[...new Set(Object.values(CATMAP)),"Жалпы аракеттер","Сапат жана абал","Байланыш жана жалпы сөздөр"];
 const catNorm=c=>CATLIST.includes(c)?c:(CATMAP[c]||CATLIST[0]);
@@ -436,7 +436,7 @@ function rd(){
  dictPage=Math.min(dictPage,Math.max(0,Math.ceil(a.length/10)-1));
  $('dictSummary').textContent=(c||'Бардык темалар')+' · '+a.length+' сөз';
  $('dictActive').textContent=[a.length+' сөз',c,pos&&pos!=='?'?pos:'',stOnly?$('dstar').selectedOptions[0].textContent:''].filter(Boolean).join(' · ');
- $('wl').innerHTML=a.slice(dictPage*10,dictPage*10+10).map((w,i)=>w.reference?'<article class="reference-row"><span class="m sm">'+(dictPage*10+i+1)+'</span><div><button type="button" class="word-detail-link" data-ext-word="'+esc(w.ru)+'" lang="ru">'+esc(w.ru)+'</button><span class="reference-note">Маалымдама · Юдахин · текшерүү керек</span></div><span lang="ky">'+esc(w.ky.join("; "))+'</span></article>':compactRows([w],dictPage*10+i)+(cIds.has(w.id)?'<button class="btn r sm" data-del="'+esc(w.id)+'">Жеке сөздү өчүрүү</button>':'')).join('')||'<p class="m">Табылган жок.</p>';
+ $('wl').innerHTML=a.slice(dictPage*10,dictPage*10+10).map((w,i)=>w.reference?'<article class="reference-row"><span class="m sm">'+(dictPage*10+i+1)+'</span><div><button type="button" class="word-detail-link" data-ext-word="'+esc(w.ru)+'" lang="ru">'+esc(w.learning?.stress||w.ru)+'</button><span class="reference-note">'+(w.learning?"Окууга ылайыкталган · редакциялык сунуш":"Маалымдама · Юдахин · текшерүү керек")+'</span></div><span lang="ky">'+esc(w.learning?.ky||w.ky.join("; "))+'</span></article>':compactRows([w],dictPage*10+i)+(cIds.has(w.id)?'<button class="btn r sm" data-del="'+esc(w.id)+'">Жеке сөздү өчүрүү</button>':'')).join('')||'<p class="m">Табылган жок.</p>';
  pager('dictPager',a.length,dictPage,n=>{dictPage=n;rd()});bindWordRows($('wl'));
  $("wl").querySelectorAll("[data-ext-word]").forEach(b=>b.onclick=()=>openExtended(b.dataset.extWord));
  $("wl").querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{
@@ -617,8 +617,8 @@ if(Course.lang==="ru"){
 // Independent, self-rated flashcards; historical source terms never enter scored quiz or core progress.
 const extId=ru=>"x-"+Array.from(nz(ru),c=>c.codePointAt(0).toString(16)).join("-");
 const extensionRows=Course.lang==="ru"?[
- ...ST.map(w=>({id:extId(w.ru),ru:w.ru,ky:w.ky,stress:w.stress,example:w.example,source:false,rkey:nz(w.ru),kkey:nz(w.ky)})),
- ...referenceIndex.map(w=>({id:extId(w.ru),ru:w.ru,ky:w.ky.join("; "),source:true,rkey:w.rkey,kkey:w.kkey}))
+ ...ST.map(w=>({id:extId(w.ru),ru:w.ru,ky:w.ky,stress:w.stress,example:w.example,pos:w.pos,source:false,rkey:nz(w.ru),kkey:nz(w.ky)})),
+ ...referenceIndex.map(w=>({id:extId(w.ru),ru:w.ru,ky:w.learning?.ky||w.ky.join("; "),historical:w.ky.join("; "),stress:w.learning?.stress,example:w.learning?.example,pos:w.learning?.pos,topic:w.learning?.topic,enriched:!!w.learning,source:true,rkey:w.rkey,kkey:w.kkey}))
 ]:[];
 const extById=new Map(extensionRows.map(w=>[w.id,w]));
 if(extById.size!==extensionRows.length)throw Error("Duplicate extended card");
@@ -631,7 +631,7 @@ function extRecords(){
 let extPosition=0,extPool=[],extCurrent=null,extRevealed=false;
 function extFilter(){
  const mode=$("extMode").value,q=nz($("extSearch").value);
- return extensionRows.filter(w=>(mode==="all"||(mode==="source"?w.source:!w.source))&&(!q||w.rkey.includes(q)||w.kkey.includes(q)));
+ return extensionRows.filter(w=>(mode==="all"||(mode==="enriched"?w.enriched:mode==="source"?w.source:!w.source))&&(!q||w.rkey.includes(q)||w.kkey.includes(q)));
 }
 function renderExtended(reset=false){
  if(Course.lang!=="ru")return;
@@ -644,8 +644,10 @@ function renderExtended(reset=false){
  $("extDue").disabled=!extPool.length;$("extReveal").disabled=!extCurrent;$("extAudio").disabled=!extCurrent;
  $("extAnswer").hidden=true;$("extAgain").disabled=false;$("extKnow").disabled=false;$("extFeedback").textContent="";
  $("extWord").textContent=extCurrent?(extCurrent.stress||extCurrent.ru):"Табылган жок";
- $("extQuality").textContent=extCurrent?(extCurrent.source?"Булактык · Юдахин, 1965 · маанисин текшер":"Негизги окуу карточкасы"):"";
+ $("extQuality").textContent=extCurrent?(extCurrent.enriched?"Окууга ылайыкталган · редакциялык сунуш · "+extCurrent.topic:extCurrent.source?"Булактык · Юдахин, 1965 · маанисин текшер":"Негизги окуу карточкасы"):"";
  $("extTranslation").textContent=extCurrent?.ky||"";
+ $("extPart").textContent=extCurrent?.pos||"";
+ $("extHistorical").textContent=extCurrent?.enriched?"Юдахин, 1965: "+extCurrent.historical:"";
  $("extExample").textContent=extCurrent?.example?extCurrent.example.ru+" — "+extCurrent.example.ky:(extCurrent?.source?"Басымы, мисалы, деңгээли тактала элек. Дефис кыргызча этиштин уңгусу болушу мүмкүн.":"");
 }
 function openExtended(word){
@@ -657,6 +659,8 @@ function openExtended(word){
 if(Course.lang==="ru"){
  $("extOpen").onclick=()=>{$("extMode").value="all";$("extSearch").value="";document.querySelector('[data-p="extended"]').click()};
  $("extMode").onchange=()=>renderExtended(true);
+ $("extToday").onclick=()=>{$("extSearch").value="";$("extMode").value="enriched";document.querySelector('[data-p="extended"]').click();$("extDue").click()};
+ $("extGrammar").onclick=()=>{document.querySelector('[data-p="courseGrammar"]').click();$("lessonDue").click()};
  let extDebounce;$("extSearch").oninput=()=>{clearTimeout(extDebounce);extDebounce=setTimeout(()=>renderExtended(true),150)};
  $("extPrev").onclick=()=>{extPosition--;renderExtended()};$("extNext").onclick=()=>{extPosition++;renderExtended()};
  $("extNumber").onchange=()=>{extPosition=Math.floor(Number($("extNumber").value)||1)-1;renderExtended()};

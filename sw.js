@@ -1,34 +1,34 @@
 'use strict';
-const VERSION='13.3.0';
+const VERSION='13.4.0';
 const ROOT=self.registration.scope, PREFIX='oruscha-offline:'+ROOT+':';
-const CACHE=PREFIX+'v'+VERSION+'-1ff07817a85d';
+const CACHE=PREFIX+'v'+VERSION+'-42f84eee881d';
 const HASHES={
-  "app.js?v=13.3.0": "1987e19a5d9cb2aea3b05ff8195a4b2b79da1684072a9b5cdc84970bfa019668",
-  "audio.js?v=13.3.0": "a13d5fcaecf2b058349331c8e721ec97b8e96b007e6621ec9306c6fe241e8153",
-  "de-grammar.json?v=13.3.0": "0372ef9ae48b4bf8b45a0274981a755abbb83f6a0ce6987f9296144236c91b38",
-  "de-phrases.json?v=13.3.0": "fd70959b9592672f4e5c24d809ec5c456b50becefb9a3a88fb4c37404948e7ea",
-  "de-words.json?v=13.3.0": "1d55ef36714e6204e0cce7059d2ee97ab86e59d62299737e9391a6d9cd533dd6",
-  "dictionary.js?v=13.3.0": "d62d4fc95f339cd10854a3f12903f375af04f939360b89a6764085fc12ff2b40",
-  "en-grammar.json?v=13.3.0": "1e526e84b4847c97f112b22633f7c772c08254f89412c86f3af6c506e8908202",
-  "en-phrases.json?v=13.3.0": "0b341cf47bbdc37be9bf090beec8a8e28673bcc6eee12e1ebb3677a55edd7021",
-  "en-words.json?v=13.3.0": "89b760c7b5ec83d3d2f1976292f1fc077957bb03e78c497b508af19687d1964d",
-  "grammar.json?v=13.3.0": "443d3b9e7616b6b2a33956cf27b0821f0fd6df9a7934fc5d91261b4c965b34d0",
+  "app.js?v=13.4.0": "7bfd887c39e12f51cd149ed1b6428d0a925caf51e38dea0618fe045e9213ac78",
+  "audio.js?v=13.4.0": "a13d5fcaecf2b058349331c8e721ec97b8e96b007e6621ec9306c6fe241e8153",
+  "de-grammar.json?v=13.4.0": "0372ef9ae48b4bf8b45a0274981a755abbb83f6a0ce6987f9296144236c91b38",
+  "de-phrases.json?v=13.4.0": "fd70959b9592672f4e5c24d809ec5c456b50becefb9a3a88fb4c37404948e7ea",
+  "de-words.json?v=13.4.0": "03a85e06bbbabdbdd0bf8b2e6d453ef7156aa95e213ebc4ac636852d6814eeac",
+  "dictionary.js?v=13.4.0": "d62d4fc95f339cd10854a3f12903f375af04f939360b89a6764085fc12ff2b40",
+  "en-grammar.json?v=13.4.0": "1e526e84b4847c97f112b22633f7c772c08254f89412c86f3af6c506e8908202",
+  "en-phrases.json?v=13.4.0": "0b341cf47bbdc37be9bf090beec8a8e28673bcc6eee12e1ebb3677a55edd7021",
+  "en-words.json?v=13.4.0": "5dd2edccbaed6e62e16857c8a44476c51a9fc7c5364d8c0ee098b546fa05b115",
+  "grammar.json?v=13.4.0": "443d3b9e7616b6b2a33956cf27b0821f0fd6df9a7934fc5d91261b4c965b34d0",
   "icon-192.png": "25ac2f5a65ab6db9becfe28b766cc8f400217fbfeb5e789dbaee8fb3c8537af1",
   "icon-512.png": "0664f32c3b420723ba3ac13c8b11c65371e8bd85a960217b21bd183bbf034b48",
-  "index.html": "1ff07817a85d1ee5aa272650d2ce6b3d7568a01ae8cc984d60cb56430f9608b4",
-  "languages.js?v=13.3.0": "15d3816c96a7f71e107bb400d50e316b715681e3d8b73cc7833bfdc4e11e6aaf",
-  "learning.js?v=13.3.0": "35b845d77dda1976d24ec8eb40d4acd1932fb66aed82ab03ee0d1947257e8bef",
+  "index.html": "42f84eee881d1a835fe2c131b2040e4f6ad4605f115bf21d3b187013b46d9db7",
+  "languages.js?v=13.4.0": "15d3816c96a7f71e107bb400d50e316b715681e3d8b73cc7833bfdc4e11e6aaf",
+  "learning.js?v=13.4.0": "35b845d77dda1976d24ec8eb40d4acd1932fb66aed82ab03ee0d1947257e8bef",
   "manifest.webmanifest": "0c8c3196d500196b339b4bacbdcc88a74003e3eba2254b6a199aa64bdc65ae72",
-  "phrases.json?v=13.3.0": "786a2ea4fe1bb867d57ca80cb5b517087bef348b2738f58988c4a460e314e482",
-  "practice.js?v=13.3.0": "471f596b1c1b45b1bae03dbd6d7027d610bfa29d6c84be2296bd0a22b9877bc3",
-  "profile.js?v=13.3.0": "d3c0ed774047a9c3391662559c0c7cf7f0466ed2f8d36f55ab8755694633fe13",
-  "pwa.js?v=13.3.0": "1963617751b8a5941a17929096a0bafd418d71aaca450acbae33c3e34bdc26de",
-  "release-data.js?v=13.3.0": "7f14adf850521a2669bbc1dabf846508c6df41459bb84f61f0eb9fe4f390e53a",
-  "storage.js?v=13.3.0": "089308080fc5214bf164a637402305769e6b2ac76873fa1460461ce6fef046d9",
-  "style.css?v=13.3.0": "f613656d37e7f2c75643f24e89e42f969d18d764e5daa55516c3ca8b6bfe8026",
-  "words.json?v=13.3.0": "0f2186043838a0e01dfc3bb7396b63dafa62792316731fb994615a13904d9d9b",
-  "reference-ru.json?v=13.3.0": "24fb91b0feb81c29af287a40cb02f099fc43d23b96f4eea75225a64b49e27bba",
-  "reference-license.txt": "c486b44efc595a53f5263d13c3bf5e443b79ce10f27963d313361b15283ba87c"
+  "phrases.json?v=13.4.0": "786a2ea4fe1bb867d57ca80cb5b517087bef348b2738f58988c4a460e314e482",
+  "practice.js?v=13.4.0": "471f596b1c1b45b1bae03dbd6d7027d610bfa29d6c84be2296bd0a22b9877bc3",
+  "profile.js?v=13.4.0": "d3c0ed774047a9c3391662559c0c7cf7f0466ed2f8d36f55ab8755694633fe13",
+  "pwa.js?v=13.4.0": "51c3b134770de359a4efb6de306480983981422030bbbfa2d1a2d8a600540da8",
+  "release-data.js?v=13.4.0": "f51e11b5d1092e12242e8fb71e357587693975a02b4b15b4e37291826a6b1004",
+  "storage.js?v=13.4.0": "089308080fc5214bf164a637402305769e6b2ac76873fa1460461ce6fef046d9",
+  "style.css?v=13.4.0": "1c2309452a00876f2ee599131a9c2cfcbbca280500a3338cc5ff065828a67ae8",
+  "words.json?v=13.4.0": "0f2186043838a0e01dfc3bb7396b63dafa62792316731fb994615a13904d9d9b",
+  "reference-ru.json?v=13.4.0": "ab2b3ea6579a5d9d5a0b52ed37f62a06e448b16447f62961b7e977f9d0d599ad",
+  "reference-license.txt": "fd21f9dd6afd64474ffc2f0942e885dc6be77499b700d1aa1b041a6a79c69fd9"
 };
 const assets=new Map(Object.entries(HASHES).map(([name,hash])=>[new URL(name,ROOT).href,hash]));
 const home=new URL('index.html',ROOT).href;
