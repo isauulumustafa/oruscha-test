@@ -3,7 +3,7 @@ try {
 async function load(name){
  name=Course.prefix+name;
  if(typeof EmbeddedData!=='undefined')return EmbeddedData[name];
- const response=await fetch('./'+name+'.json?v=13.0.0');
+ const response=await fetch('./'+name+'.json?v=13.1.0');
  if(!response.ok)throw Error(name+' '+response.status);
  const bytes=await response.arrayBuffer();
  const digest=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes));
@@ -575,6 +575,7 @@ function nCheck(){if(nDone)return;const v=Learning.digits($("ni").value);if(v===
 $("nsp").onclick=()=>nDone?say(ruNum(nCur)):playNumber();$("nck").onclick=nCheck;$("nnx").onclick=nNext;$("ni").onkeydown=e=>{if(e.key==="Enter"){nDone?nNext():nCheck()}};$("nlv").onchange=()=>{nOk=nAll=0;nScore();nNext()};
 
 window.addEventListener("focus",()=>{stats();if(!$("daily").classList.contains("hid"))renderDaily();if(!$("learn").classList.contains("hid"))renderReview()});
+document.querySelectorAll(".lesson-check").forEach(b=>b.onclick=()=>{const area=b.closest("fieldset"),choice=area.querySelector("input:checked"),out=area.querySelector(".lesson-result");out.textContent=choice?(choice.value===b.dataset.right?"Туура! ":"Кайра кара: ")+b.dataset.explanation:"Жоопту танда."});
 document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{
  stopBlitz();
  document.querySelectorAll(".tab").forEach(x=>{x.classList.toggle("on",x===b);if(x===b)x.setAttribute("aria-current","page");else x.removeAttribute("aria-current")});
