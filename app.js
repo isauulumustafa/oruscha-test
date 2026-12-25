@@ -3,7 +3,7 @@ try {
 async function load(name){
  name=Course.prefix+name;
  if(typeof EmbeddedData!=='undefined')return EmbeddedData[name];
- const response=await fetch('./'+name+'.json?v=13.2.0');
+ const response=await fetch('./'+name+'.json?v=13.3.0');
  if(!response.ok)throw Error(name+' '+response.status);
  const bytes=await response.arrayBuffer();
  const digest=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes));
@@ -96,7 +96,8 @@ function stats(){
  refreshMembership();const {manual,retry}=membership;
  const n=Date.now(),t=today(),y=locDay(-1);
  if(S.nt.d!==t){S.nt={d:t,n:0};S.dailyCorrect=[]}else if(S.dailyCorrect.length)S.nt.n=S.dailyCorrect.filter(id=>(S.notebook[t]||[]).includes(id)).length;
- $("a1").textContent=W().length;
+ $("a1").textContent=Course.lang==="ru"?ST.length+referenceIndex.length:W().length;
+ $("a1Label").textContent=Course.lang==="ru"?"Сөздөр жалпы":"Окуу сөздөрү";
  let mastered=0,due=0;
  for(const [id,card] of Object.entries(S.cards)){
    if(manual.has(id))continue;
@@ -435,8 +436,9 @@ function rd(){
  dictPage=Math.min(dictPage,Math.max(0,Math.ceil(a.length/10)-1));
  $('dictSummary').textContent=(c||'Бардык темалар')+' · '+a.length+' сөз';
  $('dictActive').textContent=[a.length+' сөз',c,pos&&pos!=='?'?pos:'',stOnly?$('dstar').selectedOptions[0].textContent:''].filter(Boolean).join(' · ');
- $('wl').innerHTML=a.slice(dictPage*10,dictPage*10+10).map((w,i)=>w.reference?'<article class="reference-row"><span class="m sm">'+(dictPage*10+i+1)+'</span><div><strong lang="ru">'+esc(w.ru)+'</strong><span class="reference-note">Маалымдама · Юдахин · текшерүү керек</span></div><span lang="ky">'+esc(w.ky.join("; "))+'</span></article>':compactRows([w],dictPage*10+i)+(cIds.has(w.id)?'<button class="btn r sm" data-del="'+esc(w.id)+'">Жеке сөздү өчүрүү</button>':'')).join('')||'<p class="m">Табылган жок.</p>';
+ $('wl').innerHTML=a.slice(dictPage*10,dictPage*10+10).map((w,i)=>w.reference?'<article class="reference-row"><span class="m sm">'+(dictPage*10+i+1)+'</span><div><button type="button" class="word-detail-link" data-ext-word="'+esc(w.ru)+'" lang="ru">'+esc(w.ru)+'</button><span class="reference-note">Маалымдама · Юдахин · текшерүү керек</span></div><span lang="ky">'+esc(w.ky.join("; "))+'</span></article>':compactRows([w],dictPage*10+i)+(cIds.has(w.id)?'<button class="btn r sm" data-del="'+esc(w.id)+'">Жеке сөздү өчүрүү</button>':'')).join('')||'<p class="m">Табылган жок.</p>';
  pager('dictPager',a.length,dictPage,n=>{dictPage=n;rd()});bindWordRows($('wl'));
+ $("wl").querySelectorAll("[data-ext-word]").forEach(b=>b.onclick=()=>openExtended(b.dataset.extWord));
  $("wl").querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{
   const id=b.dataset.del;
   if(!confirm("Бул жеке сөздү өчүрөсүңбү?"))return;S.custom=S.custom.filter(x=>x.id!==id);if(builtinById.has(id)){if(!save())return;reindex();fillC();build();renderDaily();rd();return}
@@ -611,12 +613,66 @@ if(Course.lang==="ru"){
  renderLessonOverview();
 }
 
+
+// Independent, self-rated flashcards; historical source terms never enter scored quiz or core progress.
+const extId=ru=>"x-"+Array.from(nz(ru),c=>c.codePointAt(0).toString(16)).join("-");
+const extensionRows=Course.lang==="ru"?[
+ ...ST.map(w=>({id:extId(w.ru),ru:w.ru,ky:w.ky,stress:w.stress,example:w.example,source:false,rkey:nz(w.ru),kkey:nz(w.ky)})),
+ ...referenceIndex.map(w=>({id:extId(w.ru),ru:w.ru,ky:w.ky.join("; "),source:true,rkey:w.rkey,kkey:w.kkey}))
+]:[];
+const extById=new Map(extensionRows.map(w=>[w.id,w]));
+if(extById.size!==extensionRows.length)throw Error("Duplicate extended card");
+function extRecords(){
+ const out={};if(Course.lang!=="ru")return out;const raw=S.extendedReview;
+ if(!raw||typeof raw!=="object"||Array.isArray(raw))return out;
+ for(const [id,v] of Object.entries(raw))if(extById.has(id)&&v&&Number.isInteger(v.stage)&&v.stage>=0&&v.stage<=5&&Number.isFinite(v.due)&&v.due>=0&&v.due<=8640000000000000)out[id]={stage:v.stage,due:v.due};
+ return out;
+}
+let extPosition=0,extPool=[],extCurrent=null,extRevealed=false;
+function extFilter(){
+ const mode=$("extMode").value,q=nz($("extSearch").value);
+ return extensionRows.filter(w=>(mode==="all"||(mode==="source"?w.source:!w.source))&&(!q||w.rkey.includes(q)||w.kkey.includes(q)));
+}
+function renderExtended(reset=false){
+ if(Course.lang!=="ru")return;
+ extPool=extFilter();if(reset)extPosition=0;extPosition=Math.max(0,Math.min(extPosition,extPool.length-1));
+ extCurrent=extPool[extPosition]||null;extRevealed=false;
+ const rec=extRecords(),now=Date.now(),newCount=extPool.filter(w=>!rec[w.id]).length,due=extPool.filter(w=>rec[w.id]?.due<=now).length;
+ $("extStats").textContent=extPool.length+" сөз · жаңы "+newCount+" · кайталоо "+due+" · машыгылган "+(extPool.length-newCount);
+ $("extNumber").max=String(Math.max(1,extPool.length));$("extNumber").value=String(extPosition+1);
+ $("extPrev").disabled=extPosition===0;$("extNext").disabled=extPosition>=extPool.length-1;
+ $("extDue").disabled=!extPool.length;$("extReveal").disabled=!extCurrent;$("extAudio").disabled=!extCurrent;
+ $("extAnswer").hidden=true;$("extAgain").disabled=false;$("extKnow").disabled=false;$("extFeedback").textContent="";
+ $("extWord").textContent=extCurrent?(extCurrent.stress||extCurrent.ru):"Табылган жок";
+ $("extQuality").textContent=extCurrent?(extCurrent.source?"Булактык · Юдахин, 1965 · маанисин текшер":"Негизги окуу карточкасы"):"";
+ $("extTranslation").textContent=extCurrent?.ky||"";
+ $("extExample").textContent=extCurrent?.example?extCurrent.example.ru+" — "+extCurrent.example.ky:(extCurrent?.source?"Басымы, мисалы, деңгээли тактала элек. Дефис кыргызча этиштин уңгусу болушу мүмкүн.":"");
+}
+function openExtended(word){
+ if(Course.lang!=="ru")return;
+ $("extMode").value="all";$("extSearch").value="";
+ document.querySelector('[data-p="extended"]').click();
+ const at=extPool.findIndex(w=>w.rkey===nz(word));if(at>=0){extPosition=at;renderExtended()}
+}
+if(Course.lang==="ru"){
+ $("extOpen").onclick=()=>{$("extMode").value="all";$("extSearch").value="";document.querySelector('[data-p="extended"]').click()};
+ $("extMode").onchange=()=>renderExtended(true);
+ let extDebounce;$("extSearch").oninput=()=>{clearTimeout(extDebounce);extDebounce=setTimeout(()=>renderExtended(true),150)};
+ $("extPrev").onclick=()=>{extPosition--;renderExtended()};$("extNext").onclick=()=>{extPosition++;renderExtended()};
+ $("extNumber").onchange=()=>{extPosition=Math.floor(Number($("extNumber").value)||1)-1;renderExtended()};
+ $("extDue").onclick=()=>{const r=extRecords(),n=Date.now(),start=(extPosition+1)%Math.max(1,extPool.length);let best=-1;for(let i=0;i<extPool.length;i++){const j=(start+i)%extPool.length;if(r[extPool[j].id]?.due<=n){best=j;break}if(best<0&&!r[extPool[j].id])best=j}if(best>=0){extPosition=best;renderExtended()}else $("extFeedback").textContent="Бүгүн кайталоо жок. Сөздү өзүң тандай аласың."};
+ $("extReveal").onclick=()=>{if(!extCurrent)return;extRevealed=true;$("extAnswer").hidden=false};
+ $("extAudio").onclick=()=>{if(extCurrent)say(extCurrent.ru)};
+ const rate=ok=>{if(!extCurrent||!extRevealed)return;if(storageBlocked){$("extFeedback").textContent="Прогресс сакталган жок.";return}const r=extRecords(),id=extCurrent.id;r[id]=Learning.lessonGrade(r[id],ok);S.extendedReview=r;if(!save()){$("extFeedback").textContent="Прогресс сакталган жок.";return}renderExtended();$("extAnswer").hidden=false;$("extReveal").disabled=true;$("extAgain").disabled=true;$("extKnow").disabled=true;$("extFeedback").textContent=ok?"Кийинки кайталоо: "+Learning.day(0,r[id].due):"Бүгүн кайра кайталоо керек.";};
+ $("extAgain").onclick=()=>rate(false);$("extKnow").onclick=()=>rate(true);
+}
+
 document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{
  stopBlitz();
  document.querySelectorAll(".tab").forEach(x=>{x.classList.toggle("on",x===b);if(x===b)x.setAttribute("aria-current","page");else x.removeAttribute("aria-current")});
  document.querySelectorAll(".pg").forEach(x=>x.classList.toggle("hid",x.id!==b.dataset.p));document.body.classList.toggle("quiz-screen",b.dataset.p==="prac");lastPage=b.dataset.p;window.scrollTo(0,0);
  if(b.dataset.p==="prac"){if(!launchingCustom&&!resumeP())startP()}
- if(b.dataset.p==="dict")rd();if(b.dataset.p==="courseGrammar")renderLessonOverview(true);
+ if(b.dataset.p==="dict")rd();if(b.dataset.p==="extended")renderExtended(true);if(b.dataset.p==="courseGrammar")renderLessonOverview(true);
  if(b.dataset.p==="learn")renderReview();if(b.dataset.p==="daily")renderDaily()
 });
 
