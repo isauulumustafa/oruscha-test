@@ -194,3 +194,30 @@ html:not([data-course="ru"]) .dict-reference-controls{display:none!important} .d
 .release-card{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0;background:var(--b2)}.release-card p{margin:5px 0;line-height:1.45;font-size:13px}.release-card .btn{flex-shrink:0;white-space:normal;min-height:44px}#dictRelease[aria-pressed=true]{font-weight:700;outline:2px solid var(--line)}#dictReleaseStatus{margin-left:8px}.pwa-status{min-height:42px;display:flex;flex-wrap:wrap;align-items:center;gap:5px}.courses{min-height:53px}.brand-tag{display:block;min-height:18px}@media(max-width:500px){.release-card{flex-direction:column;align-items:stretch}.release-card .btn{width:100%}}
 
 .pwa-status{min-height:64px}.release-card p{min-height:2.9em}.st{min-height:60px}@media(min-width:501px){.pwa-status{min-height:42px}.release-card p{min-height:1.45em}}
+
+html[data-course="ru"] .tabs{grid-template-columns:repeat(4,minmax(0,1fr))}html:not([data-course="ru"]) .tabs{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:500px){html[data-course] .tabs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+
+/* Compact accessible mobile grammar. Override global full-width text input rule only for native radios. */
+.grammar-lesson fieldset.lesson-question{padding:9px;margin:8px 0;min-width:0}
+.grammar-lesson .lesson-question legend{font-weight:700;font-size:1rem;padding:0 5px}
+.grammar-lesson .lesson-question label{display:flex;align-items:center;gap:10px;min-height:44px;margin:5px 0;padding:6px 9px;border:1px solid var(--line);border-radius:9px;cursor:pointer;line-height:1.3;box-sizing:border-box;overflow-wrap:anywhere}
+.grammar-lesson .lesson-question input[type=radio]{appearance:auto;display:block;flex:0 0 20px;width:20px;height:20px;min-width:20px;min-height:20px;margin:0;padding:0;border:0;accent-color:var(--blue);cursor:pointer}
+.grammar-lesson .lesson-question label:has(input:checked){border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue);background:var(--b2);font-weight:650}
+.grammar-lesson .lesson-question label:has(input:focus-visible){outline:2px solid var(--blue);outline-offset:2px}
+.grammar-lesson .lesson-check{width:auto;min-width:112px;max-width:100%;min-height:44px;margin:8px 0 3px;padding:7px 16px;display:inline-flex;align-items:center;justify-content:center}
+.grammar-lesson .lesson-result:empty{display:none}
+.grammar-lesson .lesson-result{margin:8px 0 2px;line-height:1.4;overflow-wrap:anywhere}
+.grammar-lesson{padding:10px;margin:8px 0}
+.grammar-lesson summary{padding:6px 0;min-height:44px;box-sizing:border-box}
+.primary-tabs,html[data-course] .primary-tabs{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:12px 0}
+.subtabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px;padding:6px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.subtabs[hidden]{display:none!important}
+.subtabs .tab{flex:1 1 auto;min-height:44px;padding:7px 9px;font-size:13px}
+.subtabs .tab.on{background:var(--b2);color:var(--ink);outline:1px solid var(--blue)}
+.home-dict-actions{display:flex;gap:8px;flex-wrap:wrap}
+.home-dict-actions .btn{flex:1 1 140px;min-width:0;min-height:44px;white-space:normal}
+body.quiz-screen .release-card,body.quiz-screen .expanded-home,body.quiz-screen .subtabs{display:none!important}
+@media(max-width:500px){html[data-course] .primary-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.grammar-lesson .lesson-question label{font-size:15px}.grammar-lesson .lesson-check{font-size:14px}.subtabs .tab{flex:1 1 calc(50% - 6px)}}
+
+@media(max-width:500px){html[data-course] .primary-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}.primary-tabs .tab{font-size:12px;padding:8px 3px;min-height:44px;line-height:1.2;white-space:normal;overflow-wrap:anywhere}}

@@ -25,8 +25,8 @@
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Hello, please help.",
-      "ky": "Саламатсызбы, жардам берип коюңузчу."
+      "ru": "Good afternoon! Could you help me?",
+      "ky": "Кутмандуу күн! Мага жардам бере аласызбы?"
     }
   },
   {
@@ -94,15 +94,18 @@
   },
   {
     "ky": "жаман",
-    "pos": "Тактооч",
-    "cat": "Үй жана күнүмдүк жашоо",
+    "pos": "Сын атооч",
+    "cat": "Сапат жана абал",
     "lvl": "A1",
     "emo": "",
     "id": "w-en-7",
     "ru": "bad",
     "stress": "",
     "gender": "",
-    "example": null
+    "example": {
+      "ru": "That is a bad idea.",
+      "ky": "Бул жаман ой."
+    }
   },
   {
     "ky": "кечиресиз",
@@ -39250,8 +39253,8 @@
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "He came to terms with the loss.",
-      "ky": "Ал жоготууга көндү."
+      "ru": "He tried to reconcile himself to the loss.",
+      "ky": "Ал жоготууну кабыл алууга аракет кылды."
     }
   },
   {
@@ -40013,5 +40016,1905 @@
     "topicOriginal": "V13.4 практикалык сөздөр (оригиналдуу)",
     "ruSource": "складка",
     "sourceTier": "source"
+  },
+  {
+    "id": "w-en-v136-001",
+    "ru": "electric scooter",
+    "ky": "электр самокат",
+    "cat": "Үй жана күнүмдүк жашоо",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "",
+    "example": {
+      "ru": "An electric scooter is parked at the station.",
+      "ky": "Станцияда электр самокат турат."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Үй жана күнүмдүк жашоо",
+    "wordBatch": "13.6.0",
+    "ruSource": "электросамокат"
+  },
+  {
+    "id": "w-en-v136-002",
+    "ru": "extrapolation",
+    "ky": "белгилүү аралыктан тышкаркы маанини болжолдуу эсептөө",
+    "cat": "Билим жана университет",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "",
+    "example": {
+      "ru": "Extrapolation provided a forecast for next year.",
+      "ky": "Экстраполяция келерки жылга болжолдуу жыйынтык берди."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Маалымат талдоо",
+    "wordBatch": "13.6.0",
+    "ruSource": "экстраполяция"
+  },
+  {
+    "id": "w-en-v136-003",
+    "ru": "no-load current",
+    "ky": "бош жүрүштөгү ток",
+    "cat": "Техника жана инженерия",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "",
+    "example": {
+      "ru": "The no-load current is specified in the motor data sheet.",
+      "ky": "Мотордун бош жүрүштөгү тогу техникалык паспортунда көрсөтүлгөн."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Техника жана инженерия · электротехника жана мехатроника",
+    "wordBatch": "13.6.0",
+    "ruSource": "ток холостого хода"
+  },
+  {
+    "id": "w-en-v136-004",
+    "ru": "barcode",
+    "ky": "штрихкод",
+    "cat": "Үй жана күнүмдүк жашоо",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "",
+    "example": {
+      "ru": "The cashier scans the barcode.",
+      "ky": "Кассир штрихкодду сканерлейт."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Үй жана күнүмдүк жашоо",
+    "wordBatch": "13.6.0",
+    "ruSource": "штрихкод"
+  },
+  {
+    "id": "w-en-v136-005",
+    "ru": "interpolation",
+    "ky": "белгилүү маанилердин ортосундагы маанини болжолдуу эсептөө",
+    "cat": "Билим жана университет",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "",
+    "example": {
+      "ru": "Interpolation helped estimate the intermediate value.",
+      "ky": "Интерполяция ортодогу маанини болжолдуу табууга жардам берди."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Маалымат талдоо",
+    "wordBatch": "13.6.0",
+    "ruSource": "интерполяция"
+  },
+  {
+    "id": "w-en-v136-006",
+    "ru": "rated current",
+    "ky": "номиналдык ток",
+    "cat": "Техника жана инженерия",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "",
+    "example": {
+      "ru": "The rated current is shown on the label.",
+      "ky": "Этикеткада номиналдык ток көрсөтүлгөн."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Техника жана инженерия · электротехника жана мехатроника",
+    "wordBatch": "13.6.0",
+    "ruSource": "номинальный ток"
+  },
+  {
+    "id": "w-en-v136-007",
+    "ru": "bus terminal",
+    "ky": "автовокзал",
+    "cat": "Үй жана күнүмдүк жашоо",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "",
+    "example": {
+      "ru": "The bus terminal is near the market.",
+      "ky": "Автовокзал базардын жанында жайгашкан."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Үй жана күнүмдүк жашоо",
+    "wordBatch": "13.6.0",
+    "ruSource": "автовокзал"
+  },
+  {
+    "id": "w-en-v136-008",
+    "ru": "covariance",
+    "ky": "эки өзгөрмөнүн бирге өзгөрүшүн мүнөздөөчү өлчөм",
+    "cat": "Билим жана университет",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "",
+    "example": {
+      "ru": "The covariance of the two variables is positive.",
+      "ky": "Эки өзгөрмөнүн ковариациясы оң мааниге ээ."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Маалымат талдоо",
+    "wordBatch": "13.6.0",
+    "ruSource": "ковариация"
+  },
+  {
+    "id": "w-en-v136-009",
+    "ru": "rated power",
+    "ky": "номиналдык кубаттуулук",
+    "cat": "Техника жана инженерия",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "",
+    "example": {
+      "ru": "The rated power is shown on the housing.",
+      "ky": "Корпуста номиналдык кубаттуулук көрсөтүлгөн."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Техника жана инженерия · электротехника жана мехатроника",
+    "wordBatch": "13.6.0",
+    "ruSource": "номинальная мощность"
+  },
+  {
+    "id": "w-en-v136-010",
+    "ru": "reservation",
+    "ky": "алдын ала орун ээлөө",
+    "cat": "Үй жана күнүмдүк жашоо",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "",
+    "example": {
+      "ru": "The reservation is already confirmed.",
+      "ky": "Алдын ала ээлеген орун ырасталды."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Үй жана күнүмдүк жашоо",
+    "wordBatch": "13.6.0",
+    "ruSource": "бронирование"
+  },
+  {
+    "id": "w-en-v136-011",
+    "ru": "quantile",
+    "ky": "бөлүштүрүүнүн белгилүү үлүшүнө туура келген чек мааниси",
+    "cat": "Билим жана университет",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "",
+    "example": {
+      "ru": "The median is the 0.5 quantile.",
+      "ky": "Медиана 0,5 деңгээлиндеги квантиль болуп саналат."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Маалымат талдоо",
+    "wordBatch": "13.6.0",
+    "ruSource": "квантиль"
+  },
+  {
+    "id": "w-en-v136-012",
+    "ru": "starting current",
+    "ky": "ишке киргизүүдөгү ток",
+    "cat": "Техника жана инженерия",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "",
+    "example": {
+      "ru": "The starting current is higher than the operating current.",
+      "ky": "Ишке киргизүүдөгү ток иштөө тогунан чоң."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Техника жана инженерия · электротехника жана мехатроника",
+    "wordBatch": "13.6.0",
+    "ruSource": "пусковой ток"
+  },
+  {
+    "id": "w-en-v136-013",
+    "ru": "self-collection",
+    "ky": "товарды өзү барып алып кетүү",
+    "cat": "Үй жана күнүмдүк жашоо",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "",
+    "example": {
+      "ru": "I chose self-collection.",
+      "ky": "Мен товарды өзүм барып алып кетүүнү тандадым."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Үй жана күнүмдүк жашоо",
+    "wordBatch": "13.6.0",
+    "ruSource": "самовывоз"
+  },
+  {
+    "id": "w-en-v136-014",
+    "ru": "histogram",
+    "ky": "маалыматтын жыштык бөлүштүрүлүшүн көрсөткөн диаграмма",
+    "cat": "Билим жана университет",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "",
+    "example": {
+      "ru": "The histogram shows the distribution of test scores.",
+      "ky": "Гистограмма тесттин жыйынтыктарынын бөлүштүрүлүшүн көрсөтөт."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Маалымат талдоо",
+    "wordBatch": "13.6.0",
+    "ruSource": "гистограмма"
+  },
+  {
+    "id": "w-en-v136-015",
+    "ru": "leakage current",
+    "ky": "агып чыгуучу ток",
+    "cat": "Техника жана инженерия",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "",
+    "example": {
+      "ru": "The leakage current is recorded in the report.",
+      "ky": "Агып чыгуучу ток отчётто көрсөтүлгөн."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Техника жана инженерия · электротехника жана мехатроника",
+    "wordBatch": "13.6.0",
+    "ruSource": "ток утечки"
+  },
+  {
+    "id": "w-en-v136-016",
+    "ru": "shipment tracking",
+    "ky": "жөнөтүлгөн жүктү көзөмөлдөө",
+    "cat": "Үй жана күнүмдүк жашоо",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "",
+    "example": {
+      "ru": "Shipment tracking is available online.",
+      "ky": "Жөнөтүлгөн посылканы интернеттен көзөмөлдөөгө болот."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Үй жана күнүмдүк жашоо",
+    "wordBatch": "13.6.0",
+    "ruSource": "отслеживание"
+  },
+  {
+    "id": "w-en-v136-017",
+    "ru": "dendrogram",
+    "ky": "топтордун иерархиясын көрсөткөн дарак сымал диаграмма",
+    "cat": "Билим жана университет",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "",
+    "example": {
+      "ru": "The dendrogram shows how the groups were merged.",
+      "ky": "Дендрограмма топтор кандай бириктирилгенин көрсөтөт."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Маалымат талдоо",
+    "wordBatch": "13.6.0",
+    "ruSource": "дендрограмма"
+  },
+  {
+    "id": "w-en-v136-018",
+    "ru": "contact resistance",
+    "ky": "контакттын каршылыгы",
+    "cat": "Техника жана инженерия",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "",
+    "example": {
+      "ru": "The contact resistance should be low.",
+      "ky": "Контакттын каршылыгы аз болушу керек."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Техника жана инженерия · электротехника жана мехатроника",
+    "wordBatch": "13.6.0",
+    "ruSource": "контактное сопротивление"
+  },
+  {
+    "id": "w-en-v136-019",
+    "ru": "contactless",
+    "ky": "тийгизбей, контактсыз",
+    "cat": "Үй жана күнүмдүк жашоо",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "",
+    "example": {
+      "ru": "The terminal accepts contactless payments.",
+      "ky": "Терминал контактсыз төлөмдү кабыл алат."
+    },
+    "pos": "Сын атооч",
+    "topicOriginal": "Үй жана күнүмдүк жашоо",
+    "wordBatch": "13.6.0",
+    "ruSource": "бесконтактный"
+  },
+  {
+    "id": "w-en-v136-020",
+    "ru": "clustering",
+    "ky": "окшош объекттерди топторго бөлүү",
+    "cat": "Билим жана университет",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "",
+    "example": {
+      "ru": "Clustering grouped similar observations together.",
+      "ky": "Кластеризация окшош байкоолорду топторго бириктирди."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Маалымат талдоо",
+    "wordBatch": "13.6.0",
+    "ruSource": "кластеризация"
+  },
+  {
+    "id": "w-en-v136-021",
+    "ru": "internal resistance",
+    "ky": "ички каршылык",
+    "cat": "Техника жана инженерия",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "",
+    "example": {
+      "ru": "The battery's internal resistance has increased.",
+      "ky": "Батареянын ички каршылыгы жогорулады."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Техника жана инженерия · электротехника жана мехатроника",
+    "wordBatch": "13.6.0",
+    "ruSource": "внутреннее сопротивление"
+  },
+  {
+    "id": "w-en-v136-022",
+    "ru": "recalculation",
+    "ky": "кайра эсептөө",
+    "cat": "Үй жана күнүмдүк жашоо",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "",
+    "example": {
+      "ru": "A recalculation was made after the check.",
+      "ky": "Текшерүүдөн кийин кайра эсептөө жүргүзүлдү."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Үй жана күнүмдүк жашоо",
+    "wordBatch": "13.6.0",
+    "ruSource": "перерасчёт"
+  },
+  {
+    "id": "w-en-v136-023",
+    "ru": "aggregation",
+    "ky": "маалыматты жыйынтыктап бириктирүү",
+    "cat": "Билим жана университет",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "",
+    "example": {
+      "ru": "Aggregation produced monthly totals.",
+      "ky": "Маалыматты жыйынтыктап бириктирүү ай сайынкы жалпы суммаларды берди."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Маалымат талдоо",
+    "wordBatch": "13.6.0",
+    "ruSource": "агрегация"
+  },
+  {
+    "id": "w-en-v136-024",
+    "ru": "equivalent resistance",
+    "ky": "эквиваленттүү каршылык",
+    "cat": "Техника жана инженерия",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "",
+    "example": {
+      "ru": "We calculated the equivalent resistance of the circuit.",
+      "ky": "Биз чынжырдын эквиваленттүү каршылыгын эсептедик."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Техника жана инженерия · электротехника жана мехатроника",
+    "wordBatch": "13.6.0",
+    "ruSource": "эквивалентное сопротивление"
+  },
+  {
+    "id": "w-en-v136-025",
+    "ru": "cashback",
+    "ky": "сатып алуунун суммасынын бир бөлүгүн кайра кайтаруу",
+    "cat": "Үй жана күнүмдүк жашоо",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "",
+    "example": {
+      "ru": "Cashback was credited for the purchase.",
+      "ky": "Сатып алуу үчүн сумманын бир бөлүгү кайра кайтарылды."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Үй жана күнүмдүк жашоо",
+    "wordBatch": "13.6.0",
+    "ruSource": "кешбэк"
+  },
+  {
+    "id": "w-en-v136-026",
+    "ru": "standardization",
+    "ky": "бирдиктүү стандартка келтирүү",
+    "cat": "Билим жана университет",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "",
+    "example": {
+      "ru": "Standardization of the scales made the results easier to compare.",
+      "ky": "Шкалаларды бирдиктүү стандартка келтирүү жыйынтыктарды салыштырууну жеңилдетти."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Маалымат талдоо",
+    "wordBatch": "13.6.0",
+    "ruSource": "стандартизация"
+  },
+  {
+    "id": "w-en-v136-027",
+    "ru": "parallel connection",
+    "ky": "параллелдүү туташтыруу",
+    "cat": "Техника жана инженерия",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "",
+    "example": {
+      "ru": "The diagram shows a parallel connection.",
+      "ky": "Чиймеде параллелдүү туташтыруу көрсөтүлгөн."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Техника жана инженерия · электротехника жана мехатроника",
+    "wordBatch": "13.6.0",
+    "ruSource": "параллельное соединение"
+  },
+  {
+    "id": "w-en-v136-028",
+    "ru": "promo code",
+    "ky": "арзандатуу коду",
+    "cat": "Үй жана күнүмдүк жашоо",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "",
+    "example": {
+      "ru": "Enter the promo code before paying.",
+      "ky": "Төлөөдөн мурун арзандатуу кодун киргизиңиз."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Үй жана күнүмдүк жашоо",
+    "wordBatch": "13.6.0",
+    "ruSource": "промокод"
+  },
+  {
+    "id": "w-en-v136-029",
+    "ru": "approximation",
+    "ky": "так мааниге жакындатылган эсептөө",
+    "cat": "Билим жана университет",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "",
+    "example": {
+      "ru": "This approximation is accurate enough for the exercise.",
+      "ky": "Бул жакындатылган эсептөө окуу тапшырмасы үчүн жетиштүү так."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Маалымат талдоо",
+    "wordBatch": "13.6.0",
+    "ruSource": "аппроксимация"
+  },
+  {
+    "id": "w-en-v136-030",
+    "ru": "series connection",
+    "ky": "удаалаш туташтыруу",
+    "cat": "Техника жана инженерия",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "",
+    "example": {
+      "ru": "We studied the series connection of resistors.",
+      "ky": "Биз резисторлордун удаалаш туташтырылышын үйрөндүк."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Техника жана инженерия · электротехника жана мехатроника",
+    "wordBatch": "13.6.0",
+    "ruSource": "последовательное соединение"
+  },
+  {
+    "id": "w-en-v136-031",
+    "ru": "reusable",
+    "ky": "кайра колдонулуучу",
+    "cat": "Үй жана күнүмдүк жашоо",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "",
+    "example": {
+      "ru": "Take a reusable bottle.",
+      "ky": "Кайра колдонулуучу бөтөлкөнү ала бар."
+    },
+    "pos": "Сын атооч",
+    "topicOriginal": "Үй жана күнүмдүк жашоо",
+    "wordBatch": "13.6.0",
+    "ruSource": "многоразовый"
+  },
+  {
+    "id": "w-en-v136-032",
+    "ru": "reproducibility",
+    "ky": "башка шарттарда да жыйынтыкты кайра алуу мүмкүнчүлүгү",
+    "cat": "Билим жана университет",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "",
+    "example": {
+      "ru": "The researchers checked the reproducibility of the results in another laboratory.",
+      "ky": "Изилдөөчүлөр жыйынтыктарды башка лабораторияда да кайра алуу мүмкүнчүлүгүн текшеришти."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Маалымат талдоо",
+    "wordBatch": "13.6.0",
+    "ruSource": "воспроизводимость"
+  },
+  {
+    "id": "w-en-v136-033",
+    "ru": "plated via",
+    "ky": "платанын катмарларын туташтыруучу тешик",
+    "cat": "Техника жана инженерия",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "",
+    "example": {
+      "ru": "There is a plated via on the board.",
+      "ky": "Платада катмарларды туташтыруучу тешик бар."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Техника жана инженерия · электротехника жана мехатроника",
+    "wordBatch": "13.6.0",
+    "ruSource": "переходное отверстие"
+  },
+  {
+    "id": "w-en-v136-034",
+    "ru": "moisture-resistant",
+    "ky": "нымга туруктуу",
+    "cat": "Үй жана күнүмдүк жашоо",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "",
+    "example": {
+      "ru": "The bathroom needs moisture-resistant paint.",
+      "ky": "Ванна бөлмөсүнө нымга туруктуу боёк керек."
+    },
+    "pos": "Сын атооч",
+    "topicOriginal": "Үй жана күнүмдүк жашоо",
+    "wordBatch": "13.6.0",
+    "ruSource": "влагостойкий"
+  },
+  {
+    "id": "w-en-v136-035",
+    "ru": "repeatability",
+    "ky": "бирдей шарттагы өлчөөнүн жыйынтыгын кайра алуу мүмкүнчүлүгү",
+    "cat": "Билим жана университет",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "",
+    "example": {
+      "ru": "Repeatability was assessed through measurements under identical conditions.",
+      "ky": "Кайталануучулук бирдей шарттардагы өлчөөлөр аркылуу бааланды."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Маалымат талдоо",
+    "wordBatch": "13.6.0",
+    "ruSource": "повторяемость"
+  },
+  {
+    "id": "w-en-v136-036",
+    "ru": "solder mask",
+    "ky": "платанын калайлоодон коргоочу каптамасы",
+    "cat": "Техника жана инженерия",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "",
+    "example": {
+      "ru": "The solder mask is usually green.",
+      "ky": "Платанын калайлоодон коргоочу каптамасы көбүнчө жашыл."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Техника жана инженерия · электротехника жана мехатроника",
+    "wordBatch": "13.6.0",
+    "ruSource": "паяльная маска"
+  },
+  {
+    "id": "w-en-v136-037",
+    "ru": "heat-resistant",
+    "ky": "ысыкка туруктуу",
+    "cat": "Үй жана күнүмдүк жашоо",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "",
+    "example": {
+      "ru": "This cookware is heat-resistant.",
+      "ky": "Бул идиш-аяк ысыкка туруктуу."
+    },
+    "pos": "Сын атооч",
+    "topicOriginal": "Үй жана күнүмдүк жашоо",
+    "wordBatch": "13.6.0",
+    "ruSource": "термостойкий"
+  },
+  {
+    "id": "w-en-v136-038",
+    "ru": "bibliography",
+    "ky": "пайдаланылган адабияттардын тизмеси",
+    "cat": "Билим жана университет",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "",
+    "example": {
+      "ru": "The bibliography includes ten academic publications.",
+      "ky": "Адабияттардын тизмесине он илимий эмгек кирет."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Илимий иш",
+    "wordBatch": "13.6.0",
+    "ruSource": "библиография"
+  },
+  {
+    "id": "w-en-v136-039",
+    "ru": "solder pad",
+    "ky": "калайлоочу контакт аянтчасы",
+    "cat": "Техника жана инженерия",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "",
+    "example": {
+      "ru": "The solder pad is next to the connector.",
+      "ky": "Калайлоочу контакт аянтчасы туташтыргычтын жанында."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Техника жана инженерия · электротехника жана мехатроника",
+    "wordBatch": "13.6.0",
+    "ruSource": "контактная площадка"
+  },
+  {
+    "id": "w-en-v136-040",
+    "ru": "insurance policy",
+    "ky": "камсыздандыруу полиси",
+    "cat": "Үй жана күнүмдүк жашоо",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "",
+    "example": {
+      "ru": "Check your insurance policy before the trip.",
+      "ky": "Сапарга чейин камсыздандыруу полисиңди текшер."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Үй жана күнүмдүк жашоо",
+    "wordBatch": "13.6.0",
+    "ruSource": "страховка"
+  },
+  {
+    "id": "w-en-v136-041",
+    "ru": "coauthorship",
+    "ky": "чыгарманы биргелешип жазуудагы авторлук",
+    "cat": "Билим жана университет",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "",
+    "example": {
+      "ru": "Coauthorship requires the consent of all authors.",
+      "ky": "Биргелешкен авторлук бардык авторлордун макулдугун талап кылат."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Илимий иш",
+    "wordBatch": "13.6.0",
+    "ruSource": "соавторство"
+  },
+  {
+    "id": "w-en-v136-042",
+    "ru": "metallized layer",
+    "ky": "металлдаштырылган катмар",
+    "cat": "Техника жана инженерия",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "",
+    "example": {
+      "ru": "The metallized layer conducts current.",
+      "ky": "Металлдаштырылган катмар ток өткөрөт."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Техника жана инженерия · электротехника жана мехатроника",
+    "wordBatch": "13.6.0",
+    "ruSource": "металлизированный слой"
+  },
+  {
+    "id": "w-en-v136-043",
+    "ru": "bike lane",
+    "ky": "велосипед жолу",
+    "cat": "Үй жана күнүмдүк жашоо",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "",
+    "example": {
+      "ru": "There is a bike lane along the street.",
+      "ky": "Көчөнү бойлой велосипед жолу бар."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Үй жана күнүмдүк жашоо",
+    "wordBatch": "13.6.0",
+    "ruSource": "велодорожка"
+  },
+  {
+    "id": "w-en-v136-044",
+    "ru": "preprint",
+    "ky": "рецензиядан мурун жарыяланган илимий эмгек",
+    "cat": "Билим жана университет",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "",
+    "example": {
+      "ru": "A preprint of the article appeared in an open repository.",
+      "ky": "Макаланын алдын ала жарыяланган нускасы ачык репозиторийге чыкты."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Илимий иш",
+    "wordBatch": "13.6.0",
+    "ruSource": "препринт"
+  },
+  {
+    "id": "w-en-v136-045",
+    "ru": "insulating material",
+    "ky": "изоляциялоочу материал",
+    "cat": "Техника жана инженерия",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "",
+    "example": {
+      "ru": "The insulating material is between the plates.",
+      "ky": "Изоляциялоочу материал пластиналардын ортосунда."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Техника жана инженерия · электротехника жана мехатроника",
+    "wordBatch": "13.6.0",
+    "ruSource": "изоляционный материал"
+  },
+  {
+    "id": "w-en-v136-046",
+    "ru": "car sharing",
+    "ky": "унааны кыска мөөнөткө жалпы пайдалануу кызматы",
+    "cat": "Үй жана күнүмдүк жашоо",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "",
+    "example": {
+      "ru": "Car sharing is available in the city.",
+      "ky": "Шаарда унааны кыска мөөнөткө ижарага алуу кызматы бар."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Үй жана күнүмдүк жашоо",
+    "wordBatch": "13.6.0",
+    "ruSource": "каршеринг"
+  },
+  {
+    "id": "w-en-v136-047",
+    "ru": "monograph",
+    "ky": "бир теманы кеңири иликтеген илимий эмгек",
+    "cat": "Билим жана университет",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "",
+    "example": {
+      "ru": "The monograph focuses on the history of education.",
+      "ky": "Монография билим берүү тарыхына арналган."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Илимий иш",
+    "wordBatch": "13.6.0",
+    "ruSource": "монография"
+  },
+  {
+    "id": "w-en-v136-048",
+    "ru": "thermal resistance",
+    "ky": "жылуулук каршылыгы",
+    "cat": "Техника жана инженерия",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "",
+    "example": {
+      "ru": "The thermal resistance is listed in the table.",
+      "ky": "Жылуулук каршылыгы таблицада көрсөтүлгөн."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Техника жана инженерия · электротехника жана мехатроника",
+    "wordBatch": "13.6.0",
+    "ruSource": "тепловое сопротивление"
+  },
+  {
+    "id": "w-en-v136-049",
+    "ru": "taximeter",
+    "ky": "таксинин жол киресин эсептеген аспап",
+    "cat": "Үй жана күнүмдүк жашоо",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "",
+    "example": {
+      "ru": "The taximeter shows the fare.",
+      "ky": "Таксометр жол киренин баасын көрсөтөт."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Үй жана күнүмдүк жашоо",
+    "wordBatch": "13.6.0",
+    "ruSource": "таксометр"
+  },
+  {
+    "id": "w-en-v136-050",
+    "ru": "thesaurus",
+    "ky": "маанилеш же тематикалык байланыштагы сөздөрдүн сөздүгү",
+    "cat": "Билим жана университет",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "",
+    "example": {
+      "ru": "The thesaurus helped find terms with similar meanings.",
+      "ky": "Тезаурус мааниси жакын терминдерди табууга жардам берди."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Илимий иш",
+    "wordBatch": "13.6.0",
+    "ruSource": "тезаурус"
+  },
+  {
+    "id": "w-en-v136-051",
+    "ru": "temperature coefficient",
+    "ky": "температуралык коэффициент",
+    "cat": "Техника жана инженерия",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "",
+    "example": {
+      "ru": "The temperature coefficient depends on the material.",
+      "ky": "Температуралык коэффициент материалдан көз каранды."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Техника жана инженерия · электротехника жана мехатроника",
+    "wordBatch": "13.6.0",
+    "ruSource": "температурный коэффициент"
+  },
+  {
+    "id": "w-en-v136-052",
+    "ru": "stretching",
+    "ky": "булчуңдарды сунуу",
+    "cat": "Үй жана күнүмдүк жашоо",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "",
+    "example": {
+      "ru": "Gentle stretching is useful after training.",
+      "ky": "Машыгуудан кийин булчуңдарды жеңил сунуу пайдалуу."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Үй жана күнүмдүк жашоо",
+    "wordBatch": "13.6.0",
+    "ruSource": "растяжка"
+  },
+  {
+    "id": "w-en-v136-053",
+    "ru": "indexing",
+    "ky": "издөөнү жеңилдетүү үчүн маалыматка индекс түзүү",
+    "cat": "Билим жана университет",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "",
+    "example": {
+      "ru": "Indexing made record searches faster in the database.",
+      "ky": "Индекс түзүү маалымат базасынан жазууларды издөөнү тездетти."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Илимий иш",
+    "wordBatch": "13.6.0",
+    "ruSource": "индексирование"
+  },
+  {
+    "id": "w-en-v136-054",
+    "ru": "sampling rate",
+    "ky": "дискреттештирүү жыштыгы",
+    "cat": "Техника жана инженерия",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "",
+    "example": {
+      "ru": "The sampling rate is shown in the settings.",
+      "ky": "Дискреттештирүү жыштыгы жөндөөлөрдө көрсөтүлгөн."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Техника жана инженерия · электротехника жана мехатроника",
+    "wordBatch": "13.6.0",
+    "ruSource": "частота дискретизации"
+  },
+  {
+    "id": "w-en-v136-055",
+    "ru": "exercise machine",
+    "ky": "машыгуу жабдыгы",
+    "cat": "Үй жана күнүмдүк жашоо",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "",
+    "example": {
+      "ru": "There is a new exercise machine at the gym.",
+      "ky": "Залда жаңы машыгуу жабдыгы бар."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Үй жана күнүмдүк жашоо",
+    "wordBatch": "13.6.0",
+    "ruSource": "тренажёр"
+  },
+  {
+    "id": "w-en-v136-056",
+    "ru": "note-taking",
+    "ky": "сабактагы негизги маалыматты кыскача жазып алуу",
+    "cat": "Билим жана университет",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "",
+    "example": {
+      "ru": "Note-taking helps retain the main ideas of a lecture.",
+      "ky": "Кыскача жазып алуу лекциянын негизги ойлорун эстеп калууга жардам берет."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Илимий иш",
+    "wordBatch": "13.6.0",
+    "ruSource": "конспектирование"
+  },
+  {
+    "id": "w-en-v136-057",
+    "ru": "converter bit depth",
+    "ky": "өзгөрткүчтүн биттик ажыратуу жөндөмү",
+    "cat": "Техника жана инженерия",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "",
+    "example": {
+      "ru": "The converter bit depth is stated in the documentation.",
+      "ky": "Өзгөрткүчтүн биттик ажыратуу жөндөмү документте көрсөтүлгөн."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Техника жана инженерия · электротехника жана мехатроника",
+    "wordBatch": "13.6.0",
+    "ruSource": "разрядность преобразователя"
+  },
+  {
+    "id": "w-en-v136-058",
+    "ru": "sleep deprivation",
+    "ky": "уйкунун жетишсиздиги",
+    "cat": "Үй жана күнүмдүк жашоо",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "",
+    "example": {
+      "ru": "Sleep deprivation makes it hard to concentrate.",
+      "ky": "Уйкунун жетишсиздиги көңүл топтоого тоскоол болот."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Үй жана күнүмдүк жашоо",
+    "wordBatch": "13.6.0",
+    "ruSource": "недосыпание"
+  },
+  {
+    "id": "w-en-v136-059",
+    "ru": "classifier",
+    "ky": "объектти берилген топко таандык кылуучу модель",
+    "cat": "Билим жана университет",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "",
+    "example": {
+      "ru": "The classifier distinguishes two classes of images.",
+      "ky": "Классификатор сүрөттөрдүн эки классын айырмалайт."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Илимий иш",
+    "wordBatch": "13.6.0",
+    "ruSource": "классификатор"
+  },
+  {
+    "id": "w-en-v136-060",
+    "ru": "signal level",
+    "ky": "сигналдын деңгээли",
+    "cat": "Техника жана инженерия",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "",
+    "example": {
+      "ru": "The signal level is visible on the screen.",
+      "ky": "Экранда сигналдын деңгээли көрүнөт."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Техника жана инженерия · электротехника жана мехатроника",
+    "wordBatch": "13.6.0",
+    "ruSource": "уровень сигнала"
+  },
+  {
+    "id": "w-en-v136-061",
+    "ru": "self-service",
+    "ky": "өзүн-өзү тейлөө",
+    "cat": "Үй жана күнүмдүк жашоо",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "",
+    "example": {
+      "ru": "The café offers self-service.",
+      "ky": "Кафеде өзүн-өзү тейлөө бар."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Үй жана күнүмдүк жашоо",
+    "wordBatch": "13.6.0",
+    "ruSource": "самообслуживание"
+  },
+  {
+    "id": "w-en-v136-062",
+    "ru": "axiom",
+    "ky": "далилсиз негиз катары кабыл алынган жобо",
+    "cat": "Билим жана университет",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "",
+    "example": {
+      "ru": "An axiom is accepted without proof.",
+      "ky": "Аксиома далилсиз кабыл алынат."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Математика",
+    "wordBatch": "13.6.0",
+    "ruSource": "аксиома"
+  },
+  {
+    "id": "w-en-v136-063",
+    "ru": "reference voltage",
+    "ky": "эталондук чыңалуу",
+    "cat": "Техника жана инженерия",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "",
+    "example": {
+      "ru": "The reference voltage is stable.",
+      "ky": "Эталондук чыңалуу туруктуу."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Техника жана инженерия · электротехника жана мехатроника",
+    "wordBatch": "13.6.0",
+    "ruSource": "опорное напряжение"
+  },
+  {
+    "id": "w-en-v136-064",
+    "ru": "water heater",
+    "ky": "суу жылыткыч",
+    "cat": "Үй жана күнүмдүк жашоо",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "",
+    "example": {
+      "ru": "The water heater is switched off.",
+      "ky": "Суу жылыткыч өчүрүлгөн."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Үй жана күнүмдүк жашоо",
+    "wordBatch": "13.6.0",
+    "ruSource": "водонагреватель"
+  },
+  {
+    "id": "w-en-v136-065",
+    "ru": "lemma",
+    "ky": "теореманы далилдөөгө көмөктөшүүчү кошумча жобо",
+    "cat": "Билим жана университет",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "",
+    "example": {
+      "ru": "The lemma simplified the proof of the theorem.",
+      "ky": "Лемма теореманы далилдөөнү жеңилдетти."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Математика",
+    "wordBatch": "13.6.0",
+    "ruSource": "лемма"
+  },
+  {
+    "id": "w-en-v136-066",
+    "ru": "logic level",
+    "ky": "логикалык деңгээл",
+    "cat": "Техника жана инженерия",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "",
+    "example": {
+      "ru": "The logic level is shown on the graph.",
+      "ky": "Логикалык деңгээл графикте көрсөтүлөт."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Техника жана инженерия · электротехника жана мехатроника",
+    "wordBatch": "13.6.0",
+    "ruSource": "логический уровень"
+  },
+  {
+    "id": "w-en-v136-067",
+    "ru": "humidifier",
+    "ky": "аба нымдагыч",
+    "cat": "Үй жана күнүмдүк жашоо",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "",
+    "example": {
+      "ru": "There is a humidifier in the room.",
+      "ky": "Бөлмөдө аба нымдагыч турат."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Үй жана күнүмдүк жашоо",
+    "wordBatch": "13.6.0",
+    "ruSource": "увлажнитель"
+  },
+  {
+    "id": "w-en-v136-068",
+    "ru": "postulate",
+    "ky": "теориянын негизи катары кабыл алынган жобо",
+    "cat": "Билим жана университет",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "",
+    "example": {
+      "ru": "This postulate forms the basis of the model.",
+      "ky": "Бул постулат моделдин негизи болуп саналат."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Математика",
+    "wordBatch": "13.6.0",
+    "ruSource": "постулат"
+  },
+  {
+    "id": "w-en-v136-069",
+    "ru": "output voltage",
+    "ky": "чыгуу чыңалуусу",
+    "cat": "Техника жана инженерия",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "",
+    "example": {
+      "ru": "The output voltage is visible on the display.",
+      "ky": "Чыгуу чыңалуусу дисплейде көрүнөт."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Техника жана инженерия · электротехника жана мехатроника",
+    "wordBatch": "13.6.0",
+    "ruSource": "выходное напряжение"
+  },
+  {
+    "id": "w-en-v136-070",
+    "ru": "air exchange",
+    "ky": "аба алмашуу",
+    "cat": "Үй жана күнүмдүк жашоо",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "",
+    "example": {
+      "ru": "An open window improves air exchange.",
+      "ky": "Ачык терезе аба алмашууну жакшыртат."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Үй жана күнүмдүк жашоо",
+    "wordBatch": "13.6.0",
+    "ruSource": "воздухообмен"
+  },
+  {
+    "id": "w-en-v136-071",
+    "ru": "asymptote",
+    "ky": "ийри сызык чексиз жакындай турган түз сызык",
+    "cat": "Билим жана университет",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "",
+    "example": {
+      "ru": "The graph approaches the asymptote.",
+      "ky": "График асимптотага жакындайт."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Математика",
+    "wordBatch": "13.6.0",
+    "ruSource": "асимптота"
+  },
+  {
+    "id": "w-en-v136-072",
+    "ru": "input voltage",
+    "ky": "кирүү чыңалуусу",
+    "cat": "Техника жана инженерия",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "",
+    "example": {
+      "ru": "The input voltage is recorded in the log.",
+      "ky": "Кирүү чыңалуусу журналда жазылган."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Техника жана инженерия · электротехника жана мехатроника",
+    "wordBatch": "13.6.0",
+    "ruSource": "входное напряжение"
+  },
+  {
+    "id": "w-en-v136-073",
+    "ru": "space heater",
+    "ky": "бөлмө жылыткыч",
+    "cat": "Үй жана күнүмдүк жашоо",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "",
+    "example": {
+      "ru": "The space heater is next to the wall.",
+      "ky": "Бөлмө жылыткыч дубалдын жанында турат."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Үй жана күнүмдүк жашоо",
+    "wordBatch": "13.6.0",
+    "ruSource": "обогреватель"
+  },
+  {
+    "id": "w-en-v136-074",
+    "ru": "parabola",
+    "ky": "квадраттык функциянын графиги болгон ийри сызык",
+    "cat": "Билим жана университет",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "",
+    "example": {
+      "ru": "The parabola intersects the axis at two points.",
+      "ky": "Парабола окту эки чекитте кесип өтөт."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Математика",
+    "wordBatch": "13.6.0",
+    "ruSource": "парабола"
+  },
+  {
+    "id": "w-en-v136-075",
+    "ru": "frequency response",
+    "ky": "жыштык мүнөздөмөсү",
+    "cat": "Техника жана инженерия",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "",
+    "example": {
+      "ru": "The frequency response is shown on the graph.",
+      "ky": "Жыштык мүнөздөмөсү графикте көрсөтүлгөн."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Техника жана инженерия · электротехника жана мехатроника",
+    "wordBatch": "13.6.0",
+    "ruSource": "частотная характеристика"
+  },
+  {
+    "id": "w-en-v136-076",
+    "ru": "mixer tap",
+    "ky": "ысык жана муздак сууну аралаштырган кран",
+    "cat": "Үй жана күнүмдүк жашоо",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "",
+    "example": {
+      "ru": "The mixer tap in the kitchen is turned off.",
+      "ky": "Ашканадагы аралаштыргыч кран жабык."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Үй жана күнүмдүк жашоо",
+    "wordBatch": "13.6.0",
+    "ruSource": "смеситель"
+  },
+  {
+    "id": "w-en-v136-077",
+    "ru": "biostatistics",
+    "ky": "биология жана медицинадагы статистикалык талдоо",
+    "cat": "Билим жана университет",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "",
+    "example": {
+      "ru": "Biostatistics helps analyze medical data.",
+      "ky": "Биостатистика медициналык маалыматтарды талдоого жардам берет."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Маалымат жана изилдөө",
+    "wordBatch": "13.6.0",
+    "ruSource": "биостатистика"
+  },
+  {
+    "id": "w-en-v136-078",
+    "ru": "passband",
+    "ky": "өткөрүү тилкеси",
+    "cat": "Техника жана инженерия",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "",
+    "example": {
+      "ru": "The filter's passband is highlighted in colour.",
+      "ky": "Чыпканын өткөрүү тилкеси түс менен белгиленген."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Техника жана инженерия · электротехника жана мехатроника",
+    "wordBatch": "13.6.0",
+    "ruSource": "полоса пропускания"
+  },
+  {
+    "id": "w-en-v136-079",
+    "ru": "insulation material",
+    "ky": "жылуулук изоляциялоочу материал",
+    "cat": "Үй жана күнүмдүк жашоо",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "",
+    "example": {
+      "ru": "A new insulation material was chosen for the wall.",
+      "ky": "Дубал үчүн жылуулук изоляциялоочу жаңы материал тандалды."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Үй жана күнүмдүк жашоо",
+    "wordBatch": "13.6.0",
+    "ruSource": "утеплитель"
+  },
+  {
+    "id": "w-en-v136-080",
+    "ru": "bibliometrics",
+    "ky": "илимий эмгектерди сандык талдоо",
+    "cat": "Билим жана университет",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "",
+    "example": {
+      "ru": "Bibliometrics is used to analyze scholarly publications.",
+      "ky": "Библиометрия илимий эмгектерди талдоодо колдонулат."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Маалымат жана изилдөө",
+    "wordBatch": "13.6.0",
+    "ruSource": "библиометрия"
+  },
+  {
+    "id": "w-en-v136-081",
+    "ru": "cutoff frequency",
+    "ky": "кесүү жыштыгы",
+    "cat": "Техника жана инженерия",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "",
+    "example": {
+      "ru": "The cutoff frequency is marked on the graph.",
+      "ky": "Кесүү жыштыгы графикте белгиленген."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Техника жана инженерия · электротехника жана мехатроника",
+    "wordBatch": "13.6.0",
+    "ruSource": "частота среза"
+  },
+  {
+    "id": "w-en-v136-082",
+    "ru": "sealant",
+    "ky": "жаракаларды бүтөөчү зат",
+    "cat": "Үй жана күнүмдүк жашоо",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "",
+    "example": {
+      "ru": "The sealant closes a small gap.",
+      "ky": "Жарака бүтөгүч зат кичине жылчыкты жабат."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Үй жана күнүмдүк жашоо",
+    "wordBatch": "13.6.0",
+    "ruSource": "герметик"
+  },
+  {
+    "id": "w-en-v136-083",
+    "ru": "meta-analysis",
+    "ky": "бир нече изилдөөнүн жыйынтыгын бириктирген сандык талдоо",
+    "cat": "Билим жана университет",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "",
+    "example": {
+      "ru": "The meta-analysis combined data from five studies.",
+      "ky": "Метаанализ беш изилдөөнүн маалыматтарын бириктирди."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Маалымат жана изилдөө",
+    "wordBatch": "13.6.0",
+    "ruSource": "метаанализ"
+  },
+  {
+    "id": "w-en-v136-084",
+    "ru": "phase shift",
+    "ky": "фазанын жылышы",
+    "cat": "Техника жана инженерия",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "",
+    "example": {
+      "ru": "The phase shift is visible on the graph.",
+      "ky": "Графикте фазанын жылышы көрүнөт."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Техника жана инженерия · электротехника жана мехатроника",
+    "wordBatch": "13.6.0",
+    "ruSource": "фазовый сдвиг"
+  },
+  {
+    "id": "w-en-v136-085",
+    "ru": "water supply",
+    "ky": "суу менен камсыздоо",
+    "cat": "Үй жана күнүмдүк жашоо",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "",
+    "example": {
+      "ru": "The water supply has been restored.",
+      "ky": "Суу менен камсыздоо калыбына келтирилди."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Үй жана күнүмдүк жашоо",
+    "wordBatch": "13.6.0",
+    "ruSource": "водоснабжение"
+  },
+  {
+    "id": "w-en-v136-086",
+    "ru": "anonymization",
+    "ky": "маалыматтан инсанды аныктоо мүмкүнчүлүгүн жок кылуу",
+    "cat": "Билим жана университет",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "",
+    "example": {
+      "ru": "Anonymization protects the identities of study participants.",
+      "ky": "Анонимдештирүү изилдөөгө катышкандардын инсандыгын жашырат."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Маалымат жана изилдөө",
+    "wordBatch": "13.6.0",
+    "ruSource": "анонимизация"
+  },
+  {
+    "id": "w-en-v136-087",
+    "ru": "oscillation period",
+    "ky": "термелүү мезгили",
+    "cat": "Техника жана инженерия",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "",
+    "example": {
+      "ru": "The oscillation period is two seconds.",
+      "ky": "Термелүү мезгили эки секундга барабар."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Техника жана инженерия · электротехника жана мехатроника",
+    "wordBatch": "13.6.0",
+    "ruSource": "период колебаний"
+  },
+  {
+    "id": "w-en-v136-088",
+    "ru": "sewerage",
+    "ky": "саркынды сууларды чыгаруу тутуму",
+    "cat": "Үй жана күнүмдүк жашоо",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "",
+    "example": {
+      "ru": "The sewerage system in the house was checked.",
+      "ky": "Үйдөгү саркынды суу тутуму текшерилди."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Үй жана күнүмдүк жашоо",
+    "wordBatch": "13.6.0",
+    "ruSource": "канализация"
+  },
+  {
+    "id": "w-en-v136-089",
+    "ru": "encoding",
+    "ky": "маалыматты белгилүү кодго айландыруу",
+    "cat": "Билим жана университет",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "",
+    "example": {
+      "ru": "Encoding converts text into a sequence of code symbols.",
+      "ky": "Коддоо текстти код белгилеринин ырааттуулугуна айлантат."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Маалымат жана изилдөө",
+    "wordBatch": "13.6.0",
+    "ruSource": "кодирование"
+  },
+  {
+    "id": "w-en-v136-090",
+    "ru": "rounding error",
+    "ky": "тегеректөө катасы",
+    "cat": "Техника жана инженерия",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "",
+    "example": {
+      "ru": "The rounding error is small.",
+      "ky": "Тегеректөө катасы аз."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Техника жана инженерия · электротехника жана мехатроника",
+    "wordBatch": "13.6.0",
+    "ruSource": "погрешность округления"
+  },
+  {
+    "id": "w-en-v136-091",
+    "ru": "disinfection",
+    "ky": "микробдорду жок кылуу үчүн тазалоо",
+    "cat": "Үй жана күнүмдүк жашоо",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "",
+    "example": {
+      "ru": "Disinfection of the surface is complete.",
+      "ky": "Бетти дезинфекциялоо бүттү."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Үй жана күнүмдүк жашоо",
+    "wordBatch": "13.6.0",
+    "ruSource": "дезинфекция"
+  },
+  {
+    "id": "w-en-v136-092",
+    "ru": "decoding",
+    "ky": "коддолгон маалыматты кайра окула турган түргө келтирүү",
+    "cat": "Билим жана университет",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "",
+    "example": {
+      "ru": "Decoding restored the original text.",
+      "ky": "Коддон чыгаруу баштапкы текстти калыбына келтирди."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Маалымат жана изилдөө",
+    "wordBatch": "13.6.0",
+    "ruSource": "декодирование"
+  },
+  {
+    "id": "w-en-v136-093",
+    "ru": "limit deviation",
+    "ky": "чектүү четтөө",
+    "cat": "Техника жана инженерия",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "",
+    "example": {
+      "ru": "The limit deviation is specified in the drawing.",
+      "ky": "Чектүү четтөө чиймеде көрсөтүлгөн."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Техника жана инженерия · электротехника жана мехатроника",
+    "wordBatch": "13.6.0",
+    "ruSource": "предельное отклонение"
+  },
+  {
+    "id": "w-en-v136-094",
+    "ru": "dispenser",
+    "ky": "өлчөп чыгаруучу аспап",
+    "cat": "Үй жана күнүмдүк жашоо",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "",
+    "example": {
+      "ru": "The dispenser releases a small amount of soap.",
+      "ky": "Дозатор самынды аз өлчөмдө чыгарат."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Үй жана күнүмдүк жашоо",
+    "wordBatch": "13.6.0",
+    "ruSource": "дозатор"
+  },
+  {
+    "id": "w-en-v136-095",
+    "ru": "infinitive",
+    "ky": "этиштин жак жана сан боюнча өзгөрбөгөн баштапкы формасы",
+    "cat": "Билим жана университет",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "",
+    "example": {
+      "ru": "The infinitive does not indicate grammatical person.",
+      "ky": "Инфинитив этиштин грамматикалык жагын көрсөтпөйт."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Тил илими",
+    "wordBatch": "13.6.0",
+    "ruSource": "инфинитив"
+  },
+  {
+    "id": "w-en-v136-096",
+    "ru": "fitting dimension",
+    "ky": "отургузуу өлчөмү",
+    "cat": "Техника жана инженерия",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "",
+    "example": {
+      "ru": "The fitting dimension is marked in the drawing.",
+      "ky": "Отургузуу өлчөмү чиймеде белгиленген."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Техника жана инженерия · электротехника жана мехатроника",
+    "wordBatch": "13.6.0",
+    "ruSource": "посадочный размер"
+  },
+  {
+    "id": "w-en-v136-097",
+    "ru": "dust bag",
+    "ky": "чаң соргучтун чаң чогултуучу баштыгы",
+    "cat": "Үй жана күнүмдүк жашоо",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "",
+    "example": {
+      "ru": "The dust bag is already full.",
+      "ky": "Чаң чогултуучу баштык толуп калды."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Үй жана күнүмдүк жашоо",
+    "wordBatch": "13.6.0",
+    "ruSource": "пылесборник"
+  },
+  {
+    "id": "w-en-v136-098",
+    "ru": "morpheme",
+    "ky": "сөздүн мааниге ээ болгон эң кичине бөлүгү",
+    "cat": "Билим жана университет",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "",
+    "example": {
+      "ru": "A word can consist of several morphemes.",
+      "ky": "Сөз бир нече морфемадан турушу мүмкүн."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Тил илими",
+    "wordBatch": "13.6.0",
+    "ruSource": "морфема"
+  },
+  {
+    "id": "w-en-v136-099",
+    "ru": "surface roughness",
+    "ky": "беттин бүдүрлүүлүгү",
+    "cat": "Техника жана инженерия",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "",
+    "example": {
+      "ru": "The surface roughness is stated in the report.",
+      "ky": "Беттин бүдүрлүүлүгү отчётто көрсөтүлгөн."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Техника жана инженерия · электротехника жана мехатроника",
+    "wordBatch": "13.6.0",
+    "ruSource": "шероховатость поверхности"
+  },
+  {
+    "id": "w-en-v136-100",
+    "ru": "airplane mode",
+    "ky": "учак режими",
+    "cat": "Үй жана күнүмдүк жашоо",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "",
+    "example": {
+      "ru": "Turn on airplane mode on your phone.",
+      "ky": "Телефонуңда учак режимин күйгүз."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Үй жана күнүмдүк жашоо",
+    "wordBatch": "13.6.0",
+    "ruSource": "авиарежим"
   }
 ]

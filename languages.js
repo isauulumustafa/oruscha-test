@@ -31,7 +31,7 @@ const Course = (() => {
  }
  document.documentElement.dataset.course=lang;
  document.querySelector('.brand-flag').textContent=lang.toUpperCase();
- document.title=title+' үйрөнөм · v13.5.0';
+ document.title=title+' үйрөнөм · v13.6.1';
  const change=s=>s.replaceAll('Орусча',title).replaceAll('орусча',title.toLowerCase()).replaceAll('книга',sample);
  const walk=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
  let el;while(el=walk.nextNode())if(!el.parentElement.closest('script,style,.courses')&&/орусча/i.test(el.nodeValue))el.nodeValue=change(el.nodeValue);
