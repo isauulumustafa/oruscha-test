@@ -3,7 +3,7 @@ try {
 async function load(name){
  name=Course.prefix+name;
  if(typeof EmbeddedData!=='undefined')return EmbeddedData[name];
- const response=await fetch('./'+name+'.json?v=13.4.0');
+ const response=await fetch('./'+name+'.json?v=13.4.1');
  if(!response.ok)throw Error(name+' '+response.status);
  const bytes=await response.arrayBuffer();
  const digest=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes));
@@ -422,15 +422,17 @@ function cats(){return CATLIST}
 function fillT(){categoryOptions("ptopic")}
 function categoryOptions(id,all=true){const el=$(id),v=el.value;el.innerHTML=(all?'<option value="">Бардык темалар</option>':'')+cats().map(c=>'<option value="'+esc(c)+'">'+esc(c)+' ('+(index.categories.get(c)?.length||0)+')</option>').join("");if(cats().includes(v))el.value=v}
 function fillC(){fillT();for(const id of ["dc","reviewCat","dailyCat"])categoryOptions(id);categoryOptions("nc",false)}
-let dictPage=0,dictTimer;
+let dictPage=0,dictTimer,releaseOnly=false;
+const newReleaseRows=ST.filter(w=>typeof w.ruSource==="string"&&w.id.includes("-v134-"));const newReleaseIds=new Set(newReleaseRows.map(w=>w.id));
 function rd(){
  const t=nz($("se").value),c=$("dc").value,stOnly=$("dstar").value,pos=$("dpos").value;
  const tier=Course.lang==="ru"?$("dictTier").value:"learn";
- const learning=tier==="ref"?[]:W().filter(w=>matchCat(w,c)&&(stOnly==="1"?isStar(w.id):stateMatch(w,stOnly))&&(!pos||(pos==="?"?!w.pos:w.pos===pos))&&(index.search.get(w.id).ru.includes(t)||index.search.get(w.id).ky.includes(t)));
+ const learning=tier==="ref"?[]:W().filter(w=>(!releaseOnly||newReleaseIds.has(w.id))&&matchCat(w,c)&&(stOnly==="1"?isStar(w.id):stateMatch(w,stOnly))&&(!pos||(pos==="?"?!w.pos:w.pos===pos))&&(index.search.get(w.id).ru.includes(t)||index.search.get(w.id).ky.includes(t)));
  const customKeys=new Set(S.custom.map(w=>nz(w.ru)));
  const existingReference=referenceIndex.filter(w=>!customKeys.has(w.rkey));
  const ref=tier==="learn"||c||stOnly||pos?[]:existingReference.filter(w=>w.rkey.includes(t)||w.kkey.includes(t));
  const a=[...learning,...ref];
+ $('dictRelease').setAttribute('aria-pressed',String(releaseOnly));$('dictReleaseStatus').textContent=releaseOnly?'Акыркы жаңыртуу: '+a.length+' сөз':'';
  if(Course.lang==="ru")$("dictCorpusCount").textContent=(W().length+existingReference.length)+" сөз жалпы · "+W().length+" окуу · "+existingReference.length+" маалымдама"+((c||stOnly||pos)&&tier!=="learn"?" · чыпкалар окуу сөздөрүнө гана тиешелүү":"");
  const cIds=new Set(S.custom.map(x=>x.id));
  dictPage=Math.min(dictPage,Math.max(0,Math.ceil(a.length/10)-1));
@@ -456,8 +458,9 @@ function rd(){
   if(!save())return;reindex();fillC();build();renderDaily();rd()
  });
 }
+$("dictRelease").onclick=()=>{if(Course.lang==="ru"){$("extToday").click();return}releaseOnly=!releaseOnly;for(const id of ["se","dc","dstar","dpos"])$(id).value="";dictPage=0;rd()};
 $("dictTier").onchange=()=>{if($("dictTier").value==="ref")for(const id of ["dc","dstar","dpos"])$(id).value="";dictPage=0;rd()};
-$("dictClear").onclick=()=>{for(const id of ["dc","dstar","dpos"])$(id).value="";dictPage=0;rd()};$("se").oninput=()=>{clearTimeout(dictTimer);dictTimer=setTimeout(()=>{dictPage=0;rd()},180)};$("dc").onchange=$("dstar").onchange=$("dpos").onchange=()=>{dictPage=0;rd()};
+$("dictClear").onclick=()=>{releaseOnly=false;for(const id of ["dc","dstar","dpos"])$(id).value="";dictPage=0;rd()};$("se").oninput=()=>{clearTimeout(dictTimer);dictTimer=setTimeout(()=>{dictPage=0;rd()},180)};$("dc").onchange=$("dstar").onchange=$("dpos").onchange=()=>{dictPage=0;rd()};
 
 $("ad").onclick=()=>{
  $("am").textContent="";
@@ -671,6 +674,8 @@ if(Course.lang==="ru"){
  $("extAgain").onclick=()=>rate(false);$("extKnow").onclick=()=>rate(true);
 }
 
+$("releaseWords").onclick=()=>{if(Course.lang==="ru"){$("extToday").click();return}releaseOnly=true;for(const id of ["se","dc","dstar","dpos"])$(id).value="";dictPage=0;document.querySelector('[data-p="dict"]').click()};
+if(Course.lang==="ru"){$("releaseCount").textContent="Жаңыртылган "+extensionRows.filter(w=>w.enriched).length+" сөз";$("releaseBlurb").textContent="Заманбап мааниси, басымы жана мисалы кошулган карточкалар.";$("releaseWords").textContent="Жаңыртылган 40 сөздү ачуу";}else{$("releaseCount").textContent="Жаңы "+newReleaseRows.length+" сөз · "+ST.length+" карточка";$("releaseBlurb").textContent="Орус тилиндеги сөздөрдөн которулган. Кыргызча мааниси жана мисалдары бар.";$("releaseWords").textContent="Жаңы "+newReleaseRows.length+" сөздү ачуу";$("dictRelease").textContent="Жаңы "+newReleaseRows.length+" сөз";}
 document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{
  stopBlitz();
  document.querySelectorAll(".tab").forEach(x=>{x.classList.toggle("on",x===b);if(x===b)x.setAttribute("aria-current","page");else x.removeAttribute("aria-current")});
@@ -727,6 +732,7 @@ function bindSwipe(rows){
 }
 
 $("quizSize").value=S.quizSize;applyTheme();initPhrases();fillC();fillPos();restoreDailySettings();renderDaily();build();if(storageBlocked)storageError();renderAnalytics();document.querySelector(".tab.on").setAttribute("aria-current","page");
+if(new URL(location.href).searchParams.get("new")==="1")$("releaseWords").click();
 
 } catch(error){console.error(error); const msg=document.createElement('p');msg.textContent='Сөздүк жүктөлгөн жок. Интернетти текшерип, баракты жаңыртыңыз.';msg.setAttribute('role','alert');document.querySelector('main').prepend(msg);}
 })();
