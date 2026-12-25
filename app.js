@@ -3,7 +3,7 @@ try {
 async function load(name){
  name=Course.prefix+name;
  if(typeof EmbeddedData!=='undefined')return EmbeddedData[name];
- const response=await fetch('./'+name+'.json?v=13.6.1');
+ const response=await fetch('./'+name+'.json?v=13.6.1'+(name==='reference-ru'?'-r1':''));
  if(!response.ok)throw Error(name+' '+response.status);
  const bytes=await response.arrayBuffer();
  const digest=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes));
