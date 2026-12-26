@@ -1,60 +1,45 @@
 'use strict';
 (() => {
- const service=navigator.serviceWorker, status=document.getElementById('pwaStatus');
- const install=document.getElementById('pwaInstall'), update=document.getElementById('pwaUpdate');
- let prompt=null,reg=null,ready=false,sequence=0,controlled=!!service?.controller,needsReload=false,checking=false;
- function show(){status.textContent=ready?(navigator.onLine?'✓ Интернетсиз колдонууга даяр':'✓ Интернетсиз режим'):'Интернетсиз режим азырынча даяр эмес'}
+ const service=navigator.serviceWorker;
+ const panel=document.getElementById('deviceActions'),status=document.getElementById('pwaStatus'),install=document.getElementById('pwaInstall'),update=document.getElementById('pwaUpdate'),result=document.getElementById('updateResult'),recovery=document.getElementById('pwaRecovery'),profile=document.getElementById('profileBtn');
+ let prompt=null,reg=null,sequence=0,controlled=!!service?.controller,needsReload=false,updateFailed=false;
+ const showPanel=()=>{panel.hidden=[status,install,update,result,recovery].every(e=>e.hidden);profile.setAttribute('aria-label',needsReload?'Ранг жана прогресс, жаңы нуска даяр':'Ранг жана прогресс');profile.classList.toggle('update-ready',needsReload)};
+ function setNotice(el,text){el.textContent=text;el.hidden=!text;showPanel()}
+ const recoveryURL=new URL('./update.html',location.href),lang=new URL(location.href).searchParams.get('lang');if(lang)recoveryURL.searchParams.set('lang',lang);recovery.href=recoveryURL.href;
+ function reloadReady(){needsReload=true;update.hidden=false;status.hidden=true;recovery.hidden=true;setNotice(result,'Жаңы нуска даяр. Кайра ачканда сакталган прогресс калат.')}
+ function fail(text){if(needsReload)return;updateFailed=true;recovery.hidden=false;setNotice(result,text)}
  async function verify(){
    const current=++sequence,worker=service?.controller;
-   if(!worker){ready=false;show();return}
+   if(!worker)return;
    const channel=new MessageChannel();
    const ok=await new Promise(resolve=>{
      const timeout=setTimeout(()=>resolve(false),25000);
-     channel.port1.onmessage=e=>{clearTimeout(timeout);resolve(e.data?.ok&&e.data?.version==='13.7.6')};
+     channel.port1.onmessage=e=>{clearTimeout(timeout);resolve(e.data?.ok&&e.data?.version==='13.7.7')};
      try{worker.postMessage({type:'verify'},[channel.port2])}catch{clearTimeout(timeout);resolve(false)}
    });
-   channel.port1.close();if(current===sequence){ready=!!ok;show()}
+   channel.port1.close();if(current!==sequence||needsReload)return;
+   if(ok){status.hidden=true;if(!updateFailed)recovery.hidden=true;showPanel()}
+   else{recovery.hidden=false;setNotice(status,'Офлайн файлдар толук эмес. Интернетке кошулуп, калыбына келтир.')}
  }
- window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();prompt=e;install.hidden=false});
- install.onclick=async()=>{if(prompt){const p=prompt;prompt=null;install.hidden=true;await p.prompt()}};
- window.addEventListener('appinstalled',()=>{install.hidden=true;prompt=null});
- show();if(!service||!isSecureContext)return;
- update.hidden=false;update.textContent="Жаңыртууну текшерүү";
- const result=document.getElementById("updateResult");
- function reloadReady(){
-   needsReload=true;update.hidden=false;update.textContent='Жаңы нусканы ачуу';
-   result.textContent='Жаңыртуу даяр. Кайра ачканда сакталган прогресс калат.';
- }
+ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();prompt=e;install.hidden=false;showPanel()});
+ install.onclick=async()=>{if(prompt){const p=prompt;prompt=null;install.hidden=true;showPanel();await p.prompt()}};
+ window.addEventListener('appinstalled',()=>{install.hidden=true;prompt=null;showPanel()});
+ update.onclick=()=>{if(needsReload)location.reload()};
+ if(!service||!isSecureContext){setNotice(status,'Офлайн колдонуу бул браузерде жеткиликсиз.');return}
  function observe(worker){
    if(!worker)return;
    const report=()=>{
-     if(worker.state==='redundant'&&!needsReload)result.textContent='Жаңы файлдар толук жүктөлгөн жок. Кайра аракет кыл.';
+     if(worker.state==='redundant'&&!needsReload)fail('Жаңы файлдар толук жүктөлгөн жок. Кайра аракет кыл.');
      if(worker.state==='activated'&&controlled&&worker!==service.controller)reloadReady();
    };
    worker.addEventListener('statechange',report);report();
  }
- update.onclick=async()=>{
-   if(needsReload){location.reload();return}
-   if(checking)return;
-   if(!navigator.onLine){result.textContent='Интернет жок. Жаңыртууну тармакка кошулганда текшер.';return}
-   if(!reg){result.textContent='Жаңыртуу кызматы даяр эмес. Баракты кайра ач.';return}
-   checking=true;update.disabled=true;result.textContent='Текшерилүүдө…';
-   try{
-     await reg.update();
-     if(needsReload)return;
-     if(reg.installing||reg.waiting){result.textContent='Жаңы файлдар жүктөлүүдө…';observe(reg.installing||reg.waiting)}
-     else{
-       await verify();
-       if(!needsReload)result.textContent=ready?'Акыркы нуска орнотулган · v13.7.6':'Офлайн файлдар толук эмес. Интернетти текшерип, кайра аракет кыл.';
-     }
-   }catch{if(!needsReload)result.textContent='Жаңыртуу текшерилген жок. Интернетти текшерип, кайра аракет кыл.'}
-   finally{checking=false;update.disabled=false}
- };
+ async function check(){if(!reg||!navigator.onLine||needsReload)return;try{await reg.update();updateFailed=false;if(!needsReload)setNotice(result,'');if(reg.installing||reg.waiting)observe(reg.installing||reg.waiting);await verify()}catch{fail('Жаңыртуу текшерилген жок. Интернетти текшерип, кайра аракет кыл.')}}
  service.addEventListener('controllerchange',()=>{if(controlled)reloadReady();controlled=true;verify()});
- window.addEventListener('online',()=>{if(!needsReload)result.textContent='';verify();reg?.update().catch(()=>{})});
+ window.addEventListener('online',()=>{verify();check()});
  window.addEventListener('offline',verify);
  service.register('./sw.js',{updateViaCache:'none'}).then(async r=>{
-   reg=r;r.addEventListener('updatefound',()=>observe(r.installing));observe(r.installing);await service.ready;await verify();if(navigator.onLine)r.update().catch(()=>{});
-   setInterval(()=>{if(navigator.onLine)r.update().catch(()=>{})},300000);
- }).catch(()=>{ready=false;show()});
+   reg=r;r.addEventListener('updatefound',()=>observe(r.installing));observe(r.installing);await service.ready;await verify();await check();
+   setInterval(check,300000);
+ }).catch(()=>fail('Офлайн файлдар даярдалган жок. Интернетке кошулуп, калыбына келтир.'));
 })();

@@ -395,3 +395,8 @@ body.quiz-screen .pwa-status{display:none!important}
 
 /* V13.7.6: no duplicate daily navigation. */
 #restartToday{min-height:44px;margin-top:8px;width:100%;max-width:400px;font-size:13px}
+
+/* V13.7.7: numeric footer, rank-owned progress, on-demand app actions. */
+.release-footer{margin:14px 0 0;text-align:center;color:var(--mut);font-size:12px;font-variant-numeric:tabular-nums;padding:4px 0}
+.rank-overview{margin:14px 0}.rank-overview h3{margin:0 0 8px}.rank-overview .st{grid-template-columns:repeat(4,minmax(0,1fr));min-height:0;gap:8px}.rank-overview .s{box-shadow:none;border:1px solid var(--line);border-radius:10px;text-align:center;padding:10px 6px}.rank-overview .s b{font-variant-numeric:tabular-nums}.device-actions:not([hidden]){display:flex;flex-wrap:wrap;gap:8px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px;margin:12px 0}.device-actions p{width:100%;font-size:13px;color:var(--mut);margin:0}.device-actions .btn{min-height:44px;display:inline-flex;align-items:center;text-decoration:none}.device-actions [hidden]{display:none!important}#profileBtn.update-ready{outline:2px solid var(--blue);outline-offset:2px}
+@media(max-width:620px){.rank-overview .st{grid-template-columns:repeat(2,minmax(0,1fr))}.rank-overview .s b{font-size:22px}.rank-overview .s span{font-size:13px}}
