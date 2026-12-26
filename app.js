@@ -3,7 +3,7 @@ try {
 async function load(name){
  name=Course.prefix+name;
  if(typeof EmbeddedData!=='undefined')return EmbeddedData[name];
- const response=await fetch('./'+name+'.json?v=13.7.8');
+ const response=await fetch('./'+name+'.json?v=13.7.9');
  if(!response.ok)throw Error(name+' '+response.status);
  const bytes=await response.arrayBuffer();
  const digest=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes));
@@ -645,7 +645,7 @@ function downloadText(text,filename){
 $('expBtn').onclick=()=>{
  const raw=broken?store.raw:committed;
  if(raw===null){storageError();return}
- downloadText(broken?raw:JSON.stringify({...JSON.parse(raw),course:Course.lang}),Course.lang+'_til_'+(broken?'original_':'v13.7.8_')+today()+'.json');
+ downloadText(broken?raw:JSON.stringify({...JSON.parse(raw),course:Course.lang}),Course.lang+'_til_'+(broken?'original_':'v13.7.9_')+today()+'.json');
  $('bkMsg').textContent='Файл экспортко даярдалды.';
 };
 function replaceProfile(text,backup,legacy=false){
@@ -764,6 +764,7 @@ function renderExtended(reset=false){
  $("extWord").textContent=extCurrent?(extCurrent.stress||extCurrent.ru):"Табылган жок";
  $("extQuality").textContent=extCurrent?(extCurrent.enriched?"Окууга ылайыкталган · редакциялык сунуш · "+extCurrent.topic:extCurrent.source?"Булактык · Юдахин, 1965 · маанисин текшер":"Негизги окуу карточкасы"):"";
  if(extCurrent?.variants)$("extQuality").textContent+=" · Басымы маанисине жараша өзгөрүшү мүмкүн.";
+ if(extCurrent?.source&&["за","вне","сверх","вот"].includes(extCurrent.ru))$("extQuality").textContent+=" · Бул кызматчы сөздүн басымы сүйлөмгө жараша болот.";
  $("extTranslation").textContent=extCurrent?.ky||"";
  $("extPart").textContent=extCurrent?.pos||"";
  $("extHistorical").textContent=extCurrent?.enriched?"Юдахин, 1965: "+extCurrent.historical:"";
