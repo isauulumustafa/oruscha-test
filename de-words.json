@@ -15364,16 +15364,26 @@
     "example": null
   },
   {
-    "ky": "токтотуу",
+    "ky": "бир ишти токтотуу",
     "pos": "Этиш",
     "cat": "Жалпы аракеттер",
     "lvl": "B1",
     "emo": "",
     "id": "w-de-1157",
-    "ru": "hör auf",
+    "ru": "aufhören",
     "stress": "",
     "gender": "",
-    "example": null
+    "example": {
+      "ru": "Hör auf zu schreien!",
+      "ky": "Кыйкырганыңды токтот!"
+    },
+    "accepted": [
+      "damit aufhören"
+    ],
+    "spellingAliases": [
+      "hör auf"
+    ],
+    "meaningVersion": 13717
   },
   {
     "ky": "жөнгө келтирүү",
@@ -15900,10 +15910,21 @@
     "lvl": "B1",
     "emo": "",
     "id": "w-de-1197",
-    "ru": "gute Besserung",
+    "ru": "gesund werden",
     "stress": "",
     "gender": "",
-    "example": null
+    "example": {
+      "ru": "Ich möchte schnell wieder gesund werden.",
+      "ky": "Мен тезирээк айыккым келет."
+    },
+    "accepted": [
+      "genesen",
+      "wieder gesund werden"
+    ],
+    "spellingAliases": [
+      "gute Besserung"
+    ],
+    "meaningVersion": 13717
   },
   {
     "ky": "сезүү",
@@ -20010,16 +20031,26 @@
     "articleBasis": "editorial"
   },
   {
-    "ky": "токтотуу",
+    "ky": "бир ишти токтотуу",
     "pos": "Этиш",
     "cat": "Жалпы аракеттер",
     "lvl": "A2",
     "emo": "",
     "id": "w-de-1497",
-    "ru": "hör auf",
+    "ru": "aufhören",
     "stress": "",
     "gender": "",
-    "example": null
+    "example": {
+      "ru": "Hör auf zu schreien!",
+      "ky": "Кыйкырганыңды токтот!"
+    },
+    "accepted": [
+      "damit aufhören"
+    ],
+    "spellingAliases": [
+      "hör auf"
+    ],
+    "meaningVersion": 13717
   },
   {
     "ky": "өзгөрүү",
@@ -26357,8 +26388,8 @@
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Wir werden gegen sieben ankommen.",
-      "ky": "Биз болжол менен жетиде келебиз."
+      "ru": "Wir brauchen ungefähr zehn Minuten.",
+      "ky": "Бизге болжол менен он мүнөт керек."
     }
   },
   {
@@ -26923,8 +26954,8 @@
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Teilweise hast du recht.",
-      "ky": "Сен жарым-жартылай туура айтасың."
+      "ru": "Das stimmt nur teilweise.",
+      "ky": "Бул жарым-жартылай гана туура."
     }
   },
   {
@@ -27494,8 +27525,8 @@
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Versuchen Sie, mich einzuholen.",
-      "ky": "Мени кууп жетүүгө аракет кыл."
+      "ru": "Ich kann noch aufholen.",
+      "ky": "Мен дагы эле кууп жете алам."
     }
   },
   {
@@ -36443,7 +36474,7 @@
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Ich stimme voll und ganz zu.",
+      "ru": "Ich bin völlig einverstanden.",
       "ky": "Мен толугу менен макулмун."
     }
   },
@@ -36882,13 +36913,20 @@
     "lvl": "A2",
     "emo": "",
     "id": "w-de-2620",
-    "ru": "denke",
+    "ru": "nachdenken",
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Ich muss nachdenken.",
-      "ky": "Мага ойлонуп көрүү керек."
-    }
+      "ru": "Ich muss darüber nachdenken.",
+      "ky": "Бул тууралуу ойлонуп көрүшүм керек."
+    },
+    "accepted": [
+      "darüber nachdenken"
+    ],
+    "spellingAliases": [
+      "denke"
+    ],
+    "meaningVersion": 13717
   },
   {
     "ky": "түшүнүп алуу",
@@ -37106,13 +37144,23 @@
     "lvl": "B1",
     "emo": "",
     "id": "w-de-2634",
-    "ru": "ertragen",
+    "ru": "hinaustragen",
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Bringen Sie den Stuhl mit in den Garten.",
-      "ky": "Отургучту короого алып чык."
-    }
+      "ru": "Kannst du den Stuhl hinaustragen?",
+      "ky": "Отургучту сыртка алып чыга аласыңбы?"
+    },
+    "accepted": [
+      "nach draußen bringen",
+      "nach draußen tragen",
+      "herausbringen",
+      "raustragen"
+    ],
+    "spellingAliases": [
+      "ertragen"
+    ],
+    "meaningVersion": 13717
   },
   {
     "ky": "өткөрүп жиберүү",
@@ -37160,19 +37208,28 @@
     }
   },
   {
-    "ky": "токтотуу",
+    "ky": "унааны токтотуу",
     "pos": "Этиш",
     "cat": "Жалпы аракеттер",
     "lvl": "A2",
     "emo": "",
     "id": "w-de-2638",
-    "ru": "hör auf",
+    "ru": "stoppen",
     "stress": "",
     "gender": "",
     "example": {
       "ru": "Stoppen Sie das Auto.",
-      "ky": "Машинаны токтот."
-    }
+      "ky": "Унааны токтотуңуз."
+    },
+    "accepted": [
+      "anhalten",
+      "das Auto stoppen",
+      "das Auto anhalten"
+    ],
+    "spellingAliases": [
+      "hör auf"
+    ],
+    "meaningVersion": 13717
   },
   {
     "ky": "токтоо",
@@ -37181,13 +37238,21 @@
     "lvl": "A2",
     "emo": "",
     "id": "w-de-2639",
-    "ru": "hör auf",
+    "ru": "anhalten",
     "stress": "",
     "gender": "",
     "example": {
       "ru": "Der Bus hielt an.",
       "ky": "Автобус токтоду."
-    }
+    },
+    "accepted": [
+      "stehen bleiben",
+      "stoppen"
+    ],
+    "spellingAliases": [
+      "hör auf"
+    ],
+    "meaningVersion": 13717
   },
   {
     "ky": "өтүү",
@@ -37284,8 +37349,8 @@
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Wir verließen das Haus.",
-      "ky": "Биз үйдөн чыктык."
+      "ru": "Geh raus an die frische Luft!",
+      "ky": "Таза абага чык!"
     }
   },
   {

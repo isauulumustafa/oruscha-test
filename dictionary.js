@@ -99,8 +99,17 @@ const Vocabulary = (() => {
       const used=new Set();
       return list.filter(w=>{const k=search.get(w.id).key;if(used.has(k))return false;used.add(k);return true});
     }
+    const examples=new Map();
+    for(const w of rows){
+      if(!personal.has(w.id)&&w.example?.ru&&w.example.ky&&(!w.unscored||w.reviewContext))
+        examples.set(search.get(w.id).key,w.example);
+    }
+    function exampleFor(w){
+      if(w.unscored&&!w.reviewContext)return null;
+      return w.example||(!personal.has(w.id)&&examples.get(search.get(w.id)?.key))||null;
+    }
     const ambiguous=w=>(senses.get(search.get(w.id).ru)?.size||0)>1;
-    return {rows,byId,byRu,categories,search,matches,distinct,duplicates,ambiguous,
+    return {exampleFor,rows,byId,byRu,categories,search,matches,distinct,duplicates,ambiguous,
       otherMeanings,validOptions,conflict,canWrite:w=>eligible.has(w.id),answersMatch,choices};
   }
   return {languages,exact,searchKey,idFor,availableId,create,shuffle,display};

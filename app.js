@@ -3,7 +3,7 @@ try {
 async function load(name){
  name=Course.prefix+name;
  if(typeof EmbeddedData!=='undefined')return EmbeddedData[name];
- const response=await fetch('./'+name+'.json?v=13.7.16');
+ const response=await fetch('./'+name+'.json?v=13.7.17');
  if(!response.ok)throw Error(name+' '+response.status);
  const bytes=await response.arrayBuffer();
  const digest=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes));
@@ -102,9 +102,9 @@ function scoredId(id){const w=index.byId.get(id);return !!w&&!w.unscored}
 function stats(){
  refreshMembership();const {manual,retry}=membership;
  const n=Date.now(),t=today(),y=locDay(-1);
- if(S.nt.d!==t){S.nt={d:t,n:0};S.dailyCorrect=[]}else if(S.dailyCorrect.length)S.nt.n=S.dailyCorrect.filter(id=>(S.notebook[t]||[]).includes(id)).length;
+ if(S.studyPosition&&S.studyPosition.date!==t)delete S.studyPosition; if(S.nt.d!==t){S.nt={d:t,n:0};S.dailyCorrect=[]}else if(S.dailyCorrect.length)S.nt.n=S.dailyCorrect.filter(id=>(S.notebook[t]||[]).includes(id)).length;
  $("a1").textContent=Course.lang==="ru"?W().length+referenceIndex.length-S.custom.filter(w=>!builtinById.has(w.id)&&refNames.has(nz(w.ru))).length:W().length;
- $("a1Label").textContent="Карточкалар";
+ $("a1Label").textContent=Course.lang==="ru"?"Жазуу":"Окуу карточкасы";
  let mastered=0,due=0;
  for(const [id,card] of Object.entries(S.cards)){
    if(manual.has(id)||!scoredId(id))continue;
@@ -143,7 +143,7 @@ function relatedMeanings(w){
  if(!rows.length)return "";
  return '<details class="related"><summary>Башка маанилери · '+rows.length+'</summary>'+rows.map(v=>'<div><strong lang="'+Course.lang+'">'+esc(sf(v))+'</strong> · '+esc(v.pos||'')+'<p>'+esc(v.ky)+'</p>'+(getEx(v)?'<span lang="'+Course.lang+'">'+esc(v.example.ru)+'</span><p>'+esc(v.example.ky)+'</p>':'')+'</div>').join("")+'</details>';
 }
-function getEx(w){return w.unscored&&!w.reviewContext?null:w.example||null}
+function getEx(w){return index.exampleFor(w)}
 const visibleGloss=w=>w.unscored&&w.reviewNote?w.reviewNote:w.ky;
 function grade(id,ok,written=false){
   const old=S.cards[id];
@@ -504,12 +504,12 @@ function rd(){
    const rank=w=>{const s=index.search.get(w.id);return (s?[s.ru,s.full,s.ky,...s.aliases]:[w.rkey,w.kkey]).includes(t)?0:1};
    return rank(a)-rank(b);
  });
- $('dictRelease').setAttribute('aria-pressed',String(releaseOnly));$('dictReleaseStatus').textContent=releaseOnly?'Акыркы топтом · '+a.length+' сөз':'';
- if(Course.lang==="ru")$("dictCorpusCount").textContent=(W().length+existingReference.length)+" сөз жалпы · "+W().length+" окуу · "+existingReference.length+" маалымдама"+((c||stOnly||pos)&&tier!=="learn"?" · чыпкалар окуу сөздөрүнө гана тиешелүү":"");
+ $('dictRelease').setAttribute('aria-pressed',String(releaseOnly));$('dictReleaseStatus').textContent=releaseOnly?'Акыркы топтом · '+a.length+' жазуу':'';
+ if(Course.lang==="ru")$("dictCorpusCount").textContent=(W().length+existingReference.length)+" жазуу · "+W().length+" окуу карточкасы · "+existingReference.length+" маалымдама"+((c||stOnly||pos)&&tier!=="learn"?" · чыпкалар окуу сөздөрүнө гана тиешелүү":"");
  const cIds=new Set(S.custom.map(x=>x.id));
  dictPage=Math.min(dictPage,Math.max(0,Math.ceil(a.length/10)-1));
- $('dictSummary').textContent=(c||'Бардык темалар')+' · '+a.length+' сөз';
- $('dictActive').textContent=[a.length+' сөз',c,pos&&pos!=='?'?pos:'',stOnly?$('dstar').selectedOptions[0].textContent:''].filter(Boolean).join(' · ');
+ $('dictSummary').textContent=(c||'Бардык темалар')+' · '+a.length+' жазуу';
+ $('dictActive').textContent=[a.length+' жазуу',c,pos&&pos!=='?'?pos:'',stOnly?$('dstar').selectedOptions[0].textContent:''].filter(Boolean).join(' · ');
  $('wl').innerHTML=a.slice(dictPage*10,dictPage*10+10).map((w,i)=>w.reference?'<article class="reference-row"><span class="m sm">'+(dictPage*10+i+1)+'</span><div><button type="button" class="word-detail-link" data-ext-word="'+esc(w.ru)+'" lang="ru">'+esc(w.display)+'</button><span class="reference-note">'+(w.learning?"Окууга ылайыкталган · редакциялык сунуш":"Маалымдама · Юдахин · текшерүү керек")+'</span></div><span lang="ky">'+esc(w.learning?.ky||w.ky.join("; "))+'</span></article>':compactRows([w],dictPage*10+i)+(cIds.has(w.id)?'<button class="btn r sm" data-del="'+esc(w.id)+'">Жеке сөздү өчүрүү</button>':'')).join('')||'<p class="m">Табылган жок.</p>';
  pager('dictPager',a.length,dictPage,n=>{dictPage=n;rd()});bindWordRows($('wl'));
  $("wl").querySelectorAll("[data-ext-word]").forEach(b=>b.onclick=()=>openExtended(b.dataset.extWord));
@@ -584,6 +584,11 @@ function syncStart(){
  $("dailyLevelQuick").value=S.dailyLv;$("dailySizeQuick").value=String(S.dailySize);$("levelApplyNow").hidden=!exists||!!S.session||!needs;
  $("levelFeedback").textContent=S.session&&needs?"Деңгээл/сан сакталды. Учурдагы тестти улант же жаңы тестти башта.":needs&&mismatch.length?"Тандалган деңгээлге "+mismatch.length+" бүтө элек сөз туура келбейт; жаңыртуу керек.":short?"Ушул шартта "+usable.length+" / "+goal+" сөз даяр. Жөндөөлөрдү өзгөртө аласың.":priorLevel?priorLevel+" мурда туура жооп берилген башка деңгээлдеги сөз сакталып калды. Жаңы сөздөр тандалган деңгээлден.":"";
 }
+function studyKey(){return JSON.stringify([today(),S.dailyCat,S.dailyPos,S.dailyLv,S.dailySize,S.goal,S.notebook[today()],studyRows.map(w=>w.id)])}
+function rememberStudy(){
+ if(!studyRows.length||storageBlocked)return;
+ S.studyPosition={date:today(),group:studyKey(),id:studyRows[studyAt].id,shown:studyShown};save();
+}
 function stopStudy(){studyRows=[];studyAt=0;studyShown=false;$("dailyStudy").hidden=true;$("studyHome").hidden=false;}
 function drawStudy(){
  const w=studyRows[studyAt];if(!w){stopStudy();return}studyShown=false;
@@ -602,17 +607,22 @@ $("startToday").onclick=()=>{
  const rows=dailyWords().filter(w=>!w.unscored),correct=new Set(S.nt.d===today()?S.dailyCorrect:[]),remaining=rows.filter(w=>!correct.has(w.id));
  studyRows=(remaining.length?remaining:rows).slice(0,5);
  if(!studyRows.length){$("studyCaption").textContent="Бул шартка ылайык сөз жок. Тизме жөндөөлөрүн өзгөрт."; $("notebookShell").open=true;return}
- studyAt=0;$("studyHome").hidden=true;$("dailyStudy").hidden=false;drawStudy();$("studyReveal").focus();
+ const saved=S.studyPosition;
+ const resume=saved?.date===today()&&saved.group===studyKey();
+ studyAt=resume?Math.max(0,studyRows.findIndex(w=>w.id===saved.id)):0;
+ $("studyHome").hidden=true;$("dailyStudy").hidden=false;drawStudy();
+ if(resume&&saved.shown===true&&studyRows[studyAt].id===saved.id)$("studyReveal").click();
+ else{rememberStudy();$("studyReveal").focus();}
 };
 $("studyClose").onclick=()=>{stopStudy();syncStart();$("startToday").focus()};
 $("studyListen").onclick=()=>{const w=studyRows[studyAt];if(w)say(w.article?sf(w):w.ru)};
-$("studyReveal").onclick=()=>{const w=studyRows[studyAt];if(!w)return;studyShown=true;$("studyMeaning").hidden=false;$("studyExample").hidden=!$("studyExample").textContent;$("studyTranslation").hidden=!$("studyTranslation").textContent;$("studyReveal").hidden=true;const next=studyAt+1<studyRows.length?"studyNext":"studyTest";$(next).hidden=false;$(next).focus()};
-$("studyNext").onclick=()=>{if(studyShown&&studyAt+1<studyRows.length){studyAt++;drawStudy();$("studyReveal").focus()}};
-$("studyTest").onclick=()=>{if(!studyShown||!studyRows.length)return;const batch=studyRows.slice();stopStudy();launchQuiz(batch);};
+$("studyReveal").onclick=()=>{const w=studyRows[studyAt];if(!w)return;studyShown=true;rememberStudy();$("studyMeaning").hidden=false;$("studyExample").hidden=!$("studyExample").textContent;$("studyTranslation").hidden=!$("studyTranslation").textContent;$("studyReveal").hidden=true;const next=studyAt+1<studyRows.length?"studyNext":"studyTest";$(next).hidden=false;$(next).focus()};
+$("studyNext").onclick=()=>{if(studyShown&&studyAt+1<studyRows.length){studyAt++;drawStudy();rememberStudy();$("studyReveal").focus()}};
+$("studyTest").onclick=()=>{if(!studyShown||!studyRows.length)return;const batch=studyRows.slice();delete S.studyPosition;stopStudy();save();launchQuiz(batch);};
 $("restartToday").onclick=()=>{
  if(storageBlocked){storageError();return}if(!S.session)return;
  if(!confirm("Сакталган тесттин жооп берилбеген суроолорун калтырып, жаңы сабак баштайсыңбы? Мурдагы туура жооптор, упай жана кайталоо тарыхы сакталат."))return;
- S.session=null;if(!save()){syncStart();return}
+ S.session=null;delete S.studyPosition;if(!save()){syncStart();return}
  const st=dailyStatus();if(st.exists&&(st.mismatch.length>0||st.ids.length!==st.goal)){if(!rebuildToday({ask:false})){syncStart();return}}
  syncStart();$("startToday").click();
 };
@@ -677,7 +687,7 @@ function downloadText(text,filename){
 $('expBtn').onclick=()=>{
  const raw=broken?store.raw:committed;
  if(raw===null){storageError();return}
- downloadText(broken?raw:JSON.stringify({...JSON.parse(raw),course:Course.lang}),Course.lang+'_til_'+(broken?'original_':'v13.7.16_')+today()+'.json');
+ downloadText(broken?raw:JSON.stringify({...JSON.parse(raw),course:Course.lang}),Course.lang+'_til_'+(broken?'original_':'v13.7.17_')+today()+'.json');
  $('bkMsg').textContent='Файл экспортко даярдалды.';
 };
 function replaceProfile(text,backup,legacy=false){
@@ -758,7 +768,7 @@ function resetLessons(){
  document.querySelectorAll('.lesson-result').forEach(x=>x.textContent='');
  document.querySelectorAll('.grammar-lesson textarea').forEach(x=>x.value='');
  document.querySelectorAll('.grammar-lesson input[type=checkbox]').forEach(x=>x.checked=false);
- lessonDueOnly=false;renderLessonOverview(true);
+ lessonDueOnly=false;$("lessonFeedback").hidden=true;renderLessonOverview(true);
 }
 {
  $("lessonAll").onclick=()=>{lessonDueOnly=false;renderLessonOverview(true)};
@@ -768,13 +778,24 @@ function resetLessons(){
    box.addEventListener("change",()=>{box.querySelector(".lesson-result").textContent=""});
    b.onclick=()=>{const area=b.closest("fieldset"),choice=area.querySelector("input:checked"),out=area.querySelector(".lesson-result");
  if(!choice){out.textContent="Жоопту танда.";return}
- const ok=choice.value===b.dataset.right,records=cleanLessonReview();
+ $("lessonFeedback").hidden=true;const ok=choice.value===b.dataset.right,records=cleanLessonReview();
  if(!ok&&b.dataset.hint&&!hintUsed.has(b)){hintUsed.add(b);out.textContent="Кеңеш: "+b.dataset.hint+" Кайра аракет кыл.";}else{out.textContent=(ok?"Туура! ":"Кайра кара: ")+b.dataset.explanation;if(ok)hintUsed.delete(b);}
  if(storageBlocked){out.textContent+=" · Прогресс сакталган жок.";return}
  records[b.dataset.qid]=Learning.lessonGrade(records[b.dataset.qid],ok);
  S.lessonReview=records;
  if(!save()){out.textContent+=" · Прогресс сакталган жок.";return}
- if(ok)out.textContent+=" · Кийинки кайталоо: "+Learning.day(0,records[b.dataset.qid].due);
+ if(ok){
+   out.textContent+=" · Кийинки кайталоо: "+Learning.day(0,records[b.dataset.qid].due);
+   if(lessonDueOnly){
+     const feedback=$("lessonFeedback");
+     feedback.textContent=out.textContent;feedback.hidden=false;
+     renderLessonOverview(true);
+     const next=lessonButtons.find(x=>!x.closest("fieldset").hidden);
+     if(next){next.closest("details").open=true;next.closest("fieldset").before(feedback)}
+     else $("lessonOverview").after(feedback);
+     feedback.focus();return;
+   }
+ }
  renderLessonOverview();
  }});
  renderLessonOverview();
@@ -805,7 +826,7 @@ function renderExtended(reset=false){
  extPool=extFilter();if(reset)extPosition=0;extPosition=Math.max(0,Math.min(extPosition,extPool.length-1));
  extCurrent=extPool[extPosition]||null;extRevealed=false;
  const rec=extRecords(),now=Date.now(),newCount=extPool.filter(w=>!rec[w.id]).length,due=extPool.filter(w=>rec[w.id]?.due<=now).length;
- $("extStats").textContent=extPool.length+" сөз · жаңы "+newCount+" · кайталоо "+due+" · машыгылган "+(extPool.length-newCount);
+ $("extStats").textContent=extPool.length+" жазуу · жаңы "+newCount+" · кайталоо "+due+" · машыгылган "+(extPool.length-newCount);
  $("extNumber").max=String(Math.max(1,extPool.length));$("extNumber").value=String(extPosition+1);
  $("extNumber").disabled=!extPool.length;$("extPrev").disabled=extPosition===0;$("extNext").disabled=extPosition>=extPool.length-1;
  $("extDue").disabled=!extPool.length;$("extReveal").disabled=!extCurrent;$("extAudio").disabled=!extCurrent;
@@ -840,10 +861,13 @@ if(Course.lang==="ru"){
 function showLatestWords(){if(Course.lang==="ru"){$("extSearch").value="";$("extMode").value="latest";document.querySelector('[data-p="extended"]').click();return}releaseOnly=true;for(const id of ["se","dc","dstar","dpos"])$(id).value="";dictPage=0;document.querySelector('[data-p="dict"]').click()}
 $("dictRelease").textContent="Акыркы 100 карточка";
 const readingUI=Course.lang==="ru"?ReadingUI.mount($("reading"),{getProgress:()=>S.readingProgress||{},setProgress:(id,value)=>{if(!/^read-\d{2}$/.test(id)||!Number.isSafeInteger(value.page)||value.page<0||value.page>10000||typeof value.completed!=="boolean")return false;const next={...(S.readingProgress||{})};delete next[id];next[id]=value;S.readingProgress=next;return save()}}):null;
-if(Course.lang!=="ru")document.querySelector('.primary-tabs [data-p="reading"]')?.remove();
-const dictPages=new Set(["dict","extended","add"]),practicePages=new Set(["learn","prac"]),grammarPages=new Set(["courseGrammar","phr"]);
+if(Course.lang!=="ru")document.querySelector('#grammarSubnav [data-p="reading"]')?.remove();
+const dictPages=new Set(["dict","extended","add"]),practicePages=new Set(["learn","prac"]),grammarPages=new Set(["courseGrammar","phr","reading"]);
 function navState(page){
  document.body.dataset.page=page;
+ if(typeof history!=="undefined"&&history.replaceState){
+   const u=new URL(location.href);u.hash=page;u.searchParams.delete("new");history.replaceState(null,"",u.href);
+ }
  const primary=dictPages.has(page)?"dict":practicePages.has(page)?"learn":grammarPages.has(page)?"courseGrammar":page;
  $("dictSubnav").hidden=!dictPages.has(page);$("practiceSubnav").hidden=!practicePages.has(page);$("grammarSubnav").hidden=!grammarPages.has(page);
  document.querySelectorAll(".tab").forEach(x=>{const isPrimary=!!x.closest(".primary-tabs"),active=x.dataset.p===(isPrimary?primary:page);x.classList.toggle("on",active);if(active)x.setAttribute("aria-current","page");else x.removeAttribute("aria-current")});
@@ -904,7 +928,7 @@ function bindSwipe(rows){
 }
 
 $("quizSize").value=S.quizSize;applyTheme();initPhrases();fillC();fillPos();restoreDailySettings();renderDaily();build();if(storageBlocked)storageError();renderAnalytics();document.querySelector(".tab.on").setAttribute("aria-current","page");
-if(new URL(location.href).searchParams.get("new")==="1")showLatestWords();else{const hash=location.hash.slice(1);if(["dict","extended","phr","add","courseGrammar","prac","learn","daily","reading"].includes(hash)&&(!["extended","reading"].includes(hash)||Course.lang==="ru"))document.querySelector('[data-p="'+hash+'"]').click()}
+if(new URL(location.href).searchParams.get("new")==="1")showLatestWords();else{let hash=location.hash.slice(1);if(Course.lang!=="ru"){if(hash==="reading")hash="courseGrammar";if(hash==="extended")hash="dict"}if(["dict","extended","phr","add","courseGrammar","prac","learn","daily","reading"].includes(hash)&&(!["extended","reading"].includes(hash)||Course.lang==="ru"))document.querySelector('[data-p="'+hash+'"]').click()}
 
 } catch(error){console.error(error); const msg=document.createElement('p');msg.textContent='Сөздүк жүктөлгөн жок. Интернетти текшерип, баракты жаңыртыңыз.';msg.setAttribute('role','alert');const recover=document.createElement('a');recover.href='./update.html?lang='+Course.lang;recover.textContent=' Жаңыртууну калыбына келтирүү';msg.append(recover);document.querySelector('main').prepend(msg);}
 })();

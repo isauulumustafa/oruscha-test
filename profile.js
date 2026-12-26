@@ -71,7 +71,20 @@ function cleanState(raw){
  for(const id of grammarById.keys()){const v=obj(raw.grammarStats?.[id]),a=num(v.total);if(a)grammarStats[id]={total:a,correct:Math.min(a,num(v.correct)),needs:num(v.needs,2),next:num(v.next,8640000000000000),last:num(v.last,8640000000000000)}}
  const q=obj(raw.session),ids=Array.isArray(q.ids)?q.ids:[],session=ids.length>0&&ids.every(id=>used.has(id))&&new Set(ids).size===ids.length&&[0,1,2,3,6,7].includes(q.mode)&&(q.mode!==7||ids.every(id=>grammarById.has(id)))&&Number.isInteger(q.pi)&&q.pi>=0&&q.pi<ids.length?{ids,mode:q.mode,pi:q.pi,sc:num(q.sc,q.pi+1),skipped:num(q.skipped,q.pi),skippedIds:validList(q.skippedIds),xp:num(q.xp),missed:validList(q.missed),modes:ids.map((_,i)=>[0,1,2,3].includes(q.modes?.[i])?q.modes[i]:0),answer:typeof q.answer==='string'?str(q.answer,500):null,grammarOrder:Array.isArray(q.grammarOrder)?q.grammarOrder.filter(v=>typeof v==='string'):[],options:validList(q.options)}:null;
  const dailyCorrect=validList(raw.dailyCorrect),achievements=(Array.isArray(raw.achievements)?raw.achievements:[]).filter(x=>["7 күн","100 сөз","500 XP","500 сөз","100 жооп","Legend"].includes(x));
- return {...raw,modeStats,grammarStats,orphans,notebook,manual,retry,retryHits,retryAt,earned,skills,session,dailyCorrect,achievements,xpDays,xp:num(raw.xp),answers:num(raw.answers),correct:Math.min(num(raw.correct),num(raw.answers)),quizSize:[10,20,30,50].includes(raw.quizSize)?raw.quizSize:10,dailyPos:typeof raw.dailyPos==="string"?raw.dailyPos:"", dailySize:[10,20,30,50].includes(raw.dailySize)?raw.dailySize:20,dailyCat:typeof raw.dailyCat==="string"&&CATLIST.includes(raw.dailyCat)?raw.dailyCat:"",dailyLv:["A1","A2","B1"].includes(raw.dailyLv)?raw.dailyLv:"",cards,custom,stars,hist,err,goal:[5,10,20,30].includes(raw.goal)?raw.goal:10,nt:{d:date(raw.nt?.d),n:num(raw.nt?.n)},sk:{last:date(raw.sk?.last),n:num(raw.sk?.n)},blitz:{mc:num(raw.blitz?.mc),write:num(raw.blitz?.write)},m:1,th:raw.th==="dark"?"dark":"light",schema:1270};
+ // Keep lifetime XP and the previous record, but recheck corrected meanings.
+ const meaningVersions={...obj(raw.meaningVersions)},priorMeanings={...obj(raw.priorMeanings)};
+ for(const w of ST){
+   const id=w.id;
+   if(!w.meaningVersion||meaningVersions[id]===w.meaningVersion||custom.some(x=>x.id===id))continue;
+   meaningVersions[id]=w.meaningVersion;
+   if(!cards[id]&&!skills[id]&&!manual.includes(id)&&!dailyCorrect.includes(id))continue;
+   priorMeanings[id]={card:cards[id],skills:skills[id],manual:manual.includes(id),daily:dailyCorrect.includes(id)};
+   cards[id]={b:0,d:0,mc:0};delete skills[id];
+   for(const list of [manual,dailyCorrect])if(list.includes(id))list.splice(list.indexOf(id),1);
+   if(!retry.includes(id))retry.push(id);
+   delete retryAt[id];delete retryHits[id];
+ }
+ return {...raw,meaningVersions,priorMeanings,modeStats,grammarStats,orphans,notebook,manual,retry,retryHits,retryAt,earned,skills,session,dailyCorrect,achievements,xpDays,xp:num(raw.xp),answers:num(raw.answers),correct:Math.min(num(raw.correct),num(raw.answers)),quizSize:[10,20,30,50].includes(raw.quizSize)?raw.quizSize:10,dailyPos:typeof raw.dailyPos==="string"?raw.dailyPos:"", dailySize:[10,20,30,50].includes(raw.dailySize)?raw.dailySize:20,dailyCat:typeof raw.dailyCat==="string"&&CATLIST.includes(raw.dailyCat)?raw.dailyCat:"",dailyLv:["A1","A2","B1"].includes(raw.dailyLv)?raw.dailyLv:"",cards,custom,stars,hist,err,goal:[5,10,20,30].includes(raw.goal)?raw.goal:10,nt:{d:date(raw.nt?.d),n:num(raw.nt?.n)},sk:{last:date(raw.sk?.last),n:num(raw.sk?.n)},blitz:{mc:num(raw.blitz?.mc),write:num(raw.blitz?.write)},m:1,th:raw.th==="dark"?"dark":"light",schema:1270};
 }
  return cleanState;
 }

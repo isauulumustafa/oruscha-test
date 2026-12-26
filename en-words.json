@@ -24112,8 +24112,8 @@
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "We'll arrive at about seven.",
-      "ky": "Биз болжол менен жетиде келебиз."
+      "ru": "We need approximately ten minutes.",
+      "ky": "Бизге болжол менен он мүнөт керек."
     }
   },
   {
@@ -34271,13 +34271,23 @@
     "lvl": "B1",
     "emo": "",
     "id": "w-en-2634",
-    "ru": "endure",
+    "ru": "take out",
     "stress": "",
     "gender": "",
     "example": {
       "ru": "Take the chair out into the yard.",
       "ky": "Отургучту короого алып чык."
-    }
+    },
+    "accepted": [
+      "take outside",
+      "carry outside",
+      "carry out",
+      "take something outside"
+    ],
+    "spellingAliases": [
+      "endure"
+    ],
+    "meaningVersion": 13717
   },
   {
     "ky": "өткөрүп жиберүү",
