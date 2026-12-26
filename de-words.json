@@ -40,8 +40,8 @@
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Vielen Dank für Ihre Hilfe!",
-      "ky": "Жардамыңыз үчүн чоң рахмат!"
+      "ru": "Danke für deine Hilfe!",
+      "ky": "Жардамың үчүн рахмат!"
     }
   },
   {
@@ -12265,10 +12265,13 @@
     "lvl": "B1",
     "emo": "",
     "id": "w-de-1006",
-    "ru": "Danke",
+    "ru": "danken",
     "stress": "",
     "gender": "",
-    "example": null
+    "example": {
+      "ru": "Ich möchte dir für deine Geduld danken.",
+      "ky": "Чыдамкайлыгың үчүн сага ыраазычылык билдиргим келет."
+    }
   },
   {
     "ky": "кечирим суроо",
@@ -29409,12 +29412,12 @@
     "lvl": "B1",
     "emo": "",
     "id": "w-de-2336",
-    "ru": "Danke",
+    "ru": "dank",
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Dank Ihnen haben wir es rechtzeitig geschafft.",
-      "ky": "Сенин аркаңда үлгүрдүк."
+      "ru": "Dank Ihrer Hilfe haben wir die Aufgabe beendet.",
+      "ky": "Жардамыңыздын аркасында тапшырманы бүтүрдүк."
     }
   },
   {
@@ -42161,5 +42164,2031 @@
     "wordBatch": "13.6.0",
     "ruSource": "авиарежим",
     "article": "der"
+  },
+  {
+    "id": "w-de-v137-001",
+    "ru": "Entsafter",
+    "ky": "шире сыгып алуучу аспап",
+    "cat": "Үй жана күнүмдүк жашоо",
+    "lvl": "A2",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "м",
+    "example": {
+      "ru": "Der Entsafter steht in der Küche.",
+      "ky": "Шире сыгып алуучу аспап ашканада турат."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Үй жана күнүмдүк жашоо · Үй жана күнүмдүк жашоо",
+    "wordBatch": "13.7.0",
+    "ruSource": "соковыжималка",
+    "article": "der"
+  },
+  {
+    "id": "w-de-v137-002",
+    "ru": "Standmixer",
+    "ky": "азыкты аралаштырып майдалоочу стол үстүндөгү аспап",
+    "cat": "Үй жана күнүмдүк жашоо",
+    "lvl": "A2",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "м",
+    "example": {
+      "ru": "Der Standmixer steht auf dem Tisch.",
+      "ky": "Блендер столдо турат."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Үй жана күнүмдүк жашоо · Үй жана күнүмдүк жашоо",
+    "wordBatch": "13.7.0",
+    "ruSource": "блендер",
+    "article": "der"
+  },
+  {
+    "id": "w-de-v137-003",
+    "ru": "Mikrowelle",
+    "ky": "микротолкундуу меш",
+    "cat": "Үй жана күнүмдүк жашоо",
+    "lvl": "A2",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "ж",
+    "example": {
+      "ru": "Die Mikrowelle steht neben dem Kühlschrank.",
+      "ky": "Микротолкундуу меш муздаткычтын жанында турат."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Үй жана күнүмдүк жашоо · Үй жана күнүмдүк жашоо",
+    "wordBatch": "13.7.0",
+    "ruSource": "микроволновка",
+    "article": "die"
+  },
+  {
+    "id": "w-de-v137-004",
+    "ru": "Toaster",
+    "ky": "нан кызартуучу аспап",
+    "cat": "Үй жана күнүмдүк жашоо",
+    "lvl": "A2",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "м",
+    "example": {
+      "ru": "Der Toaster ist neu.",
+      "ky": "Нан кызартуучу аспап жаңы."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Үй жана күнүмдүк жашоо · Үй жана күнүмдүк жашоо",
+    "wordBatch": "13.7.0",
+    "ruSource": "тостер",
+    "article": "der"
+  },
+  {
+    "id": "w-de-v137-005",
+    "ru": "Fleischwolf",
+    "ky": "эт туурагыч",
+    "cat": "Үй жана күнүмдүк жашоо",
+    "lvl": "A2",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "м",
+    "example": {
+      "ru": "Der Fleischwolf steht im Schrank.",
+      "ky": "Эт туурагыч шкафта турат."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Үй жана күнүмдүк жашоо · Үй жана күнүмдүк жашоо",
+    "wordBatch": "13.7.0",
+    "ruSource": "мясорубка",
+    "article": "der"
+  },
+  {
+    "id": "w-de-v137-006",
+    "ru": "Sparschäler",
+    "ky": "жашылча кабыгын аарчуучу аспап",
+    "cat": "Үй жана күнүмдүк жашоо",
+    "lvl": "A2",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "м",
+    "example": {
+      "ru": "Der Sparschäler liegt in der Schublade.",
+      "ky": "Жашылча аарчуучу аспап суурмада жатат."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Үй жана күнүмдүк жашоо · Үй жана күнүмдүк жашоо",
+    "wordBatch": "13.7.0",
+    "ruSource": "овощечистка",
+    "article": "der"
+  },
+  {
+    "id": "w-de-v137-007",
+    "ru": "Regenmantel",
+    "ky": "жамгыр өткөрбөс плащ",
+    "cat": "Кийим жана буюмдар",
+    "lvl": "A2",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "м",
+    "example": {
+      "ru": "Der Regenmantel hängt neben der Tür.",
+      "ky": "Жамгыр өткөрбөс плащ эшиктин жанында илинип турат."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Кийим жана буюмдар · Кийим жана буюмдар",
+    "wordBatch": "13.7.0",
+    "ruSource": "дождевик",
+    "article": "der"
+  },
+  {
+    "id": "w-de-v137-008",
+    "ru": "Windjacke",
+    "ky": "шамалдан коргоочу жеңил күрмө",
+    "cat": "Кийим жана буюмдар",
+    "lvl": "A2",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "ж",
+    "example": {
+      "ru": "Die Windjacke ist leicht.",
+      "ky": "Шамалдан коргоочу күрмө жеңил."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Кийим жана буюмдар · Кийим жана буюмдар",
+    "wordBatch": "13.7.0",
+    "ruSource": "ветровка",
+    "article": "die"
+  },
+  {
+    "id": "w-de-v137-009",
+    "ru": "Sweatshirt",
+    "ky": "жылуу спорттук кофта",
+    "cat": "Кийим жана буюмдар",
+    "lvl": "A2",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "с",
+    "example": {
+      "ru": "Das Sweatshirt ist noch nass.",
+      "ky": "Жылуу спорттук кофта дагы эле суу."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Кийим жана буюмдар · Кийим жана буюмдар",
+    "wordBatch": "13.7.0",
+    "ruSource": "толстовка",
+    "article": "das"
+  },
+  {
+    "id": "w-de-v137-010",
+    "ru": "Strickjacke",
+    "ky": "алдыңкы жагы ачылуучу токулган кофта",
+    "cat": "Кийим жана буюмдар",
+    "lvl": "A2",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "ж",
+    "example": {
+      "ru": "Die Strickjacke ist grau.",
+      "ky": "Токулган кофта боз."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Кийим жана буюмдар · Кийим жана буюмдар",
+    "wordBatch": "13.7.0",
+    "ruSource": "кардиган",
+    "article": "die"
+  },
+  {
+    "id": "w-de-v137-011",
+    "ru": "Rollkragenpullover",
+    "ky": "бийик жакалуу кофта",
+    "cat": "Кийим жана буюмдар",
+    "lvl": "A2",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "м",
+    "example": {
+      "ru": "Der Rollkragenpullover ist warm.",
+      "ky": "Бийик жакалуу кофта жылуу."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Кийим жана буюмдар · Кийим жана буюмдар",
+    "wordBatch": "13.7.0",
+    "ruSource": "водолазка",
+    "article": "der"
+  },
+  {
+    "id": "w-de-v137-012",
+    "ru": "Hängematte",
+    "ky": "асма керебет",
+    "cat": "Үй жана күнүмдүк жашоо",
+    "lvl": "A2",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "ж",
+    "example": {
+      "ru": "Die Hängematte hängt zwischen den Bäumen.",
+      "ky": "Асма керебет дарактардын ортосунда илинип турат."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Үй жана күнүмдүк жашоо · Үй жана күнүмдүк жашоо",
+    "wordBatch": "13.7.0",
+    "ruSource": "гамак",
+    "article": "die"
+  },
+  {
+    "id": "w-de-v137-013",
+    "ru": "Kissenbezug",
+    "ky": "жаздыктын кабы",
+    "cat": "Үй жана күнүмдүк жашоо",
+    "lvl": "A2",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "м",
+    "example": {
+      "ru": "Der Kissenbezug ist sauber.",
+      "ky": "Жаздыктын кабы таза."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Үй жана күнүмдүк жашоо · Үй жана күнүмдүк жашоо",
+    "wordBatch": "13.7.0",
+    "ruSource": "наволочка",
+    "article": "der"
+  },
+  {
+    "id": "w-de-v137-014",
+    "ru": "Überschuhe",
+    "ky": "бут кийимдин үстүнөн кийилүүчү каптар",
+    "cat": "Кийим жана буюмдар",
+    "lvl": "A2",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "мн",
+    "example": {
+      "ru": "Die Überschuhe liegen am Eingang.",
+      "ky": "Бут кийимдин үстүнөн кийилүүчү каптар кире бериште жатат."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Кийим жана буюмдар · Кийим жана буюмдар",
+    "wordBatch": "13.7.0",
+    "ruSource": "бахилы",
+    "article": "die"
+  },
+  {
+    "id": "w-de-v137-015",
+    "ru": "Maniküre",
+    "ky": "колдун тырмагына кам көрүү",
+    "cat": "Үй жана күнүмдүк жашоо",
+    "lvl": "A2",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "ж",
+    "example": {
+      "ru": "Die Maniküre dauerte eine halbe Stunde.",
+      "ky": "Маникюр жарым саатка созулду."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Үй жана күнүмдүк жашоо · Үй жана күнүмдүк жашоо",
+    "wordBatch": "13.7.0",
+    "ruSource": "маникюр",
+    "article": "die"
+  },
+  {
+    "id": "w-de-v137-016",
+    "ru": "Pediküre",
+    "ky": "буттун тырмагына кам көрүү",
+    "cat": "Үй жана күнүмдүк жашоо",
+    "lvl": "A2",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "ж",
+    "example": {
+      "ru": "Die Pediküre dauerte eine Stunde.",
+      "ky": "Педикюр бир саатка созулду."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Үй жана күнүмдүк жашоо · Үй жана күнүмдүк жашоо",
+    "wordBatch": "13.7.0",
+    "ruSource": "педикюр",
+    "article": "die"
+  },
+  {
+    "id": "w-de-v137-017",
+    "ru": "Haartrockner",
+    "ky": "чач кургатуучу аспап",
+    "cat": "Үй жана күнүмдүк жашоо",
+    "lvl": "A2",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "м",
+    "example": {
+      "ru": "Der Haartrockner liegt in der Tasche.",
+      "ky": "Чач кургатуучу аспап сумкада жатат."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Үй жана күнүмдүк жашоо · Үй жана күнүмдүк жашоо",
+    "wordBatch": "13.7.0",
+    "ruSource": "фен",
+    "article": "der"
+  },
+  {
+    "id": "w-de-v137-018",
+    "ru": "Baklava",
+    "ky": "пахлава, катмарлуу таттуу",
+    "cat": "Тамак-аш жана соода",
+    "lvl": "A2",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "с",
+    "example": {
+      "ru": "Das Baklava ist sehr süß.",
+      "ky": "Пахлава абдан таттуу."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Тамак-аш жана соода · Тамак-аш жана соода",
+    "wordBatch": "13.7.0",
+    "ruSource": "пахлава",
+    "article": "das"
+  },
+  {
+    "id": "w-de-v137-019",
+    "ru": "Hummus",
+    "ky": "нуттан жасалган эзме",
+    "cat": "Тамак-аш жана соода",
+    "lvl": "A2",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "м",
+    "example": {
+      "ru": "Der Hummus steht auf dem Tisch.",
+      "ky": "Нуттан жасалган эзме столдо турат."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Тамак-аш жана соода · Тамак-аш жана соода",
+    "wordBatch": "13.7.0",
+    "ruSource": "хумус",
+    "article": "der"
+  },
+  {
+    "id": "w-de-v137-020",
+    "ru": "Croissant",
+    "ky": "круассан, жарым ай түрүндөгү токоч",
+    "cat": "Тамак-аш жана соода",
+    "lvl": "A2",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "с",
+    "example": {
+      "ru": "Das Croissant ist noch warm.",
+      "ky": "Круассан дагы эле жылуу."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Тамак-аш жана соода · Тамак-аш жана соода",
+    "wordBatch": "13.7.0",
+    "ruSource": "круассан",
+    "article": "das"
+  },
+  {
+    "id": "w-de-v137-021",
+    "ru": "Donut",
+    "ky": "майга бышырылган таттуу токоч",
+    "cat": "Тамак-аш жана соода",
+    "lvl": "A2",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "м",
+    "example": {
+      "ru": "Der Donut liegt auf dem Teller.",
+      "ky": "Таттуу токоч тарелкада жатат."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Тамак-аш жана соода · Тамак-аш жана соода",
+    "wordBatch": "13.7.0",
+    "ruSource": "пончик",
+    "article": "der"
+  },
+  {
+    "id": "w-de-v137-022",
+    "ru": "Pesto",
+    "ky": "песто, көк чөптөн жасалган соус",
+    "cat": "Тамак-аш жана соода",
+    "lvl": "A2",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "с",
+    "example": {
+      "ru": "Das Pesto steht neben den Nudeln.",
+      "ky": "Песто макарондун жанында турат."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Тамак-аш жана соода · Тамак-аш жана соода",
+    "wordBatch": "13.7.0",
+    "ruSource": "песто",
+    "article": "das"
+  },
+  {
+    "id": "w-de-v137-023",
+    "ru": "Vanillin",
+    "ky": "ванилин, жыт берүүчү зат",
+    "cat": "Тамак-аш жана соода",
+    "lvl": "A2",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "с",
+    "example": {
+      "ru": "Das Vanillin liegt neben dem Mehl.",
+      "ky": "Ванилин ундун жанында жатат."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Тамак-аш жана соода · Тамак-аш жана соода",
+    "wordBatch": "13.7.0",
+    "ruSource": "ванилин",
+    "article": "das"
+  },
+  {
+    "id": "w-de-v137-024",
+    "ru": "Kurkuma",
+    "ky": "куркума татымалы",
+    "cat": "Тамак-аш жана соода",
+    "lvl": "A2",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "ж",
+    "example": {
+      "ru": "Kurkuma gibt dem Gericht eine gelbe Farbe.",
+      "ky": "Куркума тамакка сары түс берет."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Тамак-аш жана соода · Тамак-аш жана соода",
+    "wordBatch": "13.7.0",
+    "ruSource": "куркума",
+    "article": "die"
+  },
+  {
+    "id": "w-de-v137-025",
+    "ru": "Bulgur",
+    "ky": "иштетилген буудай жармасы",
+    "cat": "Тамак-аш жана соода",
+    "lvl": "A2",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "м",
+    "example": {
+      "ru": "Der Bulgur kocht im Topf.",
+      "ky": "Буудай жармасы казанда бышып жатат."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Тамак-аш жана соода · Тамак-аш жана соода",
+    "wordBatch": "13.7.0",
+    "ruSource": "булгур",
+    "article": "der"
+  },
+  {
+    "id": "w-de-v137-026",
+    "ru": "Kichererbse",
+    "ky": "нокот, нут",
+    "cat": "Тамак-аш жана соода",
+    "lvl": "A2",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "ж",
+    "example": {
+      "ru": "Die Kichererbsen kochen im Topf.",
+      "ky": "Нокот казанда бышып жатат."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Тамак-аш жана соода · Тамак-аш жана соода",
+    "wordBatch": "13.7.0",
+    "ruSource": "нут",
+    "article": "die"
+  },
+  {
+    "id": "w-de-v137-027",
+    "ru": "Avocado",
+    "ky": "авокадо мөмөсү",
+    "cat": "Тамак-аш жана соода",
+    "lvl": "A2",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "ж",
+    "example": {
+      "ru": "Die Avocado ist schon reif.",
+      "ky": "Авокадо бышып калыптыр."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Тамак-аш жана соода · Тамак-аш жана соода",
+    "wordBatch": "13.7.0",
+    "ruSource": "авокадо",
+    "article": "die"
+  },
+  {
+    "id": "w-de-v137-028",
+    "ru": "Mango",
+    "ky": "манго мөмөсү",
+    "cat": "Тамак-аш жана соода",
+    "lvl": "A2",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "ж",
+    "example": {
+      "ru": "Die Mango ist süß.",
+      "ky": "Манго таттуу."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Тамак-аш жана соода · Тамак-аш жана соода",
+    "wordBatch": "13.7.0",
+    "ruSource": "манго",
+    "article": "die"
+  },
+  {
+    "id": "w-de-v137-029",
+    "ru": "Papaya",
+    "ky": "папайя мөмөсү",
+    "cat": "Тамак-аш жана соода",
+    "lvl": "A2",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "ж",
+    "example": {
+      "ru": "Die Papaya liegt auf dem Teller.",
+      "ky": "Папайя тарелкада жатат."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Тамак-аш жана соода · Тамак-аш жана соода",
+    "wordBatch": "13.7.0",
+    "ruSource": "папайя",
+    "article": "die"
+  },
+  {
+    "id": "w-de-v137-030",
+    "ru": "Müsli",
+    "ky": "дан жана кургак мөмө аралашмасы",
+    "cat": "Тамак-аш жана соода",
+    "lvl": "A2",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "с",
+    "example": {
+      "ru": "Das Müsli steht neben der Milch.",
+      "ky": "Мюсли сүттүн жанында турат."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Тамак-аш жана соода · Тамак-аш жана соода",
+    "wordBatch": "13.7.0",
+    "ruSource": "мюсли",
+    "article": "das"
+  },
+  {
+    "id": "w-de-v137-031",
+    "ru": "Popcorn",
+    "ky": "куурулганда жарылган жүгөрү",
+    "cat": "Тамак-аш жана соода",
+    "lvl": "A2",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "с",
+    "example": {
+      "ru": "Das Popcorn ist in der Tüte.",
+      "ky": "Попкорн баштыкта жатат."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Тамак-аш жана соода · Тамак-аш жана соода",
+    "wordBatch": "13.7.0",
+    "ruSource": "попкорн",
+    "article": "das"
+  },
+  {
+    "id": "w-de-v137-032",
+    "ru": "Cappuccino",
+    "ky": "сүт көбүгү кошулган кофе",
+    "cat": "Тамак-аш жана соода",
+    "lvl": "A2",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "м",
+    "example": {
+      "ru": "Der Cappuccino ist noch heiß.",
+      "ky": "Капучино дагы эле ысык."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Тамак-аш жана соода · Тамак-аш жана соода",
+    "wordBatch": "13.7.0",
+    "ruSource": "капучино",
+    "article": "der"
+  },
+  {
+    "id": "w-de-v137-033",
+    "ru": "Espresso",
+    "ky": "коюу кофе, эспрессо",
+    "cat": "Тамак-аш жана соода",
+    "lvl": "A2",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "м",
+    "example": {
+      "ru": "Der Espresso steht auf dem Tisch.",
+      "ky": "Эспрессо столдо турат."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Тамак-аш жана соода · Тамак-аш жана соода",
+    "wordBatch": "13.7.0",
+    "ruSource": "эспрессо",
+    "article": "der"
+  },
+  {
+    "id": "w-de-v137-034",
+    "ru": "Barista",
+    "ky": "кофе даярдоочу адис",
+    "cat": "Адамдар жана мамилелер",
+    "lvl": "A2",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "м",
+    "example": {
+      "ru": "Der Barista hat Kaffee zubereitet.",
+      "ky": "Бариста кофе даярдады."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Адамдар жана мамилелер · Адамдар жана мамилелер",
+    "wordBatch": "13.7.0",
+    "ruSource": "бариста",
+    "article": "der"
+  },
+  {
+    "id": "w-de-v137-035",
+    "ru": "Florist",
+    "ky": "гүлдөн композиция жасоочу адис",
+    "cat": "Адамдар жана мамилелер",
+    "lvl": "A2",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "м",
+    "example": {
+      "ru": "Der Florist hat einen Blumenstrauß gebunden.",
+      "ky": "Флорист гүлдесте жасады."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Адамдар жана мамилелер · Адамдар жана мамилелер",
+    "wordBatch": "13.7.0",
+    "ruSource": "флорист",
+    "article": "der"
+  },
+  {
+    "id": "w-de-v137-036",
+    "ru": "Freelancer",
+    "ky": "өз алдынча заказ менен иштеген адам",
+    "cat": "Адамдар жана мамилелер",
+    "lvl": "A2",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "м",
+    "example": {
+      "ru": "Der Freelancer arbeitet zu Hause.",
+      "ky": "Фрилансер үйдө иштейт."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Адамдар жана мамилелер · Адамдар жана мамилелер",
+    "wordBatch": "13.7.0",
+    "ruSource": "фрилансер",
+    "article": "der"
+  },
+  {
+    "id": "w-de-v137-037",
+    "ru": "Praktikant",
+    "ky": "тажрыйба өтүп жаткан адам",
+    "cat": "Адамдар жана мамилелер",
+    "lvl": "A2",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "м",
+    "example": {
+      "ru": "Der Praktikant kam am Morgen.",
+      "ky": "Стажёр эртең менен келди."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Адамдар жана мамилелер · Адамдар жана мамилелер",
+    "wordBatch": "13.7.0",
+    "ruSource": "стажёр",
+    "article": "der"
+  },
+  {
+    "id": "w-de-v137-038",
+    "ru": "Kinderfrau",
+    "ky": "бала багуучу",
+    "cat": "Адамдар жана мамилелер",
+    "lvl": "A2",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "ж",
+    "example": {
+      "ru": "Die Kinderfrau geht mit dem Kind spazieren.",
+      "ky": "Бала багуучу бала менен сейилдеп жүрөт."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Адамдар жана мамилелер · Адамдар жана мамилелер",
+    "wordBatch": "13.7.0",
+    "ruSource": "няня",
+    "article": "die"
+  },
+  {
+    "id": "w-de-v137-039",
+    "ru": "Mieter",
+    "ky": "ижарачы",
+    "cat": "Адамдар жана мамилелер",
+    "lvl": "A2",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "м",
+    "example": {
+      "ru": "Der Mieter hat den Vertrag unterschrieben.",
+      "ky": "Ижарачы келишимге кол койду."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Адамдар жана мамилелер · Адамдар жана мамилелер",
+    "wordBatch": "13.7.0",
+    "ruSource": "арендатор",
+    "article": "der"
+  },
+  {
+    "id": "w-de-v137-040",
+    "ru": "Einweihungsfeier",
+    "ky": "жаңы үйгө көчүү тою",
+    "cat": "Адамдар жана мамилелер",
+    "lvl": "A2",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "ж",
+    "example": {
+      "ru": "Die Einweihungsfeier findet am Samstag statt.",
+      "ky": "Жаңы үйгө көчүү тою ишемби күнү болот."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Адамдар жана мамилелер · Адамдар жана мамилелер",
+    "wordBatch": "13.7.0",
+    "ruSource": "новоселье",
+    "article": "die"
+  },
+  {
+    "id": "w-de-v137-041",
+    "ru": "Mozzarella",
+    "ky": "италиялык жумшак сыр",
+    "cat": "Тамак-аш жана соода",
+    "lvl": "A2",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "м",
+    "example": {
+      "ru": "Dem Salat wurde Mozzarella hinzugefügt.",
+      "ky": "Салатка моцарелла сыры кошулду."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Тамак-аш жана соода · Тамак-аш",
+    "wordBatch": "13.7.0",
+    "ruSource": "моцарелла",
+    "article": "der"
+  },
+  {
+    "id": "w-de-v137-042",
+    "ru": "Parmesan",
+    "ky": "италиялык катуу сырдын бир түрү",
+    "cat": "Тамак-аш жана соода",
+    "lvl": "A2",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "м",
+    "example": {
+      "ru": "Ich habe den Parmesan gerieben.",
+      "ky": "Мен пармезан сырын сүргүчтөн өткөрдүм."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Тамак-аш жана соода · Тамак-аш",
+    "wordBatch": "13.7.0",
+    "ruSource": "пармезан",
+    "article": "der"
+  },
+  {
+    "id": "w-de-v137-043",
+    "ru": "Baguette",
+    "ky": "узун ичке француз наны",
+    "cat": "Тамак-аш жана соода",
+    "lvl": "A2",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "с",
+    "example": {
+      "ru": "Das Baguette ist noch warm.",
+      "ky": "Багет наны дагы эле жылуу экен."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Тамак-аш жана соода · Тамак-аш",
+    "wordBatch": "13.7.0",
+    "ruSource": "багет",
+    "article": "das"
+  },
+  {
+    "id": "w-de-v137-044",
+    "ru": "Waffel",
+    "ky": "тор сымал изи бар таттуу токоч",
+    "cat": "Тамак-аш жана соода",
+    "lvl": "A2",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "ж",
+    "example": {
+      "ru": "Die Waffel liegt auf dem Teller.",
+      "ky": "Вафля табакта жатат."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Тамак-аш жана соода · Тамак-аш",
+    "wordBatch": "13.7.0",
+    "ruSource": "вафля",
+    "article": "die"
+  },
+  {
+    "id": "w-de-v137-045",
+    "ru": "Geysir",
+    "ky": "мезгил-мезгили менен ысык суу атырылып чыккан булак",
+    "cat": "Жаратылыш жана аба ырайы",
+    "lvl": "A2",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "м",
+    "example": {
+      "ru": "Der Geysir stieß einen heißen Wasserstrahl aus.",
+      "ky": "Гейзер ысык сууну атып чыгарды."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Жаратылыш жана аба ырайы · Жаратылыш",
+    "wordBatch": "13.7.0",
+    "ruSource": "гейзер",
+    "article": "der"
+  },
+  {
+    "id": "w-de-v137-046",
+    "ru": "Lagune",
+    "ky": "деңизден тосмо менен бөлүнгөн тайыз суу",
+    "cat": "Жаратылыш жана аба ырайы",
+    "lvl": "A2",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "ж",
+    "example": {
+      "ru": "Das Wasser in der Lagune war ruhig.",
+      "ky": "Лагунанын суусу тынч болчу."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Жаратылыш жана аба ырайы · Жаратылыш",
+    "wordBatch": "13.7.0",
+    "ruSource": "лагуна",
+    "article": "die"
+  },
+  {
+    "id": "w-de-v137-047",
+    "ru": "Krater",
+    "ky": "жанар тоонун оозундагы же соккудан пайда болгон чуңкур",
+    "cat": "Жаратылыш жана аба ырайы",
+    "lvl": "A2",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "м",
+    "example": {
+      "ru": "Auf der Mondoberfläche ist ein Krater zu sehen.",
+      "ky": "Айдын бетинде кратер көрүнүп турат."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Жаратылыш жана аба ырайы · Жаратылыш",
+    "wordBatch": "13.7.0",
+    "ruSource": "кратер",
+    "article": "der"
+  },
+  {
+    "id": "w-de-v137-048",
+    "ru": "Canyon",
+    "ky": "тик капталдуу терең капчыгай",
+    "cat": "Жаратылыш жана аба ырайы",
+    "lvl": "A2",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "м",
+    "example": {
+      "ru": "Der Fluss fließt am Grund des Canyons entlang.",
+      "ky": "Дарыя каньондун түбүн бойлой агат."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Жаратылыш жана аба ырайы · Жаратылыш",
+    "wordBatch": "13.7.0",
+    "ruSource": "каньон",
+    "article": "der"
+  },
+  {
+    "id": "w-de-v137-049",
+    "ru": "Eisberg",
+    "ky": "деңизде калкып жүргөн чоң муз тоо",
+    "cat": "Жаратылыш жана аба ырайы",
+    "lvl": "A2",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "м",
+    "example": {
+      "ru": "Der Eisberg trieb langsam dahin.",
+      "ky": "Айсберг акырын жылып баратты."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Жаратылыш жана аба ырайы · Жаратылыш",
+    "wordBatch": "13.7.0",
+    "ruSource": "айсберг",
+    "article": "der"
+  },
+  {
+    "id": "w-de-v137-050",
+    "ru": "Eukalyptus",
+    "ky": "жыттуу жалбырактуу дарак",
+    "cat": "Жаратылыш жана аба ырайы",
+    "lvl": "A2",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "м",
+    "example": {
+      "ru": "Im Hof wächst ein Eukalyptus.",
+      "ky": "Короодо эвкалипт дарагы өсүп турат."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Жаратылыш жана аба ырайы · Жаратылыш",
+    "wordBatch": "13.7.0",
+    "ruSource": "эвкалипт",
+    "article": "der"
+  },
+  {
+    "id": "w-de-v137-051",
+    "ru": "Bambus",
+    "ky": "сабагы көңдөй тез өсүүчү өсүмдүк",
+    "cat": "Жаратылыш жана аба ырайы",
+    "lvl": "A2",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "м",
+    "example": {
+      "ru": "Bambus wächst sehr schnell.",
+      "ky": "Бамбук абдан тез өсөт."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Жаратылыш жана аба ырайы · Жаратылыш",
+    "wordBatch": "13.7.0",
+    "ruSource": "бамбук",
+    "article": "der"
+  },
+  {
+    "id": "w-de-v137-052",
+    "ru": "Baobab",
+    "ky": "өтө жоон сөңгөктүү тропикалык дарак",
+    "cat": "Жаратылыш жана аба ырайы",
+    "lvl": "A2",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "м",
+    "example": {
+      "ru": "Der Baobab hat einen dicken Stamm.",
+      "ky": "Баобабдын сөңгөгү жоон."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Жаратылыш жана аба ырайы · Жаратылыш",
+    "wordBatch": "13.7.0",
+    "ruSource": "баобаб",
+    "article": "der"
+  },
+  {
+    "id": "w-de-v137-053",
+    "ru": "Kaktus",
+    "ky": "сууну сабагында сактаган көбүнчө тикендүү өсүмдүк",
+    "cat": "Жаратылыш жана аба ырайы",
+    "lvl": "A2",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "м",
+    "example": {
+      "ru": "Der Kaktus wächst in einem Topf.",
+      "ky": "Кактус гүл идиште өсөт."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Жаратылыш жана аба ырайы · Жаратылыш",
+    "wordBatch": "13.7.0",
+    "ruSource": "кактус",
+    "article": "der"
+  },
+  {
+    "id": "w-de-v137-054",
+    "ru": "Flamingo",
+    "ky": "узун буттуу, адатта кызгылт түстөгү куш",
+    "cat": "Жаратылыш жана аба ырайы",
+    "lvl": "A2",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "м",
+    "example": {
+      "ru": "Der Flamingo stand auf einem Bein.",
+      "ky": "Фламинго бир буту менен турду."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Жаратылыш жана аба ырайы · Жаратылыш",
+    "wordBatch": "13.7.0",
+    "ruSource": "фламинго",
+    "article": "der"
+  },
+  {
+    "id": "w-de-v137-055",
+    "ru": "Chamäleon",
+    "ky": "түсүн өзгөртө алган кескелдирик",
+    "cat": "Жаратылыш жана аба ырайы",
+    "lvl": "A2",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "с",
+    "example": {
+      "ru": "Das Chamäleon änderte seine Farbe.",
+      "ky": "Хамелеон түсүн өзгөрттү."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Жаратылыш жана аба ырайы · Жаратылыш",
+    "wordBatch": "13.7.0",
+    "ruSource": "хамелеон",
+    "article": "das"
+  },
+  {
+    "id": "w-de-v137-056",
+    "ru": "Leguan",
+    "ky": "тропикте жашаган чоң кескелдирик",
+    "cat": "Жаратылыш жана аба ырайы",
+    "lvl": "A2",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "м",
+    "example": {
+      "ru": "Der Leguan sonnte sich.",
+      "ky": "Игуана күнгө жылынып жатты."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Жаратылыш жана аба ырайы · Жаратылыш",
+    "wordBatch": "13.7.0",
+    "ruSource": "игуана",
+    "article": "der"
+  },
+  {
+    "id": "w-de-v137-057",
+    "ru": "Monsun",
+    "ky": "мезгилге жараша багытын өзгөрткөн шамал",
+    "cat": "Жаратылыш жана аба ырайы",
+    "lvl": "A2",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "м",
+    "example": {
+      "ru": "Der Sommermonsun bringt Regen.",
+      "ky": "Жайкы муссон жамгыр алып келет."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Жаратылыш жана аба ырайы · Аба ырайы",
+    "wordBatch": "13.7.0",
+    "ruSource": "муссон",
+    "article": "der"
+  },
+  {
+    "id": "w-de-v137-058",
+    "ru": "Zyklon",
+    "ky": "атмосферадагы басымы төмөн аймак жана аны айланган аба агымы",
+    "cat": "Жаратылыш жана аба ырайы",
+    "lvl": "A2",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "м",
+    "example": {
+      "ru": "Der tropische Zyklon brachte starken Regen.",
+      "ky": "Тропикалык циклон нөшөрлөгөн жамгыр алып келди."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Жаратылыш жана аба ырайы · Аба ырайы",
+    "wordBatch": "13.7.0",
+    "ruSource": "циклон",
+    "article": "der"
+  },
+  {
+    "id": "w-de-v137-059",
+    "ru": "Antizyklon",
+    "ky": "атмосферадагы басымы жогору аймак",
+    "cat": "Жаратылыш жана аба ырайы",
+    "lvl": "A2",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "м",
+    "example": {
+      "ru": "Der Antizyklon brachte klares Wetter.",
+      "ky": "Антициклон ачык аба ырайын алып келди."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Жаратылыш жана аба ырайы · Аба ырайы",
+    "wordBatch": "13.7.0",
+    "ruSource": "антициклон",
+    "article": "der"
+  },
+  {
+    "id": "w-de-v137-060",
+    "ru": "Taifun",
+    "ky": "Тынч океандын түндүк-батышындагы күчтүү тропикалык бороон",
+    "cat": "Жаратылыш жана аба ырайы",
+    "lvl": "A2",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "м",
+    "example": {
+      "ru": "Der Taifun näherte sich der Küste.",
+      "ky": "Тайфун жээкке жакындады."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Жаратылыш жана аба ырайы · Аба ырайы",
+    "wordBatch": "13.7.0",
+    "ruSource": "тайфун",
+    "article": "der"
+  },
+  {
+    "id": "w-de-v137-061",
+    "ru": "Smog",
+    "ky": "түтүн менен башка булгоочу заттар аралашкан туман",
+    "cat": "Жаратылыш жана аба ырайы",
+    "lvl": "A2",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "м",
+    "example": {
+      "ru": "Die Stadt war von Smog bedeckt.",
+      "ky": "Шаарды смог каптады."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Жаратылыш жана аба ырайы · Аба ырайы",
+    "wordBatch": "13.7.0",
+    "ruSource": "смог",
+    "article": "der"
+  },
+  {
+    "id": "w-de-v137-062",
+    "ru": "Motel",
+    "ky": "көбүнчө унаа менен бараткандар үчүн жол боюндагы мейманкана",
+    "cat": "Транспорт жана саякат",
+    "lvl": "A2",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "с",
+    "example": {
+      "ru": "Wir haben in einem Motel übernachtet.",
+      "ky": "Биз мотелде түнөп чыктык."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Транспорт жана саякат · Саякат",
+    "wordBatch": "13.7.0",
+    "ruSource": "мотель",
+    "article": "das"
+  },
+  {
+    "id": "w-de-v137-063",
+    "ru": "Campingplatz",
+    "ky": "чатыр же турак унаа менен түнөө үчүн жабдылган жай",
+    "cat": "Транспорт жана саякат",
+    "lvl": "A2",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "м",
+    "example": {
+      "ru": "Wir haben auf einem Campingplatz übernachtet.",
+      "ky": "Биз кемпингде түнөп чыктык."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Транспорт жана саякат · Саякат",
+    "wordBatch": "13.7.0",
+    "ruSource": "кемпинг",
+    "article": "der"
+  },
+  {
+    "id": "w-de-v137-064",
+    "ru": "Rafting",
+    "ky": "шар аккан дарыяда үйлөмө кайык менен сүзүү",
+    "cat": "Транспорт жана саякат",
+    "lvl": "A2",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "с",
+    "example": {
+      "ru": "Das Rafting hat der ganzen Gruppe gefallen.",
+      "ky": "Рафтинг топтун бардык мүчөлөрүнө жакты."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Транспорт жана саякат · Эс алуу",
+    "wordBatch": "13.7.0",
+    "ruSource": "рафтинг",
+    "article": "das"
+  },
+  {
+    "id": "w-de-v137-065",
+    "ru": "Snowboard",
+    "ky": "карда тайгалануу үчүн тактай",
+    "cat": "Транспорт жана саякат",
+    "lvl": "A2",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "с",
+    "example": {
+      "ru": "Ich habe ein Snowboard ausgeliehen.",
+      "ky": "Мен сноубордду ижарага алдым."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Транспорт жана саякат · Эс алуу",
+    "wordBatch": "13.7.0",
+    "ruSource": "сноуборд",
+    "article": "das"
+  },
+  {
+    "id": "w-de-v137-066",
+    "ru": "Bowling",
+    "ky": "тоголок шар менен кеглилерди жыгуу оюну",
+    "cat": "Транспорт жана саякат",
+    "lvl": "A2",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "с",
+    "example": {
+      "ru": "Am Abend gingen wir zum Bowling.",
+      "ky": "Кечинде боулинг ойнодук."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Транспорт жана саякат · Эс алуу",
+    "wordBatch": "13.7.0",
+    "ruSource": "боулинг",
+    "article": "das"
+  },
+  {
+    "id": "w-de-v137-067",
+    "ru": "Podcast",
+    "ky": "интернет аркылуу чыгарылган аудио же видео берүү",
+    "cat": "Транспорт жана саякат",
+    "lvl": "A2",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "м",
+    "example": {
+      "ru": "Ich höre im Bus einen Podcast.",
+      "ky": "Мен автобуста подкаст угам."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Транспорт жана саякат · Эс алуу",
+    "wordBatch": "13.7.0",
+    "ruSource": "подкаст",
+    "article": "der"
+  },
+  {
+    "id": "w-de-v137-068",
+    "ru": "Playlist",
+    "ky": "ырлардын же видеолордун тизмеси",
+    "cat": "Транспорт жана саякат",
+    "lvl": "A2",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "ж",
+    "example": {
+      "ru": "Ich habe eine neue Playlist erstellt.",
+      "ky": "Мен жаңы плейлист түздүм."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Транспорт жана саякат · Эс алуу",
+    "wordBatch": "13.7.0",
+    "ruSource": "плейлист",
+    "article": "die"
+  },
+  {
+    "id": "w-de-v137-069",
+    "ru": "Observatorium",
+    "ky": "асман телолорун байкоого жабдылган илимий жай",
+    "cat": "Транспорт жана саякат",
+    "lvl": "A2",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "с",
+    "example": {
+      "ru": "Wir haben das Observatorium besucht.",
+      "ky": "Биз обсерваторияга бардык."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Транспорт жана саякат · Саякат",
+    "wordBatch": "13.7.0",
+    "ruSource": "обсерватория",
+    "article": "das"
+  },
+  {
+    "id": "w-de-v137-070",
+    "ru": "Kalligrafie",
+    "ky": "кооз жана так жазуу өнөрү",
+    "cat": "Транспорт жана саякат",
+    "lvl": "A2",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "ж",
+    "example": {
+      "ru": "Sie interessiert sich für Kalligrafie.",
+      "ky": "Ал кооз жазуу өнөрүнө кызыгат."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Транспорт жана саякат · Эс алуу",
+    "wordBatch": "13.7.0",
+    "ruSource": "каллиграфия",
+    "article": "die"
+  },
+  {
+    "id": "w-de-v137-071",
+    "ru": "Kreuzworträtsel",
+    "ky": "торчолорго сөздөрдү таап жазуучу табышмак",
+    "cat": "Транспорт жана саякат",
+    "lvl": "A2",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "с",
+    "example": {
+      "ru": "Ich habe das Kreuzworträtsel in zehn Minuten gelöst.",
+      "ky": "Мен кроссвордду он мүнөттө чечтим."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Транспорт жана саякат · Эс алуу",
+    "wordBatch": "13.7.0",
+    "ruSource": "кроссворд",
+    "article": "das"
+  },
+  {
+    "id": "w-de-v137-072",
+    "ru": "Puzzle",
+    "ky": "бөлүктөрдү бириктирип сүрөт түзүүчү оюн",
+    "cat": "Транспорт жана саякат",
+    "lvl": "A2",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "с",
+    "example": {
+      "ru": "Wir haben das Puzzle gemeinsam zusammengesetzt.",
+      "ky": "Биз пазлды чогуу курадык."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Транспорт жана саякат · Эс алуу",
+    "wordBatch": "13.7.0",
+    "ruSource": "пазл",
+    "article": "das"
+  },
+  {
+    "id": "w-de-v137-073",
+    "ru": "Meditation",
+    "ky": "көңүлдү бир нерсеге топтоп, тынчтанууга багытталган машыгуу",
+    "cat": "Транспорт жана саякат",
+    "lvl": "A2",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "ж",
+    "example": {
+      "ru": "Meditation hilft mir, mich zu entspannen.",
+      "ky": "Медитация мага эс алууга жардам берет."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Транспорт жана саякат · Эс алуу",
+    "wordBatch": "13.7.0",
+    "ruSource": "медитация",
+    "article": "die"
+  },
+  {
+    "id": "w-de-v137-074",
+    "ru": "Planetarium",
+    "ky": "асман телолорун көрсөтүп үйрөтүүчү жай",
+    "cat": "Транспорт жана саякат",
+    "lvl": "A2",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "с",
+    "example": {
+      "ru": "Wir haben das Planetarium besucht.",
+      "ky": "Биз планетарийге бардык."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Транспорт жана саякат · Эс алуу",
+    "wordBatch": "13.7.0",
+    "ruSource": "планетарий",
+    "article": "das"
+  },
+  {
+    "id": "w-de-v137-075",
+    "ru": "Replikation",
+    "ky": "изилдөөнү кайталап текшерүү",
+    "cat": "Билим жана университет",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "ж",
+    "example": {
+      "ru": "Die Replikation des Experiments bestätigte das Ergebnis.",
+      "ky": "Тажрыйбаны кайталап текшерүү натыйжаны тастыктады."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Билим жана университет · Илим жана маалымат талдоо",
+    "wordBatch": "13.7.0",
+    "ruSource": "репликация",
+    "article": "die",
+    "register": "technical"
+  },
+  {
+    "id": "w-de-v137-076",
+    "ru": "Randomisierung",
+    "ky": "кокусунан топторго бөлүштүрүү",
+    "cat": "Билим жана университет",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "ж",
+    "example": {
+      "ru": "Die Randomisierung teilte die Teilnehmenden zwei Gruppen zu.",
+      "ky": "Катышуучулар кокусунан эки топко бөлүндү."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Билим жана университет · Илим жана маалымат талдоо",
+    "wordBatch": "13.7.0",
+    "ruSource": "рандомизация",
+    "article": "die",
+    "register": "technical"
+  },
+  {
+    "id": "w-de-v137-077",
+    "ru": "Stratifizierung",
+    "ky": "белгиси боюнча катмарларга бөлүү",
+    "cat": "Билим жана университет",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "ж",
+    "example": {
+      "ru": "Die Stratifizierung der Stichprobe berücksichtigte das Alter.",
+      "ky": "Тандалманы катмарларга бөлүүдө жаш курагы эске алынды."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Билим жана университет · Илим жана маалымат талдоо",
+    "wordBatch": "13.7.0",
+    "ruSource": "стратификация",
+    "article": "die",
+    "register": "technical"
+  },
+  {
+    "id": "w-de-v137-078",
+    "ru": "Heterogenität",
+    "ky": "бир тектүү эместик",
+    "cat": "Билим жана университет",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "ж",
+    "example": {
+      "ru": "Die Heterogenität der Stichprobe erschwerte den Vergleich.",
+      "ky": "Тандалманын бир тектүү эместиги салыштырууну кыйындатты."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Билим жана университет · Илим жана маалымат талдоо",
+    "wordBatch": "13.7.0",
+    "ruSource": "гетерогенность",
+    "article": "die",
+    "register": "technical"
+  },
+  {
+    "id": "w-de-v137-079",
+    "ru": "Autokorrelation",
+    "ky": "убакыттык катардын өзүнүн башка убакыттагы маанилери менен корреляциясы",
+    "cat": "Билим жана университет",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "ж",
+    "example": {
+      "ru": "Die Autokorrelation zeigte einen Zusammenhang zwischen benachbarten Messungen.",
+      "ky": "Автокорреляция коңшу өлчөөлөрдүн ортосундагы байланышты көрсөттү."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Билим жана университет · Илим жана маалымат талдоо",
+    "wordBatch": "13.7.0",
+    "ruSource": "автокорреляция",
+    "article": "die",
+    "register": "technical"
+  },
+  {
+    "id": "w-de-v137-080",
+    "ru": "Kovariate",
+    "ky": "моделге кошулган түшүндүрүүчү өзгөрмө",
+    "cat": "Билим жана университет",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "ж",
+    "example": {
+      "ru": "Das Alter wurde als Kovariate in das Modell aufgenommen.",
+      "ky": "Моделге жаш курагы түшүндүрүүчү өзгөрмө катары кошулду."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Билим жана университет · Илим жана маалымат талдоо",
+    "wordBatch": "13.7.0",
+    "ruSource": "ковариата",
+    "article": "die",
+    "register": "technical"
+  },
+  {
+    "id": "w-de-v137-081",
+    "ru": "Pseudonymisierung",
+    "ky": "жеке аныктагычтарды код менен алмаштыруу",
+    "cat": "Билим жана университет",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "ж",
+    "example": {
+      "ru": "Die Pseudonymisierung ersetzte die Namen der Teilnehmenden durch Codes.",
+      "ky": "Катышуучулардын аты-жөнү коддор менен алмаштырылды."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Билим жана университет · Илим жана маалымат талдоо",
+    "wordBatch": "13.7.0",
+    "ruSource": "псевдонимизация",
+    "article": "die",
+    "register": "technical"
+  },
+  {
+    "id": "w-de-v137-082",
+    "ru": "Kohorte",
+    "ky": "жалпы белгиси бар изилдөө тобу",
+    "cat": "Билим жана университет",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "ж",
+    "example": {
+      "ru": "Die Kohorte der Studierenden wurde zwei Jahre lang beobachtet.",
+      "ky": "Студенттердин тобу эки жыл бою байкоого алынды."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Билим жана университет · Илим жана маалымат талдоо",
+    "wordBatch": "13.7.0",
+    "ruSource": "когорта",
+    "article": "die",
+    "register": "technical"
+  },
+  {
+    "id": "w-de-v137-083",
+    "ru": "Repräsentativität",
+    "ky": "тандалманын жалпы топту туура чагылдыруусу",
+    "cat": "Билим жана университет",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "ж",
+    "example": {
+      "ru": "Wir prüften die Repräsentativität der Stichprobe.",
+      "ky": "Тандалманын жалпы топту туура чагылдыруусун текшердик."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Билим жана университет · Илим жана маалымат талдоо",
+    "wordBatch": "13.7.0",
+    "ruSource": "репрезентативность",
+    "article": "die",
+    "register": "technical"
+  },
+  {
+    "id": "w-de-v137-084",
+    "ru": "Identifizierbarkeit",
+    "ky": "моделдин параметрин бир маанилүү аныктоо мүмкүнчүлүгү",
+    "cat": "Билим жана университет",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "ж",
+    "example": {
+      "ru": "Wir prüften die Identifizierbarkeit der Modellparameter.",
+      "ky": "Моделдин параметрлерин бир маанилүү аныктоо мүмкүнчүлүгүн текшердик."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Билим жана университет · Илим жана маалымат талдоо",
+    "wordBatch": "13.7.0",
+    "ruSource": "идентифицируемость",
+    "article": "die",
+    "register": "technical"
+  },
+  {
+    "id": "w-de-v137-085",
+    "ru": "Perzentil",
+    "ky": "иреттелген маалыматтардын белгилүү жүздүк үлүшүнө туура келген чектик маани",
+    "cat": "Билим жана университет",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "с",
+    "example": {
+      "ru": "Das fünfzigste Perzentil entspricht dem Median.",
+      "ky": "Элүүнчү процентиль медианага туура келет."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Билим жана университет · Илим жана маалымат талдоо",
+    "wordBatch": "13.7.0",
+    "ruSource": "процентиль",
+    "article": "das",
+    "register": "technical"
+  },
+  {
+    "id": "w-de-v137-086",
+    "ru": "Dezil",
+    "ky": "иреттелген маалыматтарды он үлүшкө бөлгөн чек",
+    "cat": "Билим жана университет",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "с",
+    "example": {
+      "ru": "Das erste Dezil entspricht dem zehnten Perzentil.",
+      "ky": "Биринчи дециль онунчу процентилге туура келет."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Билим жана университет · Илим жана маалымат талдоо",
+    "wordBatch": "13.7.0",
+    "ruSource": "дециль",
+    "article": "das",
+    "register": "technical"
+  },
+  {
+    "id": "w-de-v137-087",
+    "ru": "Quartil",
+    "ky": "иреттелген маалыматтарды төрт үлүшкө бөлгөн чек",
+    "cat": "Билим жана университет",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "с",
+    "example": {
+      "ru": "Das dritte Quartil entspricht dem fünfundsiebzigsten Perzentil.",
+      "ky": "Үчүнчү квартиль жетимиш бешинчи процентилге туура келет."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Билим жана университет · Илим жана маалымат талдоо",
+    "wordBatch": "13.7.0",
+    "ruSource": "квартиль",
+    "article": "das",
+    "register": "technical"
+  },
+  {
+    "id": "w-de-v137-088",
+    "ru": "Ausreißer",
+    "ky": "башка маанилерден кескин айырмаланган байкоо",
+    "cat": "Билим жана университет",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "м",
+    "example": {
+      "ru": "Ein Ausreißer im Diagramm musste überprüft werden.",
+      "ky": "Графиктеги кескин айырмаланган маани текшерүүнү талап кылды."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Билим жана университет · Илим жана маалымат талдоо",
+    "wordBatch": "13.7.0",
+    "ruSource": "выброс",
+    "article": "der",
+    "register": "technical"
+  },
+  {
+    "id": "w-de-v137-089",
+    "ru": "Imputation",
+    "ky": "жетишпеген маалыматты эсептеп толтуруу",
+    "cat": "Билим жана университет",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "ж",
+    "example": {
+      "ru": "Die Imputation ergänzte fehlende Werte in der Tabelle.",
+      "ky": "Импутация таблицадагы жок маанилерди толтурду."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Билим жана университет · Илим жана маалымат талдоо",
+    "wordBatch": "13.7.0",
+    "ruSource": "импутация",
+    "article": "die",
+    "register": "technical"
+  },
+  {
+    "id": "w-de-v137-090",
+    "ru": "Interpretierbarkeit",
+    "ky": "натыйжаны түшүндүрүү мүмкүнчүлүгү",
+    "cat": "Билим жана университет",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "ж",
+    "example": {
+      "ru": "Die Interpretierbarkeit des Modells ist für die Untersuchung wichtig.",
+      "ky": "Моделдин натыйжасын түшүндүрүү мүмкүнчүлүгү изилдөө үчүн маанилүү."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Билим жана университет · Илим жана маалымат талдоо",
+    "wordBatch": "13.7.0",
+    "ruSource": "интерпретируемость",
+    "article": "die",
+    "register": "technical"
+  },
+  {
+    "id": "w-de-v137-091",
+    "ru": "Regularisierung",
+    "ky": "моделдин ашыкча татаалдашуусун чектөө ыкмасы",
+    "cat": "Билим жана университет",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "ж",
+    "example": {
+      "ru": "Die Regularisierung verringerte die Komplexität des Modells.",
+      "ky": "Регуляризация моделдин татаалдыгын азайтты."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Билим жана университет · Илим жана маалымат талдоо",
+    "wordBatch": "13.7.0",
+    "ruSource": "регуляризация",
+    "article": "die",
+    "register": "technical"
+  },
+  {
+    "id": "w-de-v137-092",
+    "ru": "Überanpassung",
+    "ky": "моделдин окутуу маалыматтарына ашыкча ыңгайлашуусу",
+    "cat": "Билим жана университет",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "ж",
+    "example": {
+      "ru": "Die Überanpassung verschlechterte die Vorhersagequalität bei neuen Daten.",
+      "ky": "Ашыкча ыңгайлашуу жаңы маалыматтар боюнча болжолдун сапатын төмөндөттү."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Билим жана университет · Илим жана маалымат талдоо",
+    "wordBatch": "13.7.0",
+    "ruSource": "переобучение",
+    "article": "die",
+    "register": "technical"
+  },
+  {
+    "id": "w-de-v137-093",
+    "ru": "Unteranpassung",
+    "ky": "моделдин маалыматтардагы мыйзам ченемдүүлүктү жетишсиз үйрөнүүсү",
+    "cat": "Билим жана университет",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "ж",
+    "example": {
+      "ru": "Die Unteranpassung verursachte sogar bei den Trainingsdaten Fehler.",
+      "ky": "Жетишсиз үйрөнүүдөн улам окутуу маалыматтарында да каталар пайда болду."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Билим жана университет · Илим жана маалымат талдоо",
+    "wordBatch": "13.7.0",
+    "ruSource": "недообучение",
+    "article": "die",
+    "register": "technical"
+  },
+  {
+    "id": "w-de-v137-094",
+    "ru": "Parametrisierung",
+    "ky": "параметрлер аркылуу сүрөттөө",
+    "cat": "Билим жана университет",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "ж",
+    "example": {
+      "ru": "Die Parametrisierung ermöglichte die Beschreibung der Kurve.",
+      "ky": "Параметрлөө ийри сызыкты сүрөттөөгө мүмкүндүк берди."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Билим жана университет · Илим жана маалымат талдоо",
+    "wordBatch": "13.7.0",
+    "ruSource": "параметризация",
+    "article": "die",
+    "register": "technical"
+  },
+  {
+    "id": "w-de-v137-095",
+    "ru": "Konvergenz",
+    "ky": "чекке жакындашуу",
+    "cat": "Билим жана университет",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "ж",
+    "example": {
+      "ru": "Die Konvergenz der Folge wurde im Seminar bewiesen.",
+      "ky": "Семинарда удаалаштыктын чекке жакындашуусу далилденди."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Билим жана университет · Илим жана маалымат талдоо",
+    "wordBatch": "13.7.0",
+    "ruSource": "сходимость",
+    "article": "die",
+    "register": "technical"
+  },
+  {
+    "id": "w-de-v137-096",
+    "ru": "Divergenz",
+    "ky": "чектүү чекке жакындабоо",
+    "cat": "Билим жана университет",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "ж",
+    "example": {
+      "ru": "Die Divergenz der Reihe wurde anhand eines Beispiels gezeigt.",
+      "ky": "Катар чектүү чекке жакындабаганы мисал аркылуу көрсөтүлдү."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Билим жана университет · Илим жана маалымат талдоо",
+    "wordBatch": "13.7.0",
+    "ruSource": "расходимость",
+    "article": "die",
+    "register": "technical"
+  },
+  {
+    "id": "w-de-v137-097",
+    "ru": "Monotonie",
+    "ky": "монотондуулук",
+    "cat": "Билим жана университет",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "ж",
+    "example": {
+      "ru": "Die Monotonie der Funktion wurde anhand des Graphen geprüft.",
+      "ky": "Функциянын монотондуулугу график аркылуу текшерилди."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Билим жана университет · Илим жана маалымат талдоо",
+    "wordBatch": "13.7.0",
+    "ruSource": "монотонность",
+    "article": "die",
+    "register": "technical"
+  },
+  {
+    "id": "w-de-v137-098",
+    "ru": "Stetigkeit",
+    "ky": "үзгүлтүксүздүк",
+    "cat": "Билим жана университет",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "ж",
+    "example": {
+      "ru": "Die Stetigkeit der Funktion wurde auf diesem Intervall bewiesen.",
+      "ky": "Бул интервалда функциянын үзгүлтүксүздүгү далилденди."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Билим жана университет · Илим жана маалымат талдоо",
+    "wordBatch": "13.7.0",
+    "ruSource": "непрерывность",
+    "article": "die",
+    "register": "technical"
+  },
+  {
+    "id": "w-de-v137-099",
+    "ru": "Differenzierbarkeit",
+    "ky": "туунду алуу мүмкүнчүлүгү",
+    "cat": "Билим жана университет",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "ж",
+    "example": {
+      "ru": "Die Differenzierbarkeit der Funktion wurde an der Stelle null geprüft.",
+      "ky": "Функциянын нөл чекитинде туундусу бар экендиги текшерилди."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Билим жана университет · Илим жана маалымат талдоо",
+    "wordBatch": "13.7.0",
+    "ruSource": "дифференцируемость",
+    "article": "die",
+    "register": "technical"
+  },
+  {
+    "id": "w-de-v137-100",
+    "ru": "Integrierbarkeit",
+    "ky": "интегралдоо мүмкүнчүлүгү",
+    "cat": "Билим жана университет",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "emo": "",
+    "stress": "",
+    "gender": "ж",
+    "example": {
+      "ru": "Wir prüften die Integrierbarkeit der Funktion auf dem Intervall.",
+      "ky": "Функцияны кесинди боюнча интегралдоо мүмкүнчүлүгүн текшердик."
+    },
+    "pos": "Зат атооч",
+    "topicOriginal": "Билим жана университет · Илим жана маалымат талдоо",
+    "wordBatch": "13.7.0",
+    "ruSource": "интегрируемость",
+    "article": "die",
+    "register": "technical"
   }
 ]
