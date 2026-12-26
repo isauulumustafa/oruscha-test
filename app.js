@@ -3,7 +3,7 @@ try {
 async function load(name){
  name=Course.prefix+name;
  if(typeof EmbeddedData!=='undefined')return EmbeddedData[name];
- const response=await fetch('./'+name+'.json?v=13.7.4');
+ const response=await fetch('./'+name+'.json?v=13.7.5');
  if(!response.ok)throw Error(name+' '+response.status);
  const bytes=await response.arrayBuffer();
  const digest=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes));
@@ -517,22 +517,45 @@ $("ad").onclick=()=>{
 /* Daily notebook: stable IDs; only today is editable. */
 let dailySelected="",dailyHidden=false,dailyPage=0,lastToday=today();
 let studyRows=[],studyAt=0,studyShown=false;
+const INTERMEDIATE_IDS={"ru":["w-43d-435-443-436-435-43b-438","w-440-430-437-432-435","w-447-435-440-435-441-447-443-440","w-43d-435-43f-440-435-43c-435-43d-43d-43e","w-432-437-430-438-43c-43d-43e","w-432-441-43b-443-445","w-43f-43e-43e-434-438-43d-43e-447-43a-435","w-437-430-431-43b-430-433-43e-432-440-435-43c-435-43d-43d-43e","w-43e-442-447-430-441-442-438","w-43d-430-435-434-438-43d-435","w-43d-435-434-43e-440-430-437-443-43c-435-43d-438-435","w-437-430-43c-435-447-430-43d-438-435","w-43f-440-438-447-451-43c","w-431-43b-430-433-43e-434-430-440-44f","w-434-43e-43f-443-441-442-438-43c","w-43d-430-43c-451-43a","w-438-43d-442-43e-43d-430-446-438-44f","w-43f-435-440-435-43f-438-441-43a-430","w-43e-43f-43e-432-435-449-435-43d-438-435","w-438-441-43a-440-435-43d-43d-435","w-43d-430-441-442-43e-439-447-438-432-43e","w-442-449-430-442-435-43b-44c-43d-43e","w-443-431-435-434-438-442-435-43b-44c-43d-43e","w-434-43e-441-43b-43e-432-43d-43e","w-438-437-43d-430-447-430-43b-44c-43d-43e","w-43e-43a-43e-43d-447-430-442-435-43b-44c-43d-43e","w-441-432-43e-435-432-440-435-43c-435-43d-43d-43e","w-43d-435-43e-434-43d-43e-43a-440-430-442-43d-43e","w-434-438-441-442-430-43d-446-438-43e-43d-43d-43e","w-432-43a-440-430-442-446-435","w-43d-430-441-447-451-442","w-432-441-43b-435-434-441-442-432-438-435","w-432-43f-440-43e-447-435-43c","w-437-430-43e-434-43d-43e","w-440-430-437-43d-43e-433-43b-430-441-438-435","w-432-437-430-438-43c-43e-43e-442-43d-43e-448-435-43d-438-44f","w-435-434-438-43d-43e-43c-44b-448-43b-435-43d-43d-438-43a","w-43f-440-435-434-441-442-430-432-438-442-435-43b-44c","w-442-440-435-432-43e-433-430","w-440-435-448-438-43c-43e-441-442-44c","w-441-43e-43f-435-440-435-436-438-432-430-43d-438-435","w-43e-441-43c-435-43b-435-442-44c","w-43f-43e-434-431-430-434-440-438-432-430-442-44c","w-443-442-435-448-430-442-44c","w-43e-433-43e-440-447-435-43d-438-435","w-43f-43e-441-435-449-430-435-43c-43e-441-442-44c","w-437-430-447-438-441-43b-435-43d-438-435","w-43e-442-447-438-441-43b-435-43d-438-435","w-43a-432-430-43b-438-444-438-43a-430-446-438-44f","w-43c-430-433-438-441-442-440-430-442-443-440-430","w-431-430-43a-430-43b-430-432-440-438-430-442","w-43f-443-431-43b-438-43a-430-446-438-44f","w-443-441-432-43e-435-43d-438-435","w-43a-430-444-435-434-440-430-43b-44c-43d-44b-439","w-434-43e-446-435-43d-442","w-43a-440-438-442-435-440-438-439","w-43e-446-435-43d-438-432-430-43d-438-435","w-441-43f-440-430-432-43e-447-43d-438-43a","w-43f-43e-434-440-430-437-434-435-43b","w-437-430-43a-43b-44e-447-435-43d-438-435","w-432-44b-447-438-442-43a-430","w-43f-435-440-435-444-440-430-437-438-440-43e-432-430-442-44c","w-430-440-433-443-43c-435-43d-442-438-440-43e-432-430-442-44c","w-441-430-43c-43e-43f-440-43e-432-435-440-43a-430","w-443-434-43e-441-442-43e-432-435-440-435-43d-438-435","w-440-430-441-43f-43e-440-44f-436-435-43d-438-435","w-43a-43e-43c-43f-435-442-435-43d-446-438-44f","w-437-430-43a-43e-43d-43e-43c-435-440-43d-43e-441-442-44c","w-440-430-431-43e-442-43e-434-430-442-435-43b-44c","w-441-43e-442-440-443-434-43d-438-447-435-441-442-432-43e","w-43f-43e-441-442-430-432-449-438-43a","w-43f-43e-441-440-435-434-43d-438-43a","w-432-430-43a-430-43d-441-438-44f","w-441-442-430-436-438-440-43e-432-43a-430","w-43e-43a-43b-430-434","w-430-432-430-43d-441","w-432-44b-440-443-447-43a-430","w-441-435-431-435-441-442-43e-438-43c-43e-441-442-44c","w-443-431-44b-442-43e-43a","w-441-43c-435-442-430","w-43f-440-435-434-43e-43f-43b-430-442-430","w-432-43e-437-43d-430-433-440-430-436-434-435-43d-438-435","w-43e-43a-443-43f-430-435-43c-43e-441-442-44c","w-43e-431-43e-440-43e-442","w-441-43f-440-43e-441","w-441-431-44b-442","w-440-43e-437-43d-438-446-430","w-430-441-441-43e-440-442-438-43c-435-43d-442","w-440-430-441-441-440-43e-447-43a-430","w-437-430-43b-43e-433","w-437-430-43a-443-43f-43a-430","w-441-434-435-43b-43a-430","w-441-43e-433-43b-430-448-435-43d-438-435","w-43f-435-440-435-433-43e-432-43e-440-44b","w-437-430-43a-430-437-447-438-43a","w-43f-43e-434-440-44f-434-447-438-43a","w-43f-43e-441-442-430-432-43a-430","w-43e-442-433-440-443-437-43a-430","w-43a-43e-43c-438-441-441-438-44f","w-43e-442-447-451-442-43d-43e-441-442-44c","w-434-435-444-438-446-438-442","w-431-435-437-43d-430-43b-438-447-43d-44b-439","w-43f-435-440-435-447-438-441-43b-438-442-44c","w-43f-440-43e-441-440-43e-447-438-442-44c","w-43f-43e-433-430-441-438-442-44c","w-43f-43e-43f-443-442-447-438-43a","w-441-43e-43e-442-435-447-435-441-442-432-435-43d-43d-438-43a","w-442-430-43c-43e-436-43d-44f","w-ru-v136-007","w-ru-v136-010","w-ru-v136-016","w-ru-v136-013","w-ru-v136-022","w-ru-v136-040","w-438-441-43f-440-430-432-43d-44b-439","w-43d-435-438-441-43f-440-430-432-43d-44b-439","w-438-437-43d-43e-448-435-43d-43d-44b-439","w-43f-440-438-431-43b-438-437-438-442-435-43b-44c-43d-44b-439","w-43f-440-435-43e-431-440-430-437-43e-432-430-442-435-43b-44c","w-440-430-437-44a-451-43c","w-432-438-431-440-430-446-438-44f","w-430-43c-43f-43b-438-442-443-434-430","w-43f-435-440-435-433-440-435-432","w-43f-43e-43b-44f-440-43d-43e-441-442-44c","w-443-442-435-447-43a-430","w-437-430-437-435-43c-43b-435-43d-438-435","w-43f-440-43e-448-438-432-43a-430","w-438-43d-442-435-440-444-435-439-441","w-43f-440-43e-442-43e-43a-43e-43b","w-437-430-434-435-440-436-43a-430","w-43a-430-43b-438-431-440-43e-432-43a-430","w-43f-43e-433-440-435-448-43d-43e-441-442-44c","w-43e-442-43a-43b-43e-43d-435-43d-438-435","w-440-430-437-43c-435-442-438-442-44c"],"en":["w-en-2003","w-en-2006","w-en-2066","w-en-2068","w-en-2080","w-en-2083","w-en-2087","w-en-2094","w-en-2099","w-en-2101","w-en-2202","w-en-2204","w-en-2206","w-en-2207","w-en-2208","w-en-2209","w-en-2210","w-en-2211","w-en-2213","w-en-2215","w-en-2216","w-en-2217","w-en-2219","w-en-2220","w-en-2221","w-en-2222","w-en-2223","w-en-2224","w-en-2225","w-en-2226","w-en-2231","w-en-2312","w-en-2313","w-en-2315","w-en-2317","w-en-2319","w-en-2335","w-en-2336","w-en-2337","w-en-2349","w-en-2350","w-en-2355","w-en-2357","w-en-2413","w-en-2424","w-en-2430","w-en-2432","w-en-2433","w-en-2438","w-en-2442","w-en-2443","w-en-2445","w-en-2447","w-en-2495","w-en-2496","w-en-2502","w-en-2503","w-en-2504","w-en-2506","w-en-2508","w-en-2509","w-en-2510","w-en-2511","w-en-2512","w-en-2516","w-en-2519","w-en-2520","w-en-2528","w-en-2530","w-en-2533","w-en-2534","w-en-2550","w-en-2568","w-en-2570","w-en-2577","w-en-2579","w-en-2583","w-en-2600","w-en-2601","w-en-2603","w-en-2819","w-en-2864","w-en-2865","w-en-2868","w-en-2869","w-en-2870","w-en-2873","w-en-2875","w-en-2880","w-en-2882","w-en-2885","w-en-2886","w-en-2888","w-en-2897","w-en-2900","w-en-2904","w-en-2905","w-en-2907","w-en-2912","w-en-2913","w-en-v136-006","w-en-v136-009","w-en-v136-016","w-en-v136-019","w-en-v136-022","w-en-v136-027","w-en-v136-030","w-en-v136-031","w-en-v136-038","w-en-v136-040","w-en-v136-046","w-en-v136-049","w-en-v136-054","w-en-v136-056","w-en-v136-058","w-en-v136-061","w-en-v136-063","w-en-v136-069","w-en-v136-072","w-en-v136-084"],"de":["w-de-2003","w-de-2006","w-de-2066","w-de-2068","w-de-2080","w-de-2083","w-de-2087","w-de-2094","w-de-2099","w-de-2101","w-de-2202","w-de-2204","w-de-2206","w-de-2207","w-de-2208","w-de-2209","w-de-2210","w-de-2211","w-de-2213","w-de-2215","w-de-2216","w-de-2217","w-de-2219","w-de-2220","w-de-2221","w-de-2222","w-de-2223","w-de-2224","w-de-2225","w-de-2226","w-de-2231","w-de-2312","w-de-2313","w-de-2315","w-de-2317","w-de-2319","w-de-2335","w-de-2336","w-de-2337","w-de-2349","w-de-2350","w-de-2355","w-de-2357","w-de-2413","w-de-2424","w-de-2430","w-de-2432","w-de-2433","w-de-2438","w-de-2442","w-de-2443","w-de-2445","w-de-2447","w-de-2495","w-de-2496","w-de-2502","w-de-2503","w-de-2504","w-de-2506","w-de-2508","w-de-2509","w-de-2510","w-de-2511","w-de-2512","w-de-2516","w-de-2519","w-de-2520","w-de-2528","w-de-2530","w-de-2533","w-de-2534","w-de-2550","w-de-2568","w-de-2570","w-de-2577","w-de-2579","w-de-2583","w-de-2600","w-de-2601","w-de-2603","w-de-2819","w-de-2865","w-de-2868","w-de-2869","w-de-2870","w-de-2873","w-de-2875","w-de-2880","w-de-2882","w-de-2885","w-de-2886","w-de-2888","w-de-2897","w-de-2900","w-de-2904","w-de-2905","w-de-2907","w-de-2912","w-de-2913","w-de-v136-006","w-de-v136-009","w-de-v136-016","w-de-v136-019","w-de-v136-022","w-de-v136-027","w-de-v136-030","w-de-v136-031","w-de-v136-038","w-de-v136-040","w-de-v136-046","w-de-v136-049","w-de-v136-054","w-de-v136-056","w-de-v136-058","w-de-v136-061","w-de-v136-063","w-de-v136-069","w-de-v136-072","w-de-v136-084"]};
+const intermediateIds=new Set(INTERMEDIATE_IDS[Course.lang]||[]);
+const matchesDailyLevel=w=>S.dailyLv==="B1"?intermediateIds.has(w.id):!S.dailyLv||w.lvl===S.dailyLv;
+function dailyEligible(w){return !!w&&!w.unscored&&!membership.manual.has(w.id)&&!stateMatch(w,"known")&&matchCat(w,S.dailyCat)&&posMatch(w,S.dailyPos)&&matchesDailyLevel(w)&& (S.dailyLv!=="B1"||!!getEx(w));}
+function dailyStatus(){
+ const t=today(),ids=(S.notebook[t]||[]),raw=ids.map(id=>index.byId.get(id)).filter(Boolean),correct=new Set(S.nt.d===t?S.dailyCorrect:[]),kept=raw.filter(w=>correct.has(w.id)),usable=raw.filter(w=>!w.unscored),goal=Math.max(S.dailySize,kept.length),mismatch=raw.filter(w=>!correct.has(w.id)&&!dailyEligible(w));
+ return {t,ids,raw,correct,kept,usable,goal,mismatch,done:kept.length,remaining:usable.filter(w=>!correct.has(w.id)),exists:Object.hasOwn(S.notebook,t)};
+}
+function rebuildToday({force=false,ask=true}={}){
+ const st=dailyStatus();if(storageBlocked||S.session||!st.exists)return false;
+ const kept=st.kept.map(w=>w.id),want=Math.max(0,st.goal-kept.length),old=st.ids.slice(),compatible=st.raw.filter(w=>!st.correct.has(w.id)&&dailyEligible(w)).map(w=>w.id);
+ const preferred=force?[]:compatible.slice(0,want),excluded=[...kept,...preferred],fresh=dailyPool(force?old:excluded).map(w=>w.id);
+ const key=id=>index.search.get(id)?.ru,chosen=[],seen=new Set(kept.map(key));
+ for(const id of [...preferred,...fresh,...(force?compatible:[])]){if(chosen.length>=want)break;const k=key(id);if(!k||seen.has(k))continue;seen.add(k);chosen.push(id)}
+ const priorLevel=st.kept.some(w=>!matchesDailyLevel(w)),next=priorLevel?[...chosen,...kept]:[...kept,...chosen],short=next.length<st.goal,changed=old.length!==next.length||old.some((id,i)=>id!==next[i]);
+ if(!changed){syncStart();return true}
+ const text="Бүгүнкү бүтө элек сөздөр тандалган шартка ылайык жаңыланат. "+kept.length+" туура жооп жана мурдагы прогресс сакталат."+(short?" Бул шартта "+next.length+" / "+st.goal+" сөз гана жеткиликтүү.":" "+next.length+" сөз даяр болот.");
+ if(ask&&!confirm(text)){syncStart();$("levelFeedback").textContent="Эски тизме сакталды. Тизмени жаңыртып, тандалган деңгээлде башта.";return false}
+ S.notebook[st.t]=next;
+ if(!save()){S.notebook[st.t]=old;renderDaily();return false}
+ dailySelected=st.t;dailyPage=0;dailyHidden=false;undoDaily=null;renderDaily();
+ $("levelFeedback").textContent=short?"Ушул шартта "+next.length+" / "+st.goal+" сөз гана бар. Башка деңгээл же чыпканы өзүң танда.":next.length+" сөз даяр. "+kept.length+" туура жооп сакталды."+(priorLevel?" Мурунку деңгээлдеги бүткөн сөздөр тизменин аягында.":"");
+ return true
+}
 function syncStart(){
- const t=today(),rows=(S.notebook[t]||[]).map(id=>index.byId.get(id)).filter(w=>w&&!w.unscored),goal=rows.length||S.dailySize,correct=new Set(S.nt.d===t?S.dailyCorrect:[]),done=rows.filter(w=>correct.has(w.id)).length;
+ const st=dailyStatus(),{goal,done,remaining,usable,mismatch,exists}=st,priorLevel=st.kept.filter(w=>!matchesDailyLevel(w)).length,short=exists&&usable.length<goal,needs=exists&&(mismatch.length>0||st.ids.length>goal||short),amount=Math.min(5,remaining.length||usable.length||5);
  $("studyDone").textContent=done;$("studyGoal").textContent=" / "+goal;$("studyProgress").max=Math.max(1,goal);$("studyProgress").value=done;
- const due=W().filter(w=>!w.unscored&&stateMatch(w,'due')).length;
- $("homeDue").textContent=due?due+" сөздү кайталоо керек":"Кайталоого сөз жок";
- $("studyHeadline").textContent=S.session?"Практиканы улант":done>=goal?"Бүгүнкү план аткарылды":done?"Кийинки 5 сөз":"5 сөздөн башта";
- $("studyIntro").textContent=S.session?"Башталган тестти токтогон жериңден улант.":"Сөздү көр, угуп айт, анан өзүңдү текшер.";
- const b=$("startToday");b.disabled=!!storageBlocked;b.firstChild.nodeValue=S.session?"Практиканы улантуу ":done>=goal?"Дагы кайталоо ":"Сабакты баштоо ";
- $("studyCaption").textContent=S.session?"Сакталган тест бар.":done>=goal?"Күнүмдүк тизмең даяр жана сакталган.":"5 сөз · кыска карточка жана тест";
- $("dailyLevelQuick").value=S.dailyLv;
- $("levelApplyNow").hidden=!rows.length||!!S.session||done>=rows.length;
+ const due=W().filter(w=>!w.unscored&&stateMatch(w,'due')).length;$("homeDue").textContent=due?"Кайталоо: "+due+" сөз":"Кайталоо";
+ $("studyHeadline").textContent=S.session?"Практиканы улант":done>=goal?"Бүгүнкү план аткарылды":needs&&mismatch.length?"Тизмени жаңырт":!remaining.length&&short?"Жеткиликтүү сөздөр бүттү":done?"Кийинки "+amount+" сөз":"Бүгүн "+goal+" сөз";
+ $("studyIntro").textContent=S.session?"Башталган тест жана упай сакталды.":needs&&mismatch.length?"Тандалган деңгээлге туура келбеген "+mismatch.length+" сөз бар.":short?"Даяр болгон сөздөр: "+usable.length+" / "+goal+".":goal+" сөздү 5тен окуп, ар топтон тест тапшыр.";
+ const b=$("startToday");b.disabled=!!storageBlocked;b.firstChild.nodeValue=S.session?"Практиканы улантуу ":needs&&mismatch.length?"Тизмени жаңыртуу ":done>=goal?"Дагы кайталоо ":"Сабакты баштоо ";
+ $("studyCaption").textContent=S.session?"Сакталган тест бар · максат "+goal+" сөз.":goal+" сөз · 5тен · "+Math.ceil(goal/5)+" топ"+(short?" · "+usable.length+" сөз даяр":"")+(S.dailyLv==="B1"?" · B1+ редакциялык":"");
+ $("dailyLevelQuick").value=S.dailyLv;$("dailySizeQuick").value=String(S.dailySize);$("levelApplyNow").hidden=!exists||!!S.session||!needs;
+ $("levelFeedback").textContent=S.session&&needs?"Деңгээл/сан кийинки топко сакталды. Активдүү тестти бүтүр: азыркы тизме өзгөргөн жок.":needs&&mismatch.length?"Тандалган деңгээлге "+mismatch.length+" бүтө элек сөз туура келбейт; жаңыртуу керек.":short?"Ушул шартта "+usable.length+" / "+goal+" сөз даяр. Жөндөөлөрдү өзгөртө аласың.":priorLevel?priorLevel+" мурда туура жооп берилген башка деңгээлдеги сөз сакталып калды. Жаңы сөздөр тандалган деңгээлден.":"";
 }
 function stopStudy(){studyRows=[];studyAt=0;studyShown=false;$("dailyStudy").hidden=true;$("studyHome").hidden=false;}
 function drawStudy(){
  const w=studyRows[studyAt];if(!w){stopStudy();return}studyShown=false;
- $("studyStep").textContent="СӨЗ "+(studyAt+1)+" / "+studyRows.length;
+ $("studyStep").textContent="СӨЗ "+(studyAt+1)+" / "+studyRows.length+" · БҮГҮН "+dailyStatus().goal;
  $("studyWord").textContent=sf(w);$("studyWord").lang=Course.lang;$("studyMeaning").textContent=visibleGloss(w);
  const ex=getEx(w);$("studyExample").textContent=ex?.ru||"";$("studyExample").lang=Course.lang;$("studyTranslation").textContent=ex?.ky||"";
  for(const id of ["studyMeaning","studyExample","studyTranslation","studyNext","studyTest"])$(id).hidden=true;
@@ -543,6 +566,7 @@ $("startToday").onclick=()=>{
  if(S.session){document.querySelector('[data-p="prac"]').click();return}
  if(dailySelected!==today())$("dailyToday").click();
  if(!Object.hasOwn(S.notebook,today()))$("dailyCreate").click();
+ const st=dailyStatus();if(st.exists&&(st.mismatch.length>0||st.ids.length>st.goal)&&!rebuildToday())return;
  const rows=dailyWords().filter(w=>!w.unscored),correct=new Set(S.nt.d===today()?S.dailyCorrect:[]),remaining=rows.filter(w=>!correct.has(w.id));
  studyRows=(remaining.length?remaining:rows).slice(0,5);
  if(!studyRows.length){$("studyCaption").textContent="Бул шартка ылайык сөз жок. Тизме жөндөөлөрүн өзгөрт."; $("notebookShell").open=true;return}
@@ -556,15 +580,9 @@ $("studyTest").onclick=()=>{if(!studyShown||!studyRows.length)return;const batch
 $("homeReview").onclick=()=>document.querySelector('[data-p="learn"]').click();
 $("homeGrammar").onclick=()=>document.querySelector('[data-p="courseGrammar"]').click();
 $("dailyLevelQuick").options[0].textContent=Course.lang==="ru"?"Орто · A2/B1":"Баштапкы · A1";
-$("dailyLevelQuick").onchange=()=>{if(storageBlocked){storageError();return}const old=S.dailyLv;S.dailyLv=$("dailyLevelQuick").value;$("dailyLv").value=S.dailyLv;if(!save()){S.dailyLv=old;restoreDailySettings();}syncStart();$("levelFeedback").textContent=Object.hasOwn(S.notebook,today())?"Деңгээл кийинки жаңы сөздөргө колдонулат. Бүгүнкү тизмени өзүнчө жаңылай аласың.":"Деңгээл сакталды."};
-$("levelApplyNow").onclick=()=>{
- const t=today(),old=S.notebook[t]?.slice();if(storageBlocked||S.session||!old?.length)return;
- const correct=new Set(S.nt.d===t?S.dailyCorrect:[]),kept=old.filter(id=>correct.has(id)),want=old.length-kept.length;if(!want)return;
- const chosen=dailyPool([...old]).slice(0,want).map(w=>w.id);
- if(chosen.length!==want){$("levelFeedback").textContent="Ушул деңгээлде жетиштүү жаңы сөз жок; тизме өзгөргөн жок.";return}
- if(!confirm("Бүгүнкү бүтө элек "+want+" сөздү жаңы деңгээлге алмаштырасыңбы? Туура жооп берилген сөздөр жана мурдагы прогресс сакталат."))return;
- S.notebook[t]=[...kept,...chosen];if(!save()){S.notebook[t]=old;return}dailySelected=t;dailyPage=0;dailyHidden=false;renderDaily();$("levelFeedback").textContent="Бүтө элек "+want+" сөз жаңыланды; "+kept.length+" туура жооп сакталды.";
-};
+$("dailyLevelQuick").onchange=()=>{if(storageBlocked){storageError();return}const old=S.dailyLv;S.dailyLv=$("dailyLevelQuick").value;$("dailyLv").value=S.dailyLv;if(!save()){S.dailyLv=old;restoreDailySettings();syncStart();return}const st=dailyStatus();if(st.exists&&!S.session&&(st.mismatch.length>0||st.usable.length<st.goal))rebuildToday();else syncStart()};
+$("dailySizeQuick").onchange=()=>{$("dailySize").value=$("dailySizeQuick").value;dailySettings()};
+$("levelApplyNow").onclick=()=>rebuildToday();
 
 function dailyWords(){const lookup=index.byId;return (S.notebook[dailySelected]||[]).map(id=>lookup.get(id)).filter(Boolean)}
 function renderDaily(){$("copyFallback").hidden=true;
@@ -573,10 +591,10 @@ function renderDaily(){$("copyFallback").hidden=true;
  const rows=dailyWords(),exists=Object.hasOwn(S.notebook,dailySelected);
  $('dailySaved').textContent=exists?'✓ Сакталган':'';
  $('dailyUndo').hidden=!(dailySelected===t&&undoDaily?.day===t&&S.notebook[t]?.[undoDaily.idx]===undoDaily.next);
- $('dailyInfo').textContent=exists?rows.length+' сөз':'Бул күнгө тизме жок';
+ $('dailyInfo').textContent=exists?rows.length+' сөз'+(dailySelected===t?' / максат '+dailyStatus().goal:''):'Бул күнгө тизме жок';
  $('dailyCreate').hidden=dailySelected!==t||Object.hasOwn(S.notebook,t);
  dailyPage=Math.min(dailyPage,Math.max(0,Math.ceil(rows.length/10)-1));
- $("dailyRows").innerHTML=rows.slice(dailyPage*10,dailyPage*10+10).map((w,i)=>'<tr><td>'+(dailyPage*10+i+1)+'</td><td lang="'+Course.lang+'"><strong>'+esc(sf(w))+'</strong></td><td>'+(dailyHidden?'•••••':esc(visibleGloss(w)))+'</td><td><button class="btn n sm" data-dsay="'+esc(w.id)+'" aria-label="Угуу">🔊</button></td></tr>').join("");
+ $("dailyRows").innerHTML=rows.slice(dailyPage*10,dailyPage*10+10).map((w,i)=>'<tr><td>'+(dailyPage*10+i+1)+'</td><td lang="'+Course.lang+'"><strong>'+esc(sf(w))+'</strong>'+(dailySelected===t&&S.nt.d===t&&S.dailyCorrect.includes(w.id)?'<small class="daily-complete-note">✓ Бүткөн'+(!matchesDailyLevel(w)?' · мурдагы '+esc(w.lvl||'деңгээл'):'')+'</small>':'')+'</td><td>'+(dailyHidden?'•••••':esc(visibleGloss(w)))+'</td><td><button class="btn n sm" data-dsay="'+esc(w.id)+'" aria-label="Угуу">🔊</button></td></tr>').join("");
  bindSwipe(rows);$("dailyRows").querySelectorAll('[data-dsay]').forEach(b=>b.onclick=()=>{const w=rows.find(x=>x.id===b.dataset.dsay);if(w)say(w.article?sf(w):w.ru)});
  pager("dailyPager",rows.length,dailyPage,n=>{dailyPage=n;renderDaily()});
  for(const id of ["dailyHide","dailyCopy","dailyQuiz"])$(id).disabled=!rows.length;
@@ -587,43 +605,29 @@ function renderDaily(){$("copyFallback").hidden=true;
 function dailyPool(exclude=[]){
  const excluded=new Set(exclude),used=new Set(Object.values(S.notebook).flat());
  const represented=new Set(exclude.map(id=>index.search.get(id)?.ru));
- const pool=index.distinct(W().filter(w=>!w.unscored&&!represented.has(index.search.get(w.id)?.ru)&&!excluded.has(w.id)&&!membership.manual.has(w.id)&&!stateMatch(w,"known")&&matchCat(w,S.dailyCat)&&posMatch(w,S.dailyPos)&&(!S.dailyLv||w.lvl===S.dailyLv)));
+ const pool=index.distinct(W().filter(w=>dailyEligible(w)&&!represented.has(index.search.get(w.id)?.ru)&&!excluded.has(w.id)));
  const due=pool.filter(w=>stateMatch(w,'due')).sort((a,b)=>(S.cards[a.id]?.d||0)-(S.cards[b.id]?.d||0)).slice(0,4);
- const medium=Course.lang==='ru'&&!S.dailyLv,rank=w=>medium?(['A2','B1'].includes(w.lvl)?0:w.lvl==='A1'?2:3):({A1:0,A2:1,B1:2}[w.lvl]??3),basic=new Set(['привет','здравствуйте','спасибо','пожалуйста','да','нет','книга','мама','папа','быстрый','медленный','большой','маленький','хороший','плохой','хорошо','плохо','дом','день','ночь','вода','хлеб','один','два','три','пять','брат','сестра','друг','отвечать']),topics=['Билим жана университет','Техника жана инженерия','Жумуш жана бизнес','Жалпы аракеттер','Байланыш жана жалпы сөздөр','Транспорт жана саякат'],topicRank=w=>topics.includes(w.cat)?topics.indexOf(w.cat):topics.length,score=w=>rank(w)*4+(getEx(w)?0:2)+(used.has(w.id)?1:0)+(medium&&basic.has(nz(w.ru))?12:0)+(medium&&w.levelBasis==='provisional'?1:0),groups=new Map();
- for(const w of pool.filter(w=>!due.includes(w)).sort((a,b)=>score(a)-score(b)||(medium?topicRank(a)-topicRank(b):0))){const k=(w.cat||'')+(medium?'|'+w.lvl:'');if(!groups.has(k))groups.set(k,[]);groups.get(k).push(w)}
+ const medium=Course.lang==='ru'&&!S.dailyLv,rank=w=>S.dailyLv==='B1'?0:medium?(['A2','B1'].includes(w.lvl)?0:w.lvl==='A1'?2:3):({A1:0,A2:1,B1:2}[w.lvl]??3),basic=new Set(['привет','здравствуйте','спасибо','пожалуйста','да','нет','книга','мама','папа','быстрый','медленный','большой','маленький','хороший','плохой','хорошо','плохо','дом','день','ночь','вода','хлеб','один','два','три','пять','брат','сестра','друг','отвечать']),topics=['Билим жана университет','Техника жана инженерия','Жумуш жана бизнес','Жалпы аракеттер','Байланыш жана жалпы сөздөр','Транспорт жана саякат'],topicRank=w=>topics.includes(w.cat)?topics.indexOf(w.cat):topics.length,score=w=>rank(w)*4+(getEx(w)?0:2)+(used.has(w.id)?1:0)+(medium&&basic.has(nz(w.ru))?12:0)+(medium&&w.levelBasis==='provisional'?1:0),groups=new Map();
+ for(const w of pool.filter(w=>!due.includes(w)).sort((a,b)=>score(a)-score(b)||((medium||S.dailyLv==='B1')?topicRank(a)-topicRank(b):0))){const k=(w.cat||'')+(medium?'|'+w.lvl:'');if(!groups.has(k))groups.set(k,[]);groups.get(k).push(w)}
  const order=[];while(groups.size){const floor=Math.min(...[...groups.values()].map(g=>score(g[0])));for(const [k,g] of groups){if(score(g[0])<=floor+1){order.push(g.shift());if(!g.length)groups.delete(k)}}}
  const unique=new Set();return [...due,...order].filter(w=>{const k=index.search.get(w.id)?.ru;if(!k||unique.has(k))return false;unique.add(k);return true});
 }
 function readDailySettings(){S.dailySize=+$('dailySize').value;S.dailyCat=$('dailyCat').value;S.dailyLv=$('dailyLv').value;S.dailyPos=$('dailyPos').value}
 function restoreDailySettings(){$("dailySize").value=S.dailySize;$("dailyCat").value=S.dailyCat;$("dailyLv").value=S.dailyLv;$("dailyPos").value=S.dailyPos||""}
 function dailySettings(){
- const previous=JSON.parse(committed),t=today(),old=S.notebook[t]?.slice();
- readDailySettings();
- let next=old,changed=false;
- if(old){
-  if(old.length<S.dailySize){next=[...old,...dailyPool(old).slice(0,S.dailySize-old.length).map(w=>w.id)];}
-  else if(old.length>S.dailySize){
-   const completed=new Set(S.nt.d===t?S.dailyCorrect:[]);
-   const keep=new Set([...old.filter(id=>completed.has(id)),...old.filter(id=>!completed.has(id))].slice(0,S.dailySize));
-   next=old.filter(id=>keep.has(id));
-  }
-  changed=next.length!==old.length||next.some((id,i)=>id!==old[i]);
-  if(changed)S.notebook[t]=next;
- }
+ if(storageBlocked){storageError();restoreDailySettings();syncStart();return}
+ const previous=JSON.parse(committed);readDailySettings();
  if(!save()){S=previous;restoreDailySettings();stats();renderDaily();$('dailyMsg').textContent='Жөндөөлөр сакталган жок. Кайра аракет кыл.';return;}
- if(old&&(changed||S.dailySize!==previous.dailySize)){
-  dailySelected=t;dailyPage=Math.min(dailyPage,Math.max(0,Math.ceil(next.length/10)-1));
-  if(undoDaily&&(undoDaily.day!==t||next[undoDaily.idx]!==undoDaily.next)){undoDaily=null;$('dailyUndo').hidden=true;}
-  renderDaily();
-  const diff=next.length-old.length;
-  $('dailyMsg').textContent=(diff>0?diff+' сөз кошулду. ':diff<0?(-diff)+' сөз тизмеден алынды. Прогресс сакталды. ':'')+(next.length<S.dailySize?'Бул чыпкаларга ылайык сөз жетишсиз: '+next.length+' / '+S.dailySize+'.':'Бүгүнкү тизме: '+next.length+' сөз.');
- }else if(old){$('dailyMsg').textContent=next.length<S.dailySize?'Бул чыпкаларга ылайык сөз жетишсиз: '+next.length+' / '+S.dailySize+'.':'Чыпкалар кийинки кошулуучу сөздөргө колдонулат.';}
+ const st=dailyStatus();
+ if(st.exists&&!S.session&&(st.ids.length!==st.goal||st.mismatch.length)){rebuildToday();}
+ else renderDaily();
 }
+
 for(const id of ["dailySize","dailyCat","dailyLv","dailyPos"])$(id).onchange=dailySettings;
 $("dailyCreate").onclick=()=>{const t=today();if(Object.hasOwn(S.notebook,t))return;const previous=JSON.parse(committed);readDailySettings();const pool=dailyPool();if(!pool.length){if(!save()){S=previous;restoreDailySettings();stats();}$("dailyMsg").textContent="Бул шартка ылайык сөз жок.";return}S.notebook[t]=pool.slice(0,S.dailySize).map(w=>w.id);if(!save()){S=previous;restoreDailySettings();stats();renderDaily();$("dailyMsg").textContent="Тизме сакталган жок.";return}dailySelected=t;dailyPage=0;dailyHidden=false;renderDaily();$("dailyMsg").textContent=S.notebook[t].length<S.dailySize?"Бул шартка ылайык "+S.notebook[t].length+" сөз табылды (максат: "+S.dailySize+").":"Тизме сакталды. Мурунку күндөр архивде калат."};
 $("dailyDate").onchange=()=>{dailySelected=$("dailyDate").value||today();dailyPage=0;dailyHidden=false;renderDaily()};$("dailyToday").onclick=()=>{dailySelected=today();dailyPage=0;dailyHidden=false;renderDaily()};$("dailyHide").onclick=()=>{dailyHidden=!dailyHidden;renderDaily()};
 $("dailyCopy").onclick=async()=>{const t=dailyWords().map((w,i)=>(i+1)+'. '+sf(w)+' — '+visibleGloss(w)).join('\n');try{await navigator.clipboard.writeText(t);$("copyFallback").hidden=true;$("dailyMsg").textContent="Көчүрүлдү."}catch(e){$("dailyMsg").textContent="Автоматтык көчүрүү мүмкүн болбоду. Текстти кол менен көчүрүңүз.";const field=$("copyFallback");field.hidden=false;field.value=t;field.focus();field.select()}};
-$("dailyQuiz").onclick=()=>launchQuiz(dailyWords());
+$("dailyQuiz").onclick=()=>{if(dailySelected===today()&&!S.session&&dailyStatus().mismatch.length&&!rebuildToday())return;launchQuiz(dailyWords())};
 $("dailySettingsToggle").onclick=()=>{const el=$("dailySettingsPanel");el.open=!el.open;$("dailySettingsToggle").setAttribute("aria-expanded",String(el.open))};$("dailySettingsDone").onclick=()=>{$("dailySettingsPanel").open=false;$("dailySettingsToggle").setAttribute("aria-expanded","false")};
 
 /* Backups keep the previous profile until the replacement is committed. */
@@ -635,7 +639,7 @@ function downloadText(text,filename){
 $('expBtn').onclick=()=>{
  const raw=broken?store.raw:committed;
  if(raw===null){storageError();return}
- downloadText(broken?raw:JSON.stringify({...JSON.parse(raw),course:Course.lang}),Course.lang+'_til_'+(broken?'original_':'v13.7.4_')+today()+'.json');
+ downloadText(broken?raw:JSON.stringify({...JSON.parse(raw),course:Course.lang}),Course.lang+'_til_'+(broken?'original_':'v13.7.5_')+today()+'.json');
  $('bkMsg').textContent='Файл экспортко даярдалды.';
 };
 function replaceProfile(text,backup,legacy=false){
