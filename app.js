@@ -3,7 +3,7 @@ try {
 async function load(name){
  name=Course.prefix+name;
  if(typeof EmbeddedData!=='undefined')return EmbeddedData[name];
- const response=await fetch('./'+name+'.json?v=13.7.3');
+ const response=await fetch('./'+name+'.json?v=13.7.4');
  if(!response.ok)throw Error(name+' '+response.status);
  const bytes=await response.arrayBuffer();
  const digest=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes));
@@ -635,7 +635,7 @@ function downloadText(text,filename){
 $('expBtn').onclick=()=>{
  const raw=broken?store.raw:committed;
  if(raw===null){storageError();return}
- downloadText(broken?raw:JSON.stringify({...JSON.parse(raw),course:Course.lang}),Course.lang+'_til_'+(broken?'original_':'v13.7.3_')+today()+'.json');
+ downloadText(broken?raw:JSON.stringify({...JSON.parse(raw),course:Course.lang}),Course.lang+'_til_'+(broken?'original_':'v13.7.4_')+today()+'.json');
  $('bkMsg').textContent='Файл экспортко даярдалды.';
 };
 function replaceProfile(text,backup,legacy=false){
@@ -726,7 +726,7 @@ function renderLessonOverview(filter=false){
 const extId=ru=>"x-"+Array.from(nz(ru),c=>c.codePointAt(0).toString(16)).join("-");
 const extensionRows=Course.lang==="ru"?[
  ...ST.map(w=>({id:extId(w.ru),ru:w.ru,ky:w.ky,stress:w.stress,example:w.example,pos:w.pos,source:false,latest:w.wordBatch==="13.7.0",rkey:nz(w.ru),kkey:nz(w.ky)})),
- ...referenceIndex.map(w=>({id:extId(w.ru),ru:w.ru,ky:w.learning?.ky||w.ky.join("; "),historical:w.ky.join("; "),stress:w.display,variants:Array.isArray(accentData.forms[w.ru]),recent:w.learning?.batch==="13.7.2",example:w.learning?.example,pos:w.learning?.pos,topic:w.learning?.topic,enriched:!!w.learning,previous:w.learning?.batch==="13.5.0",sourceDaily:w.learning?.batch==="13.7.0",sourceLatest:w.learning?.batch==="13.6.1",source:true,rkey:w.rkey,kkey:w.kkey}))
+ ...referenceIndex.map(w=>({id:extId(w.ru),ru:w.ru,ky:w.learning?.ky||w.ky.join("; "),historical:w.ky.join("; "),stress:w.display,variants:Array.isArray(accentData.forms[w.ru]),recent:w.learning?.batch==="13.7.4",priorRecent:w.learning?.batch==="13.7.2",example:w.learning?.example,pos:w.learning?.pos,topic:w.learning?.topic,enriched:!!w.learning,previous:w.learning?.batch==="13.5.0",sourceDaily:w.learning?.batch==="13.7.0",sourceLatest:w.learning?.batch==="13.6.1",source:true,rkey:w.rkey,kkey:w.kkey}))
 ]:[];
 const extById=new Map(extensionRows.map(w=>[w.id,w]));
 if(extById.size!==extensionRows.length)throw Error("Duplicate extended card");
@@ -739,7 +739,7 @@ function extRecords(){
 let extPosition=0,extPool=[],extCurrent=null,extRevealed=false;
 function extFilter(){
  const mode=$("extMode").value,q=nz($("extSearch").value);
- return extensionRows.filter(w=>(mode==="all"||(mode==="recent"?w.recent:mode==="latest"?w.latest:mode==="previous"?w.previous:mode==="sourceDaily"?w.sourceDaily:mode==="sourceLatest"?w.sourceLatest:mode==="enriched"?w.enriched:mode==="source"?w.source:!w.source))&&(!q||w.rkey.includes(q)||w.kkey.includes(q)));
+ return extensionRows.filter(w=>(mode==="all"||(mode==="recent"?w.recent:mode==="priorRecent"?w.priorRecent:mode==="latest"?w.latest:mode==="previous"?w.previous:mode==="sourceDaily"?w.sourceDaily:mode==="sourceLatest"?w.sourceLatest:mode==="enriched"?w.enriched:mode==="source"?w.source:!w.source))&&(!q||w.rkey.includes(q)||w.kkey.includes(q)));
 }
 function renderExtended(reset=false){
  if(Course.lang!=="ru")return;
@@ -783,7 +783,7 @@ if(Course.lang==="ru"){
 
 $("releaseWords").onclick=()=>{if(Course.lang==="ru"){$("extSearch").value="";$("extMode").value="latest";document.querySelector('[data-p="extended"]').click();return}releaseOnly=true;for(const id of ["se","dc","dstar","dpos"])$(id).value="";dictPage=0;document.querySelector('[data-p="dict"]').click()};
 $("releaseCount").textContent=Course.lang==="ru"?"Орусча · 23 сабак":"Грамматика · 11 сабак";
-$("releaseBlurb").textContent=Course.lang==="ru"?"Сөздүктө 160 карточкада жаңы түшүндүрмө жана мисал бар. Басымды көрүү үчүн сөздү ач.":Course.lang==="de"?"Сөздү артикли менен же артиклсиз изде. Жоопторго кошумча варианттар киргизилди.":"Сөздөрдүн мааниси жана мисалдары такталды. Туура жооптун бир нече түрү кабыл алынат.";
+$("releaseBlurb").textContent=Course.lang==="ru"?"Сөздүктө 185 карточкада заманбап түшүндүрмө жана мисал бар. Басымды көрүү үчүн сөздү ач.":Course.lang==="de"?"Сөздү артикли менен же артиклсиз изде. Жоопторго кошумча варианттар киргизилди.":"Сөздөрдүн мааниси жана мисалдары такталды. Туура жооптун бир нече түрү кабыл алынат.";
 $("releaseWords").textContent="Акыркы 100 карточка";
 $("dictRelease").textContent="Акыркы 100 карточка";
 const dictPages=new Set(["dict","extended","add"]),practicePages=new Set(["learn","prac"]),grammarPages=new Set(["courseGrammar","phr"]);

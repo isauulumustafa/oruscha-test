@@ -2,9 +2,9 @@
 <html lang="ky" data-course="ru"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Орус, англис жана немис тилдерин кыргызча үйрөнүү: сөздүк, практика жана кайталоо."><link rel="icon" href="./icon-192.png"><meta name="theme-color" content="#f6f7f2">
-<title>Орусча үйрөнөм — v13.7.3</title>
-<script src="./course-init.js?v=13.7.3" integrity="sha256-P41CmaE+n8cW5pFdLqGcecPgf+94M+I8oYxt3iOaL8s="></script>
-<link rel="stylesheet" href="./style.css?v=13.7.3" integrity="sha256-hKPWo15v0kZff035Ihto5BkRhVyjv5oESdtRTJbkIv8="><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"></head><body>
+<title>Орусча үйрөнөм — v13.7.4</title>
+<script src="./course-init.js?v=13.7.4" integrity="sha256-P41CmaE+n8cW5pFdLqGcecPgf+94M+I8oYxt3iOaL8s="></script>
+<link rel="stylesheet" href="./style.css?v=13.7.4" integrity="sha256-hKPWo15v0kZff035Ihto5BkRhVyjv5oESdtRTJbkIv8="><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"></head><body>
 <header>
 <div class="w">
   <div class="htop">
@@ -12,7 +12,7 @@
       <div class="brand-flag" aria-hidden="true">RU</div>
       <div class="brand-copy">
         <h1>Орусча үйрөнөм</h1>
-        <span class="brand-tag">Сүйлө! <span class="sr-only" id="releaseVersion">v13.7.3</span></span>
+        <span class="brand-tag">Сүйлө! <span class="sr-only" id="releaseVersion">v13.7.4</span></span>
       </div>
     </div>
     <div class="header-actions"><button class="tbtn" id="profileBtn" aria-label="Профиль"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20v-2a7 7 0 0 1 14 0v2"/></svg><span id="rankMini" class="sr-only">BRONZE</span></button><button class="tbtn" id="thBtn" type="button" title="Караңгы режимге өтүү" aria-label="Теманы алмаштыруу">🌙</button></div>
@@ -46,7 +46,7 @@
 <section id="extended" class="pg p hid ru-only">
 <h2>Сөздүк · карточкалар (10 200)</h2>
 <p class="m sm">Сөздүк карточкаларын өзүң кайтала. Негизги 3 314 карточка тестке кирет. Булактык 6 886 карточка өзүнчө: заманбап мааниси кошулгандары белгиленет, калганын тактоо керек. Алар упайлуу тестке кошулбайт.</p>
-<label>Сөздөрдүн тобу<select id="extMode"><option value="all">Бардык 10 200</option><option value="curated">Негизги 3 314</option><option value="source">Булактык 6 886</option><option value="enriched">Булактык жакшыртылган 160</option><option value="recent">Жаңы түшүндүрмөлөр · 46</option><option value="latest">Акыркы 100 жаңы сөз</option><option value="sourceDaily">V13.7.0 · 3 такталган сөз</option><option value="sourceLatest">V13.6.1 · 25 такталган этиш</option><option value="previous">V13.5 · 40 такталган этиш</option></select></label>
+<label>Сөздөрдүн тобу<select id="extMode"><option value="all">Бардык 10 200</option><option value="curated">Негизги 3 314</option><option value="source">Булактык 6 886</option><option value="enriched">Булактык жакшыртылган 185</option><option value="recent">Жаңы түшүндүрмөлөр · 25</option><option value="priorRecent">Мурунку түшүндүрмөлөр · 46</option><option value="latest">Акыркы 100 жаңы сөз</option><option value="sourceDaily">V13.7.0 · 3 такталган сөз</option><option value="sourceLatest">V13.6.1 · 25 такталган этиш</option><option value="previous">V13.5 · 40 такталган этиш</option></select></label>
 <label>Издөө<input id="extSearch" placeholder="Орусча же кыргызча"></label>
 <p id="extStats" role="status"></p>
 <div class="row"><button id="extDue" class="btn n sm">Кайталоо / жаңы сөз</button><button id="extPrev" class="btn n sm">‹ Мурунку</button><button id="extNext" class="btn n sm">Кийинки ›</button></div>
@@ -91,7 +91,7 @@
 <div class="s"><b id="a3">0</b><span>Кайталоо</span></div>
 <div class="s"><b id="a4">0</b><span>Катар күн 🔥</span></div>
 </section></details><details class="news"><summary>Жаңыртуу, сөздүк жана булактар</summary><section class="release-card" aria-label="Акыркы жаңыртуу"><div><b id="releaseCount">Жаңыртуу · 100 карточка</b><p id="releaseBlurb">Жаңы окуу карточкаларын бул жерден ач.</p></div><button class="btn" type="button" id="releaseWords">Акыркы 100 карточканы көрүү</button></section>
-<div class="ru-only expanded-home"><b id="extHomeCount">10 200 сөздүк карточка</b><p><strong>3 314</strong> негизги окуу карточкасы · <strong>6 886</strong> булактык карточка. <span id="sourceQualitySummary">160 карточкада заманбап түшүндүрмө жана мисал бар. Калган 6 726сынын азыркы маанисин тактоо керек.</span></p><div class="home-dict-actions"><button type="button" class="btn" id="extCore">Негизги сөздөр</button><button type="button" class="btn n" id="extOpen">Сөздүк · бардык карточка</button></div><div class="daily-route"><b>Бүгүн 15 мүнөт</b><p>1. Жаңы же кайталоодогу 5 сөздү үн чыгарып айт. 2. Бир грамматика темасын окуп 2 суроого жооп бер.</p><button type="button" class="btn n" id="extToday">1. Түшүндүрмөсү бар сөздөр · 160</button><button type="button" class="btn n" id="extGrammar">2. Бүгүнкү грамматика</button></div></div>
+<div class="ru-only expanded-home"><b id="extHomeCount">10 200 сөздүк карточка</b><p><strong>3 314</strong> негизги окуу карточкасы · <strong>6 886</strong> булактык карточка. <span id="sourceQualitySummary">185 карточкада заманбап түшүндүрмө жана мисал бар. Калган 6 701сынын азыркы маанисин тактоо керек.</span></p><div class="home-dict-actions"><button type="button" class="btn" id="extCore">Негизги сөздөр</button><button type="button" class="btn n" id="extOpen">Сөздүк · бардык карточка</button></div><div class="daily-route"><b>Бүгүн 15 мүнөт</b><p>1. Жаңы же кайталоодогу 5 сөздү үн чыгарып айт. 2. Бир грамматика темасын окуп 2 суроого жооп бер.</p><button type="button" class="btn n" id="extToday">1. Түшүндүрмөсү бар сөздөр · 185</button><button type="button" class="btn n" id="extGrammar">2. Бүгүнкү грамматика</button></div></div>
 </details></section>
 <section id="learn" class="pg p hid"><div class="section-head"><h2>Кайталоо</h2></div>
 <div class="review-grid" id="reviewGroups"></div>
@@ -178,7 +178,7 @@
 </section>
 
 <section id="dict" class="pg p hid">
-<h2>Сөздүк</h2><div id="repeatRow" hidden><label><input type="checkbox" id="dictRepeats"> Кайталанган саптарды да көрсөтүү</label><small id="repeatNote"></small></div><div id="releaseDictControls"><button type="button" class="btn n sm" id="dictRelease" aria-pressed="false">Акыркы 100 карточка</button><span id="dictReleaseStatus" class="m sm" role="status"></span></div><p class="m sm" id="deArticleNote" hidden>Немисче 40 карточканын артикли сөздүктөн такталды. Калган редакциялык артиклдер толук текшериле элек.</p><div class="ru-only dict-reference-controls"><p id="dictCorpusCount" role="status"></p><label>Сөздүк бөлүмү<select id="dictTier"><option value="all">Баары (окуу + маалымдама)</option><option value="learn">Окуу карточкалары</option><option value="ref">Кеңейтилген маалымдама</option></select></label><details><summary>Булактар жана текшерүү</summary><p class="m sm">Маалымдамадагы сөздөр Юдахиндин кыргызча-орусча сөздүгүнөн тескери алынган. 160 сөзгө азыркы мааниси жана мисалы кошулду. Калган сөздөрдүн котормосу дагы текшерилет. Басым белгилери маалымат үчүн берилген. Бул карточкаларга деңгээл ыйгарылбайт жана упай эсептелбейт. Дефис менен аяктаган кыргызча сөз — этиштин түбү.</p><p class="m sm">Басым белгилери — OpenRussian, CC BY-SA 4.0. Тарыхый сөздүк — Юдахин.  <a href="./reference-license.txt" target="_blank" rel="noopener">CC BY-NC 4.0, атрибуция жана чектөөлөр</a>.</p></details></div>
+<h2>Сөздүк</h2><div id="repeatRow" hidden><label><input type="checkbox" id="dictRepeats"> Кайталанган саптарды да көрсөтүү</label><small id="repeatNote"></small></div><div id="releaseDictControls"><button type="button" class="btn n sm" id="dictRelease" aria-pressed="false">Акыркы 100 карточка</button><span id="dictReleaseStatus" class="m sm" role="status"></span></div><p class="m sm" id="deArticleNote" hidden>Немисче 40 карточканын артикли сөздүктөн такталды. Калган редакциялык артиклдер толук текшериле элек.</p><div class="ru-only dict-reference-controls"><p id="dictCorpusCount" role="status"></p><label>Сөздүк бөлүмү<select id="dictTier"><option value="all">Баары (окуу + маалымдама)</option><option value="learn">Окуу карточкалары</option><option value="ref">Кеңейтилген маалымдама</option></select></label><details><summary>Булактар жана текшерүү</summary><p class="m sm">Маалымдамадагы сөздөр Юдахиндин кыргызча-орусча сөздүгүнөн тескери алынган. 185 сөзгө азыркы мааниси жана мисалы кошулду. Калган сөздөрдүн котормосу дагы текшерилет. Басым белгилери маалымат үчүн берилген. Бул карточкаларга деңгээл ыйгарылбайт жана упай эсептелбейт. Дефис менен аяктаган кыргызча сөз — этиштин түбү.</p><p class="m sm">Басым белгилери — OpenRussian, CC BY-SA 4.0. Тарыхый сөздүк — Юдахин.  <a href="./reference-license.txt" target="_blank" rel="noopener">CC BY-NC 4.0, атрибуция жана чектөөлөр</a>.</p></details></div>
 <input aria-label="Сөздүктөн издөө" id="se" placeholder="Издөө: орусча же кыргызча…">
 <details class="filter-panel"><summary id="dictSummary">Категория жана чыпкалар</summary><div class="row" style="margin:10px 0">
 <select aria-label="Сөздүк категориясы" id="dc"></select>
@@ -201,15 +201,15 @@
 </div>
 <button class="btn n sm" id="restoreBackup">Автоматтык көчүрмөнү калыбына келтирүү</button><p id="bkMsg" class="m sm"></p>
 </section>
-<div id="storageWarning" role="alert" hidden><span id="storageText"></span><div class="row"><button class="btn n sm" id="emergencyExport">JSON экспорт</button><button class="btn n sm" id="ackLegacy" hidden>Эски өзгөрүүлөрдү резервге сактоо</button><button class="btn n sm" id="startClean" hidden>Түп нусканы сактап, бош профиль ачуу</button><button class="btn n sm" id="storageReload">Кайра ачуу</button></div></div><p class="m sm" style="text-align:center">Прогресс ушул түзмөктө сакталат · v13.7.3</p>
+<div id="storageWarning" role="alert" hidden><span id="storageText"></span><div class="row"><button class="btn n sm" id="emergencyExport">JSON экспорт</button><button class="btn n sm" id="ackLegacy" hidden>Эски өзгөрүүлөрдү резервге сактоо</button><button class="btn n sm" id="startClean" hidden>Түп нусканы сактап, бош профиль ачуу</button><button class="btn n sm" id="storageReload">Кайра ачуу</button></div></div><p class="m sm" style="text-align:center">Прогресс ушул түзмөктө сакталат · v13.7.4</p>
 <div class="w pwa-status"><span id="pwaStatus" role="status">Оффлайн режим текшерилүүдө…</span><button id="pwaInstall" class="pwa-install" type="button" hidden>Орнотуу</button><button id="pwaUpdate" class="pwa-install" type="button" hidden>Жаңыртуу</button><span id="updateResult" role="status"></span></div></main>
-<script src="./languages.js?v=13.7.3" integrity="sha256-tS+3igfhv7+bDiR51NWyEht6XNXvc45on2nt+CWMGg8="></script>
-<script src="./release-data.js?v=13.7.3" integrity="sha256-ONF8xFdlMEE4BYYLvW7tIlOV7NWSQw8x+N8Gc1nX5NA="></script>
-<script src="./storage.js?v=13.7.3" integrity="sha256-CJMICA/FIUvxZKY3QCMFdp5rKsdoc/oUYEYc5v7wRtk="></script>
-<script src="./dictionary.js?v=13.7.3" integrity="sha256-UFVhNhtfogSCSccSLftRYih5W5kCmkJMHDdhZujj4ng="></script>
-<script src="./profile.js?v=13.7.3" integrity="sha256-lyYs0+UBlCQao7jCP0+7agoVBB9N2IuZ0WdohuebhhE="></script>
-<script src="./learning.js?v=13.7.3" integrity="sha256-NbhF133aGXbSTsjrQNSs0ZMvtmrtgqsD7g0ZRyV+i+8="></script>
-<script src="./practice.js?v=13.7.3" integrity="sha256-Rx9ZaxwbRbG64D29bXAn1hC/op1shL4ilr0KIrmHe8M="></script>
-<script src="./audio.js?v=13.7.3" integrity="sha256-oT1fyuzysFg0kzHI5yHsl7jpawB+ZiHskwbG/iQegVM="></script>
-<script src="./app.js?v=13.7.3" integrity="sha256-r9qvhZrEzRw9o9GqZijqxXgG15ndSRotqAdYDCDAtwA="></script>
-<script src="./pwa.js?v=13.7.3" integrity="sha256-xSkJELadECfCHyxzuB5CyMJmV6WVnR/slNvY4x507mw="></script></body></html>
+<script src="./languages.js?v=13.7.4" integrity="sha256-I5pGglLq/drw8wGPiSuOAS5id2EDZgnJ3GDT2p8duJs="></script>
+<script src="./release-data.js?v=13.7.4" integrity="sha256-0KL3trjoA/K6Afe60rHDOtiMZghpqSZ/Paql271KfHo="></script>
+<script src="./storage.js?v=13.7.4" integrity="sha256-CJMICA/FIUvxZKY3QCMFdp5rKsdoc/oUYEYc5v7wRtk="></script>
+<script src="./dictionary.js?v=13.7.4" integrity="sha256-UFVhNhtfogSCSccSLftRYih5W5kCmkJMHDdhZujj4ng="></script>
+<script src="./profile.js?v=13.7.4" integrity="sha256-lyYs0+UBlCQao7jCP0+7agoVBB9N2IuZ0WdohuebhhE="></script>
+<script src="./learning.js?v=13.7.4" integrity="sha256-NbhF133aGXbSTsjrQNSs0ZMvtmrtgqsD7g0ZRyV+i+8="></script>
+<script src="./practice.js?v=13.7.4" integrity="sha256-Rx9ZaxwbRbG64D29bXAn1hC/op1shL4ilr0KIrmHe8M="></script>
+<script src="./audio.js?v=13.7.4" integrity="sha256-oT1fyuzysFg0kzHI5yHsl7jpawB+ZiHskwbG/iQegVM="></script>
+<script src="./app.js?v=13.7.4" integrity="sha256-2QUPLI7eery0O5dNZ2tylPgGLJoN7H4YWJuuGehjVEw="></script>
+<script src="./pwa.js?v=13.7.4" integrity="sha256-sIUzuYnp3J3Z8gdGv6GVhCSCkHJajK0m69fPtDXrU1M="></script></body></html>

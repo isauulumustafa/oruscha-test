@@ -29,7 +29,7 @@
     const r=await verify(w);
     if(r?.ok&&/^\d+\.\d+\.\d+$/.test(r.version)){
      const [a,b,c]=r.version.split('.').map(Number);
-     if(a>13||a===13&&(b>7||b===7&&c>=3)){
+     if(a>13||a===13&&(b>7||b===7&&c>=4)){
       msg.textContent='v'+r.version+' даяр. Курс ачылууда…';
       location.replace(url.href);return;
      }
