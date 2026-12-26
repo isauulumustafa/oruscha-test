@@ -10,7 +10,7 @@
    const channel=new MessageChannel();
    const ok=await new Promise(resolve=>{
      const timeout=setTimeout(()=>resolve(false),25000);
-     channel.port1.onmessage=e=>{clearTimeout(timeout);resolve(e.data?.ok&&e.data?.version==='13.7.5')};
+     channel.port1.onmessage=e=>{clearTimeout(timeout);resolve(e.data?.ok&&e.data?.version==='13.7.6')};
      try{worker.postMessage({type:'verify'},[channel.port2])}catch{clearTimeout(timeout);resolve(false)}
    });
    channel.port1.close();if(current===sequence){ready=!!ok;show()}
@@ -45,7 +45,7 @@
      if(reg.installing||reg.waiting){result.textContent='Жаңы файлдар жүктөлүүдө…';observe(reg.installing||reg.waiting)}
      else{
        await verify();
-       if(!needsReload)result.textContent=ready?'Акыркы нуска орнотулган · v13.7.5':'Офлайн файлдар толук эмес. Интернетти текшерип, кайра аракет кыл.';
+       if(!needsReload)result.textContent=ready?'Акыркы нуска орнотулган · v13.7.6':'Офлайн файлдар толук эмес. Интернетти текшерип, кайра аракет кыл.';
      }
    }catch{if(!needsReload)result.textContent='Жаңыртуу текшерилген жок. Интернетти текшерип, кайра аракет кыл.'}
    finally{checking=false;update.disabled=false}

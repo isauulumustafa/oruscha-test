@@ -3,7 +3,7 @@ try {
 async function load(name){
  name=Course.prefix+name;
  if(typeof EmbeddedData!=='undefined')return EmbeddedData[name];
- const response=await fetch('./'+name+'.json?v=13.7.5');
+ const response=await fetch('./'+name+'.json?v=13.7.6');
  if(!response.ok)throw Error(name+' '+response.status);
  const bytes=await response.arrayBuffer();
  const digest=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes));
@@ -498,7 +498,7 @@ function rd(){
   if(!save())return;reindex();fillC();build();renderDaily();rd()
  });
 }
-$("dictRelease").onclick=()=>{if(Course.lang==="ru"){$("releaseWords").click();return}releaseOnly=!releaseOnly;for(const id of ["se","dc","dstar","dpos"])$(id).value="";dictPage=0;rd()};
+$("dictRelease").onclick=()=>{if(Course.lang==="ru"){showLatestWords();return}releaseOnly=!releaseOnly;for(const id of ["se","dc","dstar","dpos"])$(id).value="";dictPage=0;rd()};
 $("dictTier").onchange=()=>{if($("dictTier").value==="ref")for(const id of ["dc","dstar","dpos"])$(id).value="";dictPage=0;rd()};
 $("dictClear").onclick=()=>{releaseOnly=false;$("dictTier").value="all";$("dictRepeats").checked=false;for(const id of ["se","dc","dstar","dpos"])$(id).value="";dictPage=0;rd()};$("se").oninput=()=>{clearTimeout(dictTimer);dictTimer=setTimeout(()=>{dictPage=0;rd()},180)};$("dc").onchange=$("dstar").onchange=$("dpos").onchange=()=>{if($("dictTier").value==="ref"&&["dc","dstar","dpos"].some(id=>$(id).value))$("dictTier").value="learn";dictPage=0;rd()};
 
@@ -544,13 +544,13 @@ function rebuildToday({force=false,ask=true}={}){
 function syncStart(){
  const st=dailyStatus(),{goal,done,remaining,usable,mismatch,exists}=st,priorLevel=st.kept.filter(w=>!matchesDailyLevel(w)).length,short=exists&&usable.length<goal,needs=exists&&(mismatch.length>0||st.ids.length>goal||short),amount=Math.min(5,remaining.length||usable.length||5);
  $("studyDone").textContent=done;$("studyGoal").textContent=" / "+goal;$("studyProgress").max=Math.max(1,goal);$("studyProgress").value=done;
- const due=W().filter(w=>!w.unscored&&stateMatch(w,'due')).length;$("homeDue").textContent=due?"Кайталоо: "+due+" сөз":"Кайталоо";
+ $("restartToday").hidden=!S.session;$("restartToday").disabled=!!storageBlocked;
  $("studyHeadline").textContent=S.session?"Практиканы улант":done>=goal?"Бүгүнкү план аткарылды":needs&&mismatch.length?"Тизмени жаңырт":!remaining.length&&short?"Жеткиликтүү сөздөр бүттү":done?"Кийинки "+amount+" сөз":"Бүгүн "+goal+" сөз";
  $("studyIntro").textContent=S.session?"Башталган тест жана упай сакталды.":needs&&mismatch.length?"Тандалган деңгээлге туура келбеген "+mismatch.length+" сөз бар.":short?"Даяр болгон сөздөр: "+usable.length+" / "+goal+".":goal+" сөздү 5тен окуп, ар топтон тест тапшыр.";
  const b=$("startToday");b.disabled=!!storageBlocked;b.firstChild.nodeValue=S.session?"Практиканы улантуу ":needs&&mismatch.length?"Тизмени жаңыртуу ":done>=goal?"Дагы кайталоо ":"Сабакты баштоо ";
  $("studyCaption").textContent=S.session?"Сакталган тест бар · максат "+goal+" сөз.":goal+" сөз · 5тен · "+Math.ceil(goal/5)+" топ"+(short?" · "+usable.length+" сөз даяр":"")+(S.dailyLv==="B1"?" · B1+ редакциялык":"");
  $("dailyLevelQuick").value=S.dailyLv;$("dailySizeQuick").value=String(S.dailySize);$("levelApplyNow").hidden=!exists||!!S.session||!needs;
- $("levelFeedback").textContent=S.session&&needs?"Деңгээл/сан кийинки топко сакталды. Активдүү тестти бүтүр: азыркы тизме өзгөргөн жок.":needs&&mismatch.length?"Тандалган деңгээлге "+mismatch.length+" бүтө элек сөз туура келбейт; жаңыртуу керек.":short?"Ушул шартта "+usable.length+" / "+goal+" сөз даяр. Жөндөөлөрдү өзгөртө аласың.":priorLevel?priorLevel+" мурда туура жооп берилген башка деңгээлдеги сөз сакталып калды. Жаңы сөздөр тандалган деңгээлден.":"";
+ $("levelFeedback").textContent=S.session&&needs?"Деңгээл/сан сакталды. Учурдагы тестти улант же жаңы тестти башта.":needs&&mismatch.length?"Тандалган деңгээлге "+mismatch.length+" бүтө элек сөз туура келбейт; жаңыртуу керек.":short?"Ушул шартта "+usable.length+" / "+goal+" сөз даяр. Жөндөөлөрдү өзгөртө аласың.":priorLevel?priorLevel+" мурда туура жооп берилген башка деңгээлдеги сөз сакталып калды. Жаңы сөздөр тандалган деңгээлден.":"";
 }
 function stopStudy(){studyRows=[];studyAt=0;studyShown=false;$("dailyStudy").hidden=true;$("studyHome").hidden=false;}
 function drawStudy(){
@@ -577,8 +577,13 @@ $("studyListen").onclick=()=>{const w=studyRows[studyAt];if(w)say(w.article?sf(w
 $("studyReveal").onclick=()=>{const w=studyRows[studyAt];if(!w)return;studyShown=true;$("studyMeaning").hidden=false;$("studyExample").hidden=!$("studyExample").textContent;$("studyTranslation").hidden=!$("studyTranslation").textContent;$("studyReveal").hidden=true;const next=studyAt+1<studyRows.length?"studyNext":"studyTest";$(next).hidden=false;$(next).focus()};
 $("studyNext").onclick=()=>{if(studyShown&&studyAt+1<studyRows.length){studyAt++;drawStudy();$("studyReveal").focus()}};
 $("studyTest").onclick=()=>{if(!studyShown||!studyRows.length)return;const batch=studyRows.slice();stopStudy();launchQuiz(batch);};
-$("homeReview").onclick=()=>document.querySelector('[data-p="learn"]').click();
-$("homeGrammar").onclick=()=>document.querySelector('[data-p="courseGrammar"]').click();
+$("restartToday").onclick=()=>{
+ if(storageBlocked){storageError();return}if(!S.session)return;
+ if(!confirm("Сакталган тесттин жооп берилбеген суроолорун калтырып, жаңы сабак баштайсыңбы? Мурдагы туура жооптор, упай жана кайталоо тарыхы сакталат."))return;
+ S.session=null;if(!save()){syncStart();return}
+ const st=dailyStatus();if(st.exists&&(st.mismatch.length>0||st.ids.length!==st.goal)){if(!rebuildToday({ask:false})){syncStart();return}}
+ syncStart();$("startToday").click();
+};
 $("dailyLevelQuick").options[0].textContent=Course.lang==="ru"?"Орто · A2/B1":"Баштапкы · A1";
 $("dailyLevelQuick").onchange=()=>{if(storageBlocked){storageError();return}const old=S.dailyLv;S.dailyLv=$("dailyLevelQuick").value;$("dailyLv").value=S.dailyLv;if(!save()){S.dailyLv=old;restoreDailySettings();syncStart();return}const st=dailyStatus();if(st.exists&&!S.session&&(st.mismatch.length>0||st.usable.length<st.goal))rebuildToday();else syncStart()};
 $("dailySizeQuick").onchange=()=>{$("dailySize").value=$("dailySizeQuick").value;dailySettings()};
@@ -639,7 +644,7 @@ function downloadText(text,filename){
 $('expBtn').onclick=()=>{
  const raw=broken?store.raw:committed;
  if(raw===null){storageError();return}
- downloadText(broken?raw:JSON.stringify({...JSON.parse(raw),course:Course.lang}),Course.lang+'_til_'+(broken?'original_':'v13.7.5_')+today()+'.json');
+ downloadText(broken?raw:JSON.stringify({...JSON.parse(raw),course:Course.lang}),Course.lang+'_til_'+(broken?'original_':'v13.7.6_')+today()+'.json');
  $('bkMsg').textContent='Файл экспортко даярдалды.';
 };
 function replaceProfile(text,backup,legacy=false){
@@ -770,11 +775,7 @@ function openExtended(word){
  const at=extPool.findIndex(w=>w.rkey===nz(word));if(at>=0){extPosition=at;renderExtended()}
 }
 if(Course.lang==="ru"){
- $("extOpen").onclick=()=>{$("extMode").value="all";$("extSearch").value="";document.querySelector('[data-p="extended"]').click()};
- $("extCore").onclick=()=>{$("extMode").value="curated";$("extSearch").value="";document.querySelector('[data-p="extended"]').click()};
  $("extMode").onchange=()=>renderExtended(true);
- $("extToday").onclick=()=>{$("extSearch").value="";$("extMode").value="enriched";document.querySelector('[data-p="extended"]').click();$("extDue").click()};
- $("extGrammar").onclick=()=>{document.querySelector('[data-p="courseGrammar"]').click();$("lessonDue").click()};
  let extDebounce;$("extSearch").oninput=()=>{clearTimeout(extDebounce);extDebounce=setTimeout(()=>renderExtended(true),150)};
  $("extPrev").onclick=()=>{extPosition--;renderExtended()};$("extNext").onclick=()=>{extPosition++;renderExtended()};
  $("extNumber").onchange=()=>{extPosition=Math.floor(Number($("extNumber").value)||1)-1;renderExtended()};
@@ -785,10 +786,7 @@ if(Course.lang==="ru"){
  $("extAgain").onclick=()=>rate(false);$("extKnow").onclick=()=>rate(true);
 }
 
-$("releaseWords").onclick=()=>{if(Course.lang==="ru"){$("extSearch").value="";$("extMode").value="latest";document.querySelector('[data-p="extended"]').click();return}releaseOnly=true;for(const id of ["se","dc","dstar","dpos"])$(id).value="";dictPage=0;document.querySelector('[data-p="dict"]').click()};
-$("releaseCount").textContent=Course.lang==="ru"?"Орусча · 23 сабак":"Грамматика · 11 сабак";
-$("releaseBlurb").textContent=Course.lang==="ru"?"Сөздүктө 185 карточкада заманбап түшүндүрмө жана мисал бар. Басымды көрүү үчүн сөздү ач.":Course.lang==="de"?"Сөздү артикли менен же артиклсиз изде. Жоопторго кошумча варианттар киргизилди.":"Сөздөрдүн мааниси жана мисалдары такталды. Туура жооптун бир нече түрү кабыл алынат.";
-$("releaseWords").textContent="Акыркы 100 карточка";
+function showLatestWords(){if(Course.lang==="ru"){$("extSearch").value="";$("extMode").value="latest";document.querySelector('[data-p="extended"]').click();return}releaseOnly=true;for(const id of ["se","dc","dstar","dpos"])$(id).value="";dictPage=0;document.querySelector('[data-p="dict"]').click()}
 $("dictRelease").textContent="Акыркы 100 карточка";
 const dictPages=new Set(["dict","extended","add"]),practicePages=new Set(["learn","prac"]),grammarPages=new Set(["courseGrammar","phr"]);
 function navState(page){
@@ -852,7 +850,7 @@ function bindSwipe(rows){
 }
 
 $("quizSize").value=S.quizSize;applyTheme();initPhrases();fillC();fillPos();restoreDailySettings();renderDaily();build();if(storageBlocked)storageError();renderAnalytics();document.querySelector(".tab.on").setAttribute("aria-current","page");
-if(new URL(location.href).searchParams.get("new")==="1")$("releaseWords").click();else{const hash=location.hash.slice(1);if(["dict","extended","phr","add","courseGrammar","prac","learn","daily"].includes(hash)&&(hash!=="extended"||Course.lang==="ru"))document.querySelector('[data-p="'+hash+'"]').click()}
+if(new URL(location.href).searchParams.get("new")==="1")showLatestWords();else{const hash=location.hash.slice(1);if(["dict","extended","phr","add","courseGrammar","prac","learn","daily"].includes(hash)&&(hash!=="extended"||Course.lang==="ru"))document.querySelector('[data-p="'+hash+'"]').click()}
 
 } catch(error){console.error(error); const msg=document.createElement('p');msg.textContent='Сөздүк жүктөлгөн жок. Интернетти текшерип, баракты жаңыртыңыз.';msg.setAttribute('role','alert');const recover=document.createElement('a');recover.href='./update.html?lang='+Course.lang;recover.textContent=' Жаңыртууну калыбына келтирүү';msg.append(recover);document.querySelector('main').prepend(msg);}
 })();
