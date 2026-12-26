@@ -24,12 +24,12 @@
   for(let i=0;i<60;i++){
    if(navigator.onLine&&Date.now()>=nextUpdate){nextUpdate=Date.now()+5000;reg.update().catch(()=>{});}
    const w=sw.controller;
-   if(w&&w!==last&&w.state==='activated'){
+   if(w&&(w!==last||i%15===0)&&w.state==='activated'){
     last=w;
     const r=await verify(w);
     if(r?.ok&&/^\d+\.\d+\.\d+$/.test(r.version)){
      const [a,b,c]=r.version.split('.').map(Number);
-     if(a>13||a===13&&b>=7){
+     if(a>13||a===13&&(b>7||b===7&&c>=1)){
       msg.textContent='v'+r.version+' даяр. Курс ачылууда…';
       location.replace(url.href);return;
      }

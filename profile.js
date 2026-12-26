@@ -13,10 +13,13 @@ function cleanState(raw){
  const custom=[],map=new Map(),used=new Set(builtinIds),seen=new Set();
  if(!Course.prefix)LEGACY_WORDS.forEach((ru,i)=>map.set(String(i),legacyId(ru)));
  for (const w of raw.custom||[]) {
-   const ru=w.ru.trim(), ky=w.ky.trim(), name=exact(ru), builtin=builtinByRu.get(name);
+   const ru=w.ru.trim(), ky=w.ky.trim(), name=exact(ru);
    if(seen.has(name))throw Error('Жеке сөз кайталанган: '+ru);
    seen.add(name);
    const valid=typeof w.id==='string' && /^w-[a-zA-Z0-9-]+$/.test(w.id);
+   // Preserve a personal ID after a course update adds the same spelling.
+   const ownBuiltin=valid && builtinIds.has(w.id) && ST.find(x=>x.id===w.id && [x.ru,...(x.spellingAliases||[])].some(v=>exact(v)===name));
+   const builtin=ownBuiltin || (raw.schema===1270 && valid && !builtinIds.has(w.id) ? null : builtinByRu.get(name));
    if(valid&&builtinIds.has(w.id)&&w.id!==builtin?.id&&[raw.cards,raw.earned,raw.skills,raw.err].some(o=>o&&Object.hasOwn(o,w.id)))throw Error('Бир ID эки башка сөзгө тиешелүү. Түп нусканы экспорттоп текшериңиз.');
    const id=builtin?.id || (valid && !used.has(w.id) ? w.id : Vocabulary.availableId(ru,used));
    if(w.id!=null)map.set(String(w.id),id);

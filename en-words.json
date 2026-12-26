@@ -133,7 +133,7 @@
   },
   {
     "ky": "жардам бериңиз",
-    "pos": "Этиш",
+    "pos": "Сөз айкашы",
     "cat": "Үй жана күнүмдүк жашоо",
     "lvl": "A1",
     "emo": "",
@@ -145,7 +145,7 @@
   },
   {
     "ky": "түшүнөм",
-    "pos": "Этиш",
+    "pos": "Сөз айкашы",
     "cat": "Үй жана күнүмдүк жашоо",
     "lvl": "A1",
     "emo": "",
@@ -169,7 +169,7 @@
   },
   {
     "ky": "кайталаңыз",
-    "pos": "Этиш",
+    "pos": "Сөз айкашы",
     "cat": "Үй жана күнүмдүк жашоо",
     "lvl": "A1",
     "emo": "",
@@ -180,7 +180,7 @@
     "example": null
   },
   {
-    "ky": "кандайсыз",
+    "ky": "кандайсыз?",
     "pos": "Сөз айкашы",
     "cat": "Үй жана күнүмдүк жашоо",
     "lvl": "A1",
@@ -1668,7 +1668,7 @@
     "example": null
   },
   {
-    "ky": "электр чыңалуусу, психологиялык чыңалуу",
+    "ky": "электр чыңалуусу",
     "pos": "Зат атооч",
     "cat": "Эмоциялар жана сезимдер",
     "lvl": "A1",
@@ -1678,8 +1678,8 @@
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Measure the voltage.",
-      "ky": "Чыңалууну өлчө."
+      "ru": "The voltage is five volts.",
+      "ky": "Чыңалуу беш вольт."
     }
   },
   {
@@ -4914,13 +4914,13 @@
     "example": null
   },
   {
-    "ky": "чек",
+    "ky": "кассалык чек",
     "pos": "Зат атооч",
     "cat": "Тамак-аш жана соода",
     "lvl": "A2",
     "emo": "",
     "id": "w-en-404",
-    "ru": "check",
+    "ru": "receipt",
     "stress": "",
     "gender": "",
     "example": null
@@ -5166,7 +5166,7 @@
     "example": null
   },
   {
-    "ky": "толкундануу, тынчсыздануу",
+    "ky": "тынчсыздануу",
     "pos": "Этиш",
     "cat": "Эмоциялар жана сезимдер",
     "lvl": "B1",
@@ -5250,7 +5250,7 @@
     "example": null
   },
   {
-    "ky": "сагынуу, зеригүү",
+    "ky": "бирөөнү сагынуу",
     "pos": "Этиш",
     "cat": "Эмоциялар жана сезимдер",
     "lvl": "B1",
@@ -5862,13 +5862,13 @@
     "example": null
   },
   {
-    "ky": "деталь",
+    "ky": "тетик",
     "pos": "Зат атооч",
     "cat": "Техника жана инженерия",
     "lvl": "A2",
     "emo": "",
     "id": "w-en-483",
-    "ru": "detail",
+    "ru": "component",
     "stress": "",
     "gender": "",
     "example": null
@@ -5892,7 +5892,7 @@
     "lvl": "A2",
     "emo": "",
     "id": "w-en-485",
-    "ru": "gearbox",
+    "ru": "reduction gearbox",
     "stress": "",
     "gender": "",
     "example": null
@@ -7617,13 +7617,13 @@
     "example": null
   },
   {
-    "ky": "жарык",
+    "ky": "жарык (жаркыраган)",
     "pos": "Сын атооч",
     "cat": "Сапат жана абал",
     "lvl": "A2",
     "emo": "",
     "id": "w-en-628",
-    "ru": "light",
+    "ru": "bright",
     "stress": "",
     "gender": "",
     "example": null
@@ -7929,13 +7929,13 @@
     "example": null
   },
   {
-    "ky": "башкы",
+    "ky": "башкы, эң маанилүү",
     "pos": "Сын атооч",
     "cat": "Сапат жана абал",
     "lvl": "A2",
     "emo": "",
     "id": "w-en-654",
-    "ru": "chief",
+    "ru": "main",
     "stress": "",
     "gender": "",
     "example": null
@@ -8338,12 +8338,12 @@
   },
   {
     "ky": "азырынча",
-    "pos": "Байламта",
+    "pos": "Тактооч",
     "cat": "Байланыш жана жалпы сөздөр",
     "lvl": "B1",
     "emo": "",
     "id": "w-en-688",
-    "ru": "bye",
+    "ru": "for now",
     "stress": "",
     "gender": "",
     "example": null
@@ -8604,7 +8604,7 @@
     "example": null
   },
   {
-    "ky": "дүйнө, тынчтык",
+    "ky": "дүйнө",
     "pos": "Зат атооч",
     "cat": "Адамдар жана мамилелер",
     "lvl": "A2",
@@ -8613,7 +8613,10 @@
     "ru": "world",
     "stress": "",
     "gender": "",
-    "example": null
+    "example": {
+      "ru": "She wants to see the world.",
+      "ky": "Ал дүйнөнү көргүсү келет."
+    }
   },
   {
     "ky": "орун",
@@ -8653,7 +8656,7 @@
   },
   {
     "ky": "чоң киши",
-    "pos": "Сын атооч",
+    "pos": "Зат атооч",
     "cat": "Адамдар жана мамилелер",
     "lvl": "B1",
     "emo": "",
@@ -9324,13 +9327,13 @@
     "example": null
   },
   {
-    "ky": "сүрөт",
+    "ky": "сүрөт, фотосүрөт",
     "pos": "Зат атооч",
     "cat": "Техника жана инженерия",
     "lvl": "A2",
     "emo": "📷",
     "id": "w-en-770",
-    "ru": "photography",
+    "ru": "photo",
     "stress": "",
     "gender": "",
     "example": null
@@ -9426,10 +9429,13 @@
     "lvl": "B1",
     "emo": "🔒",
     "id": "w-en-778",
-    "ru": "castle",
+    "ru": "lock",
     "stress": "",
     "gender": "",
-    "example": null
+    "example": {
+      "ru": "The key fits the lock.",
+      "ky": "Ачкыч кулпуга туура келет."
+    }
   },
   {
     "ky": "кол саат",
@@ -9438,10 +9444,16 @@
     "lvl": "A2",
     "emo": "⌚",
     "id": "w-en-779",
-    "ru": "clock",
+    "ru": "wristwatch",
     "stress": "",
     "gender": "",
-    "example": null
+    "example": {
+      "ru": "My wristwatch is slow.",
+      "ky": "Кол саатым артта калып жатат."
+    },
+    "accepted": [
+      "watch"
+    ]
   },
   {
     "ky": "футболка",
@@ -9768,13 +9780,13 @@
     "example": null
   },
   {
-    "ky": "окуу",
+    "ky": "жогорку окуу жайдагы окуу",
     "pos": "Зат атооч",
     "cat": "Билим жана университет",
     "lvl": "B1",
     "emo": "",
     "id": "w-en-807",
-    "ru": "study",
+    "ru": "studies",
     "stress": "",
     "gender": "",
     "example": null
@@ -10044,13 +10056,13 @@
     "example": null
   },
   {
-    "ky": "бурулуш",
+    "ky": "жолдогу бурулуш",
     "pos": "Зат атооч",
     "cat": "Транспорт жана саякат",
     "lvl": "B1",
     "emo": "",
     "id": "w-en-830",
-    "ru": "turn",
+    "ru": "bend",
     "stress": "",
     "gender": "",
     "example": null
@@ -11301,7 +11313,7 @@
     "lvl": "B1",
     "emo": "",
     "id": "w-en-934",
-    "ru": "battery",
+    "ru": "rechargeable battery",
     "stress": "",
     "gender": "",
     "example": null
@@ -11727,16 +11739,22 @@
     "example": null
   },
   {
-    "ky": "чечүү",
+    "ky": "кийимди чечүү",
     "pos": "Этиш",
     "cat": "Жалпы аракеттер",
     "lvl": "B1",
     "emo": "",
     "id": "w-en-970",
-    "ru": "shoot",
+    "ru": "take off",
     "stress": "",
     "gender": "",
-    "example": null
+    "example": {
+      "ru": "Please take off your coat.",
+      "ky": "Пальтоңузду чечип коюңузчу."
+    },
+    "accepted": [
+      "to take off"
+    ]
   },
   {
     "ky": "тазалоо",
@@ -12342,13 +12360,13 @@
     "example": null
   },
   {
-    "ky": "тааныш",
+    "ky": "тааныш, белгилүү",
     "pos": "Сын атооч",
     "cat": "Сапат жана абал",
     "lvl": "B1",
     "emo": "",
     "id": "w-en-1021",
-    "ru": "acquaintance",
+    "ru": "familiar",
     "stress": "",
     "gender": "",
     "example": null
@@ -14394,7 +14412,7 @@
     "example": null
   },
   {
-    "ky": "согуу",
+    "ky": "согуу (шамал)",
     "pos": "Этиш",
     "cat": "Жалпы аракеттер",
     "lvl": "B1",
@@ -14514,13 +14532,13 @@
     "example": null
   },
   {
-    "ky": "даамын көрүү",
+    "ky": "даамын татып көрүү",
     "pos": "Этиш",
     "cat": "Жалпы аракеттер",
     "lvl": "B1",
     "emo": "",
     "id": "w-en-1201",
-    "ru": "try",
+    "ru": "taste",
     "stress": "",
     "gender": "",
     "example": null
@@ -15453,25 +15471,25 @@
     "example": null
   },
   {
-    "ky": "улуу",
+    "ky": "жашы улуу",
     "pos": "Сын атооч",
     "cat": "Адамдар жана мамилелер",
     "lvl": "A2",
     "emo": "",
     "id": "w-en-1279",
-    "ru": "senior",
+    "ru": "older",
     "stress": "",
     "gender": "",
     "example": null
   },
   {
-    "ky": "кичүү",
+    "ky": "жашы кичүү",
     "pos": "Сын атооч",
     "cat": "Адамдар жана мамилелер",
     "lvl": "A2",
     "emo": "",
     "id": "w-en-1280",
-    "ru": "junior",
+    "ru": "younger",
     "stress": "",
     "gender": "",
     "example": null
@@ -15838,7 +15856,7 @@
   },
   {
     "ky": "маңдайында",
-    "pos": "Тактооч",
+    "pos": "Жандооч",
     "cat": "Байланыш жана жалпы сөздөр",
     "lvl": "B1",
     "emo": "",
@@ -16269,13 +16287,13 @@
     "example": null
   },
   {
-    "ky": "өчүрүү (кыймылдаткыч)",
+    "ky": "кыймылдаткычты өчүрүү",
     "pos": "Этиш",
     "cat": "Жалпы аракеттер",
     "lvl": "B1",
     "emo": "",
     "id": "w-en-1347",
-    "ru": "jam",
+    "ru": "switch off",
     "stress": "",
     "gender": "",
     "example": null
@@ -16437,13 +16455,13 @@
     "example": null
   },
   {
-    "ky": "микросхема",
+    "ky": "интегралдык микросхема",
     "pos": "Зат атооч",
     "cat": "Техника жана инженерия",
     "lvl": "B1",
     "emo": "",
     "id": "w-en-1361",
-    "ru": "microcircuit",
+    "ru": "integrated circuit",
     "stress": "",
     "gender": "",
     "example": null
@@ -16455,10 +16473,17 @@
     "lvl": "B1",
     "emo": "",
     "id": "w-en-1362",
-    "ru": "fee",
+    "ru": "circuit board",
     "stress": "",
     "gender": "",
-    "example": null
+    "example": {
+      "ru": "The circuit board is inside the case.",
+      "ky": "Электрондук такта корпустун ичинде."
+    },
+    "accepted": [
+      "printed circuit board",
+      "PCB"
+    ]
   },
   {
     "ky": "пружина",
@@ -16521,7 +16546,7 @@
     "example": null
   },
   {
-    "ky": "шайба",
+    "ky": "шайба (бекиткич)",
     "pos": "Зат атооч",
     "cat": "Техника жана инженерия",
     "lvl": "B1",
@@ -16533,13 +16558,13 @@
     "example": null
   },
   {
-    "ky": "шуруп",
+    "ky": "жыгачка буралуучу шуруп",
     "pos": "Зат атооч",
     "cat": "Техника жана инженерия",
     "lvl": "B1",
     "emo": "",
     "id": "w-en-1369",
-    "ru": "screw",
+    "ru": "wood screw",
     "stress": "",
     "gender": "",
     "example": null
@@ -16809,13 +16834,13 @@
     "example": null
   },
   {
-    "ky": "ашуу",
+    "ky": "тоо ашуусу",
     "pos": "Зат атооч",
     "cat": "Жаратылыш жана аба ырайы",
     "lvl": "B1",
     "emo": "",
     "id": "w-en-1392",
-    "ru": "pass",
+    "ru": "mountain pass",
     "stress": "",
     "gender": "",
     "example": null
@@ -16858,7 +16883,7 @@
   },
   {
     "ky": "жарым саат",
-    "pos": "Зат атооч",
+    "pos": "Сөз айкашы",
     "cat": "Убакыт жана сандар",
     "lvl": "A2",
     "emo": "",
@@ -17025,7 +17050,7 @@
     "example": null
   },
   {
-    "ky": "сыноо (зачёт)",
+    "ky": "сыноо, тест",
     "pos": "Зат атооч",
     "cat": "Билим жана университет",
     "lvl": "A2",
@@ -17109,13 +17134,13 @@
     "example": null
   },
   {
-    "ky": "конспект",
+    "ky": "сабактын конспекти",
     "pos": "Зат атооч",
     "cat": "Билим жана университет",
     "lvl": "A2",
     "emo": "",
     "id": "w-en-1417",
-    "ru": "abstract",
+    "ru": "lecture notes",
     "stress": "",
     "gender": "",
     "example": null
@@ -17709,13 +17734,13 @@
     "example": null
   },
   {
-    "ky": "резюме",
+    "ky": "ишке орношуу үчүн резюме",
     "pos": "Зат атооч",
     "cat": "Жумуш жана бизнес",
     "lvl": "B1",
     "emo": "",
     "id": "w-en-1467",
-    "ru": "resume",
+    "ru": "résumé",
     "stress": "",
     "gender": "",
     "example": null
@@ -20061,7 +20086,7 @@
     "lvl": "B1",
     "emo": "",
     "id": "w-en-1662",
-    "ru": "remember",
+    "ru": "try to remember",
     "stress": "",
     "gender": "",
     "example": null
@@ -20955,13 +20980,13 @@
     "example": null
   },
   {
-    "ky": "кайра тапшыруу",
+    "ky": "экзаменди кайра тапшыруу",
     "pos": "Зат атооч",
     "cat": "Билим жана университет",
     "lvl": "A2",
     "emo": "",
     "id": "w-en-1737",
-    "ru": "retake",
+    "ru": "resit",
     "stress": "",
     "gender": "",
     "example": null
@@ -21003,13 +21028,13 @@
     "example": null
   },
   {
-    "ky": "калган сабакты толуктап өтүү",
+    "ky": "калтырылган сабактын ордун толуктоочу сабак",
     "pos": "Зат атооч",
     "cat": "Билим жана университет",
     "lvl": "A2",
     "emo": "",
     "id": "w-en-1741",
-    "ru": "working off",
+    "ru": "make-up class",
     "stress": "",
     "gender": "",
     "example": null
@@ -21249,7 +21274,7 @@
     "lvl": "A2",
     "emo": "",
     "id": "w-en-1761",
-    "ru": "abstract",
+    "ru": "summary",
     "stress": "",
     "gender": "",
     "example": null
@@ -21375,37 +21400,37 @@
     "example": null
   },
   {
-    "ky": "жол берилген өлчөм четтөөсү",
+    "ky": "өлчөмдүн жол берилген чеги",
     "pos": "Зат атооч",
     "cat": "Техника жана инженерия",
     "lvl": "B1",
     "emo": "",
     "id": "w-en-1772",
-    "ru": "admission",
+    "ru": "dimensional tolerance",
     "stress": "",
     "gender": "",
     "example": null
   },
   {
-    "ky": "тетиктердин отургузулушу",
+    "ky": "тетиктердин өз ара отургузулушу",
     "pos": "Зат атооч",
     "cat": "Техника жана инженерия",
     "lvl": "B1",
     "emo": "",
     "id": "w-en-1773",
-    "ru": "landing",
+    "ru": "fit",
     "stress": "",
     "gender": "",
     "example": null
   },
   {
-    "ky": "ажырым",
+    "ky": "тетиктердин ортосундагы боштук",
     "pos": "Зат атооч",
     "cat": "Техника жана инженерия",
     "lvl": "B1",
     "emo": "",
     "id": "w-en-1774",
-    "ru": "gap",
+    "ru": "clearance",
     "stress": "",
     "gender": "",
     "example": null
@@ -21423,13 +21448,13 @@
     "example": null
   },
   {
-    "ky": "айланган тетиктин огунан четтөөсү",
+    "ky": "айланган тетиктин радиалдык четтөөсү",
     "pos": "Зат атооч",
     "cat": "Техника жана инженерия",
     "lvl": "B1",
     "emo": "",
     "id": "w-en-1776",
-    "ru": "beating",
+    "ru": "radial runout",
     "stress": "",
     "gender": "",
     "example": null
@@ -21657,7 +21682,7 @@
     "lvl": "B1",
     "emo": "",
     "id": "w-en-1795",
-    "ru": "hairpin",
+    "ru": "double-ended stud",
     "stress": "",
     "gender": "",
     "example": null
@@ -21681,7 +21706,7 @@
     "lvl": "B1",
     "emo": "",
     "id": "w-en-1797",
-    "ru": "carving",
+    "ru": "screw thread",
     "stress": "",
     "gender": "",
     "example": null
@@ -21711,7 +21736,7 @@
     "example": null
   },
   {
-    "ky": "бурчтун жумуру өткөөлү",
+    "ky": "ички бурчтун жумуру өткөөлү",
     "pos": "Зат атооч",
     "cat": "Техника жана инженерия",
     "lvl": "B1",
@@ -21741,7 +21766,7 @@
     "lvl": "B1",
     "emo": "",
     "id": "w-en-1802",
-    "ru": "fitting",
+    "ru": "pipe fitting",
     "stress": "",
     "gender": "",
     "example": null
@@ -21753,7 +21778,7 @@
     "lvl": "B1",
     "emo": "",
     "id": "w-en-1803",
-    "ru": "fitting",
+    "ru": "pipe connector",
     "stress": "",
     "gender": "",
     "example": null
@@ -21837,19 +21862,19 @@
     "lvl": "B1",
     "emo": "",
     "id": "w-en-1810",
-    "ru": "anchor",
+    "ru": "armature",
     "stress": "",
     "gender": "",
     "example": null
   },
   {
-    "ky": "коллектор",
+    "ky": "электр кыймылдаткычынын коллектору",
     "pos": "Зат атооч",
     "cat": "Техника жана инженерия",
     "lvl": "B1",
     "emo": "",
     "id": "w-en-1811",
-    "ru": "collector",
+    "ru": "commutator",
     "stress": "",
     "gender": "",
     "example": null
@@ -22518,16 +22543,22 @@
     "example": null
   },
   {
-    "ky": "күнөө, күнөөлүүлүк сезими",
+    "ky": "күнөөлүүлүк сезими",
     "pos": "Зат атооч",
     "cat": "Эмоциялар жана сезимдер",
     "lvl": "B1",
     "emo": "",
     "id": "w-en-1867",
-    "ru": "wine",
+    "ru": "guilt",
     "stress": "",
     "gender": "",
-    "example": null
+    "example": {
+      "ru": "He felt a sense of guilt.",
+      "ky": "Ал өзүн күнөөлүү сезди."
+    },
+    "accepted": [
+      "a sense of guilt"
+    ]
   },
   {
     "ky": "уят",
@@ -24831,19 +24862,23 @@
     }
   },
   {
-    "ky": "терметүү; сордуруу",
+    "ky": "бешикти терметүү",
     "pos": "Этиш",
     "cat": "Жалпы аракеттер",
     "lvl": "A2",
     "emo": "",
     "id": "w-en-2038",
-    "ru": "download",
+    "ru": "rock",
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Mom rocks the cradle.",
-      "ky": "Апасы бешикти терметип жатат."
-    }
+      "ru": "I gently rock the cradle.",
+      "ky": "Мен бешикти акырын терметем."
+    },
+    "accepted": [
+      "rock the cradle",
+      "rock a cradle"
+    ]
   },
   {
     "ky": "тоголотуу; мингизип жүрүү",
@@ -25152,13 +25187,16 @@
     "lvl": "A2",
     "emo": "",
     "id": "w-en-2059",
-    "ru": "break",
+    "ru": "tear",
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "I accidentally tore the package.",
-      "ky": "Мен баштыкты кокусунан айрып алдым."
-    }
+      "ru": "Be careful not to tear the bag.",
+      "ky": "Баштыкты айрып албаш үчүн этият бол."
+    },
+    "accepted": [
+      "rip"
+    ]
   },
   {
     "ky": "ыргытып салуу",
@@ -25446,17 +25484,17 @@
     }
   },
   {
-    "ky": "өткөрмө; калтырылган сабак",
+    "ky": "кирүү үчүн өткөрмө",
     "pos": "Зат атооч",
     "cat": "Билим жана университет",
     "lvl": "A1",
     "emo": "",
     "id": "w-en-2079",
-    "ru": "pass",
+    "ru": "entry pass",
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Show your pass at the entrance.",
+      "ru": "Show your entry pass at the entrance.",
       "ky": "Кире бериште өткөрмөңүздү көрсөтүңүз."
     }
   },
@@ -25536,18 +25574,18 @@
     }
   },
   {
-    "ky": "бүтүрүү; чыгарылыш",
+    "ky": "окуу жайды бүтүрүү аземи",
     "pos": "Зат атооч",
     "cat": "Билим жана университет",
     "lvl": "A2",
     "emo": "",
     "id": "w-en-2085",
-    "ru": "release",
+    "ru": "graduation ceremony",
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Students will graduate in the summer.",
-      "ky": "Студенттердин окууну бүтүрүү аземи жайында болот."
+      "ru": "The graduation ceremony will take place in summer.",
+      "ky": "Окууну бүтүрүү аземи жайында өтөт."
     }
   },
   {
@@ -25641,18 +25679,18 @@
     }
   },
   {
-    "ky": "реферат",
+    "ky": "сабак боюнча жазма иш (реферат)",
     "pos": "Зат атооч",
     "cat": "Билим жана университет",
     "lvl": "A2",
     "emo": "",
     "id": "w-en-2092",
-    "ru": "abstract",
+    "ru": "term paper",
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "We are writing a history essay.",
-      "ky": "Биз тарых боюнча реферат жазып жатабыз."
+      "ru": "We're writing a term paper for our history class.",
+      "ky": "Биз тарых сабагы боюнча реферат жазып жатабыз."
     }
   },
   {
@@ -25716,18 +25754,18 @@
     }
   },
   {
-    "ky": "бөлүм (китептин)",
+    "ky": "китептин бөлүмү",
     "pos": "Зат атооч",
     "cat": "Билим жана университет",
     "lvl": "B1",
     "emo": "",
     "id": "w-en-2097",
-    "ru": "head",
+    "ru": "chapter",
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "We have studied the first chapter.",
-      "ky": "Биз биринчи бөлүмдү окуп чыктык."
+      "ru": "We read the first chapter together.",
+      "ky": "Биз биринчи бөлүмдү чогуу окудук."
     }
   },
   {
@@ -26076,13 +26114,13 @@
     }
   },
   {
-    "ky": "калак (винттин же турбинанын)",
+    "ky": "турбинанын калагы",
     "pos": "Зат атооч",
     "cat": "Техника жана инженерия",
     "lvl": "B1",
     "emo": "",
     "id": "w-en-2121",
-    "ru": "blade",
+    "ru": "turbine blade",
     "stress": "",
     "gender": "",
     "example": {
@@ -26211,13 +26249,13 @@
     }
   },
   {
-    "ky": "берүү; өткөрмө механизм",
+    "ky": "кайыштуу өткөрмө",
     "pos": "Зат атооч",
     "cat": "Техника жана инженерия",
     "lvl": "B1",
     "emo": "",
     "id": "w-en-2130",
-    "ru": "transfer",
+    "ru": "belt drive",
     "stress": "",
     "gender": "",
     "example": {
@@ -27141,8 +27179,8 @@
     }
   },
   {
-    "ky": "курдаш (бир жылда төрөлгөн)",
-    "pos": "Зат атооч",
+    "ky": "тең жашта",
+    "pos": "Сөз айкашы",
     "cat": "Адамдар жана мамилелер",
     "lvl": "B1",
     "emo": "",
@@ -27561,13 +27599,13 @@
     }
   },
   {
-    "ky": "алдын ала төлөм; аванс",
+    "ky": "алдын ала төлөм, аванс",
     "pos": "Зат атооч",
     "cat": "Жумуш жана бизнес",
     "lvl": "B1",
     "emo": "",
     "id": "w-en-2220",
-    "ru": "advance",
+    "ru": "advance payment",
     "stress": "",
     "gender": "",
     "example": {
@@ -28041,13 +28079,13 @@
     }
   },
   {
-    "ky": "алып чыгуу; колго тийгизүү",
+    "ky": "ичинен алып чыгуу",
     "pos": "Этиш",
     "cat": "Жалпы аракеттер",
     "lvl": "A2",
     "emo": "",
     "id": "w-en-2252",
-    "ru": "get it",
+    "ru": "take out",
     "stress": "",
     "gender": "",
     "example": {
@@ -28116,17 +28154,17 @@
     }
   },
   {
-    "ky": "баш багып кирүү; көз жүгүртүү",
+    "ky": "баш багып кетүү",
     "pos": "Этиш",
     "cat": "Жалпы аракеттер",
     "lvl": "A2",
     "emo": "",
     "id": "w-en-2257",
-    "ru": "take a look",
+    "ru": "drop by",
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Come see me after class.",
+      "ru": "Drop by after class.",
       "ky": "Сабактан кийин мага баш багып кет."
     }
   },
@@ -28806,7 +28844,7 @@
     }
   },
   {
-    "ky": "топчулоо; сыдырманы жабуу",
+    "ky": "топчулоо",
     "pos": "Этиш",
     "cat": "Жалпы аракеттер",
     "lvl": "A2",
@@ -28816,8 +28854,8 @@
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "She buttons her jacket.",
-      "ky": "Ал күрмөсүнүн сыдырмасын жаап жатат."
+      "ru": "She buttons up her jacket.",
+      "ky": "Ал күрмөсүн топчулап жатат."
     }
   },
   {
@@ -29307,12 +29345,12 @@
     "lvl": "B1",
     "emo": "",
     "id": "w-en-2336",
-    "ru": "thanks",
+    "ru": "thanks to",
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Thanks to you, we made it in time.",
-      "ky": "Сенин аркаңда үлгүрдүк."
+      "ru": "Thanks to you, we arrived on time.",
+      "ky": "Сенин аркаңда өз убагында келдик."
     }
   },
   {
@@ -29436,13 +29474,13 @@
     }
   },
   {
-    "ky": "ураа; сүйүнүү илеби",
+    "ky": "ураа (сүйүнүү илеби)",
     "pos": "Сырдык сөз",
     "cat": "Байланыш жана жалпы сөздөр",
     "lvl": "A1",
     "emo": "",
     "id": "w-en-2345",
-    "ru": "cheers",
+    "ru": "hurray",
     "stress": "",
     "gender": "",
     "example": {
@@ -29601,18 +29639,18 @@
     }
   },
   {
-    "ky": "билдирме; эскертме",
+    "ky": "билдирме",
     "pos": "Зат атооч",
     "cat": "Байланыш жана жалпы сөздөр",
     "lvl": "A2",
     "emo": "",
     "id": "w-en-2356",
-    "ru": "notice",
+    "ru": "notification",
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "A notification came to my phone.",
-      "ky": "Телефонго билдирме келди."
+      "ru": "I got a notification on my phone.",
+      "ky": "Телефонума билдирме келди."
     }
   },
   {
@@ -29781,13 +29819,13 @@
     }
   },
   {
-    "ky": "сыйымдуулук",
+    "ky": "электр сыйымдуулугу",
     "pos": "Зат атооч",
     "cat": "Техника жана инженерия",
     "lvl": "B1",
     "emo": "",
     "id": "w-en-2368",
-    "ru": "capacity",
+    "ru": "capacitance",
     "stress": "",
     "gender": "",
     "example": {
@@ -29796,13 +29834,13 @@
     }
   },
   {
-    "ky": "катушка; ором",
+    "ky": "катушка, ором",
     "pos": "Зат атооч",
     "cat": "Техника жана инженерия",
     "lvl": "A2",
     "emo": "",
     "id": "w-en-2369",
-    "ru": "reel",
+    "ru": "coil",
     "stress": "",
     "gender": "",
     "example": {
@@ -29811,7 +29849,7 @@
     }
   },
   {
-    "ky": "бир ором",
+    "ky": "зымдын бир орому",
     "pos": "Зат атооч",
     "cat": "Техника жана инженерия",
     "lvl": "B1",
@@ -29821,22 +29859,22 @@
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Count the number of turns.",
-      "ky": "Оромдордун санын эсепте."
+      "ru": "Count the turns in the coil.",
+      "ky": "Катушкадагы оромдорду сана."
     }
   },
   {
-    "ky": "дроссель",
+    "ky": "дроссель (катушка)",
     "pos": "Зат атооч",
     "cat": "Техника жана инженерия",
     "lvl": "B1",
     "emo": "",
     "id": "w-en-2371",
-    "ru": "throttle",
+    "ru": "choke",
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "The inductor limits the change in current.",
+      "ru": "A choke limits changes in current.",
       "ky": "Дроссель токтун өзгөрүшүн чектейт."
     }
   },
@@ -30051,13 +30089,13 @@
     }
   },
   {
-    "ky": "чыгаргыч бутча; тыянак",
+    "ky": "микросхеманын чыгаргыч бутчасы",
     "pos": "Зат атооч",
     "cat": "Техника жана инженерия",
     "lvl": "B1",
     "emo": "",
     "id": "w-en-2386",
-    "ru": "conclusion",
+    "ru": "pin",
     "stress": "",
     "gender": "",
     "example": {
@@ -30066,18 +30104,18 @@
     }
   },
   {
-    "ky": "разряд; заряддын азайышы",
+    "ky": "батареянын зарядынын азайышы",
     "pos": "Зат атооч",
     "cat": "Техника жана инженерия",
     "lvl": "B1",
     "emo": "",
     "id": "w-en-2387",
-    "ru": "rank",
+    "ru": "discharge",
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "When the battery is discharged, the voltage drops.",
-      "ky": "Батареянын заряды азайганда чыңалуу төмөндөйт."
+      "ru": "The voltage drops during discharge.",
+      "ky": "Батареянын заряды азайган сайын чыңалуу төмөндөйт."
     }
   },
   {
@@ -30126,28 +30164,28 @@
     }
   },
   {
-    "ky": "жолок; өткөргүч жол",
+    "ky": "платадагы өткөргүч жол",
     "pos": "Зат атооч",
     "cat": "Техника жана инженерия",
     "lvl": "B1",
     "emo": "",
     "id": "w-en-2391",
-    "ru": "path",
+    "ru": "circuit trace",
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "One track on the board is damaged.",
+      "ru": "One circuit trace on the board is damaged.",
       "ky": "Платадагы бир өткөргүч жол бузулган."
     }
   },
   {
-    "ky": "флюс; ширетүүгө көмөкчү зат",
+    "ky": "флюс (калайлап ширетүүдө колдонулуучу зат)",
     "pos": "Зат атооч",
     "cat": "Техника жана инженерия",
     "lvl": "B1",
     "emo": "",
     "id": "w-en-2392",
-    "ru": "gumboil",
+    "ru": "flux",
     "stress": "",
     "gender": "",
     "example": {
@@ -30231,13 +30269,13 @@
     }
   },
   {
-    "ky": "уя; туташтыргыч уя",
+    "ky": "туташтыргыч уя",
     "pos": "Зат атооч",
     "cat": "Техника жана инженерия",
     "lvl": "A2",
     "emo": "",
     "id": "w-en-2398",
-    "ru": "nest",
+    "ru": "socket",
     "stress": "",
     "gender": "",
     "example": {
@@ -30567,7 +30605,7 @@
     "lvl": "B1",
     "emo": "",
     "id": "w-en-2420",
-    "ru": "cathedral",
+    "ru": "departmental",
     "stress": "",
     "gender": "",
     "example": {
@@ -30627,12 +30665,12 @@
     "lvl": "B1",
     "emo": "",
     "id": "w-en-2424",
-    "ru": "scientific supervisor",
+    "ru": "academic supervisor",
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "The supervisor reviewed the draft.",
-      "ky": "Илимий жетекчи каралама нусканы текшерди."
+      "ru": "My academic supervisor reviewed the draft.",
+      "ky": "Илимий жетекчим каралама нусканы текшерди."
     }
   },
   {
@@ -30657,11 +30695,11 @@
     "lvl": "B1",
     "emo": "",
     "id": "w-en-2426",
-    "ru": "clean copy",
+    "ru": "fair copy",
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Rewrite the solution in a clean copy.",
+      "ru": "Make a fair copy of your solution.",
       "ky": "Чечимди таза нускага көчүрүп жаз."
     }
   },
@@ -30756,32 +30794,32 @@
     }
   },
   {
-    "ky": "агым; бирге лекция уккан топтор",
+    "ky": "бир жылы окууга кирген студенттердин тобу",
     "pos": "Зат атооч",
     "cat": "Билим жана университет",
     "lvl": "B1",
     "emo": "",
     "id": "w-en-2433",
-    "ru": "flow",
+    "ru": "cohort",
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "The whole stream is listening to the lecture.",
-      "ky": "Бүт агым лекция угуп жатат."
+      "ru": "The whole cohort is attending the lecture.",
+      "ky": "Бир жылы окууга кирген студенттердин баары лекцияга катышып жатышат."
     }
   },
   {
-    "ky": "топтук",
-    "pos": "Сын атооч",
+    "ky": "топтук тапшырма",
+    "pos": "Зат атооч",
     "cat": "Билим жана университет",
     "lvl": "A2",
     "emo": "",
     "id": "w-en-2434",
-    "ru": "group",
+    "ru": "group assignment",
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "We are doing a group task.",
+      "ru": "We are working on a group assignment.",
       "ky": "Биз топтук тапшырманы аткарып жатабыз."
     }
   },
@@ -33951,13 +33989,13 @@
     }
   },
   {
-    "ky": "кирүү",
+    "ky": "ичкери кирүү",
     "pos": "Этиш",
     "cat": "Жалпы аракеттер",
     "lvl": "A2",
     "emo": "",
     "id": "w-en-2646",
-    "ru": "login",
+    "ru": "come in",
     "stress": "",
     "gender": "",
     "example": {
@@ -33972,12 +34010,12 @@
     "lvl": "A2",
     "emo": "",
     "id": "w-en-2647",
-    "ru": "rise",
+    "ru": "go up",
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "We went up to the floor.",
-      "ky": "Биз кабатка көтөрүлдүк."
+      "ru": "We went up to the second floor.",
+      "ky": "Биз экинчи кабатка көтөрүлдүк."
     }
   },
   {
@@ -34107,12 +34145,12 @@
     "lvl": "A2",
     "emo": "",
     "id": "w-en-2656",
-    "ru": "stroke",
+    "ru": "iron",
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Iron your pants.",
-      "ky": "Шымды үтүктө."
+      "ru": "Iron your trousers.",
+      "ky": "Шымыңды үтүктө."
     }
   },
   {
@@ -36087,11 +36125,11 @@
     "lvl": "A2",
     "emo": "",
     "id": "w-en-2788",
-    "ru": "reserved seat",
+    "ru": "open-plan sleeper car",
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "He bought a ticket for a reserved seat carriage.",
+      "ru": "He bought a ticket for an open-plan sleeper car.",
       "ky": "Ал плацкарт вагонуна билет алды."
     }
   },
@@ -36216,13 +36254,13 @@
     }
   },
   {
-    "ky": "жол кире, өтүү",
+    "ky": "жол кире",
     "pos": "Зат атооч",
     "cat": "Транспорт жана саякат",
     "lvl": "A2",
     "emo": "",
     "id": "w-en-2797",
-    "ru": "travel",
+    "ru": "fare",
     "stress": "",
     "gender": "",
     "example": {
@@ -37086,7 +37124,7 @@
     }
   },
   {
-    "ky": "жапкыч",
+    "ky": "аба түтүгүнүн жапкычы",
     "pos": "Зат атооч",
     "cat": "Техника жана инженерия",
     "lvl": "B1",
@@ -37096,8 +37134,8 @@
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "The valve closed the channel.",
-      "ky": "Жапкыч каналды жапты."
+      "ru": "The damper closed the air duct.",
+      "ky": "Жапкыч аба каналын жапты."
     }
   },
   {
@@ -37122,12 +37160,12 @@
     "lvl": "B1",
     "emo": "",
     "id": "w-en-2857",
-    "ru": "receiver",
+    "ru": "compressed air tank",
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "The receiver stores compressed air.",
-      "ky": "Ресивер кысылган абаны сактайт."
+      "ru": "The compressed air tank is full.",
+      "ky": "Кысылган аба сактагыч толду."
     }
   },
   {
@@ -37176,13 +37214,13 @@
     }
   },
   {
-    "ky": "контур",
+    "ky": "суюктук айлануучу туюк контур",
     "pos": "Зат атооч",
     "cat": "Техника жана инженерия",
     "lvl": "B1",
     "emo": "",
     "id": "w-en-2861",
-    "ru": "contour",
+    "ru": "circuit",
     "stress": "",
     "gender": "",
     "example": {
@@ -37191,34 +37229,38 @@
     }
   },
   {
-    "ky": "жазуу, жазылган маалымат",
+    "ky": "жазып алынган маалымат",
     "pos": "Зат атооч",
     "cat": "Билим жана университет",
     "lvl": "B1",
     "emo": "",
     "id": "w-en-2862",
-    "ru": "record",
+    "ru": "note",
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "I wrote it down in my notebook.",
+      "ru": "I made a note in my notebook.",
       "ky": "Мен дептериме жазып алдым."
     }
   },
   {
-    "ky": "танапис",
+    "ky": "сабактардын ортосундагы танапис",
     "pos": "Зат атооч",
     "cat": "Билим жана университет",
     "lvl": "B1",
     "emo": "",
     "id": "w-en-2863",
-    "ru": "change",
+    "ru": "recess",
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "During recess we relax.",
-      "ky": "Танаписте эс алабыз."
-    }
+      "ru": "We play outside during recess.",
+      "ky": "Танаписте сыртта ойнойбуз."
+    },
+    "accepted": [
+      "break",
+      "school break"
+    ]
   },
   {
     "ky": "басып чыгарылган барак",
@@ -38016,19 +38058,23 @@
     }
   },
   {
-    "ky": "товардын тобу, партия",
+    "ky": "товардын бир партиясы",
     "pos": "Зат атооч",
     "cat": "Жумуш жана бизнес",
     "lvl": "B1",
     "emo": "",
     "id": "w-en-2917",
-    "ru": "party",
+    "ru": "batch",
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "A new batch of goods has arrived.",
-      "ky": "Товардын жаңы тобу келди."
-    }
+      "ru": "A new batch of sensors arrived.",
+      "ky": "Датчиктердин жаңы партиясы келди."
+    },
+    "accepted": [
+      "consignment",
+      "lot"
+    ]
   },
   {
     "ky": "товарды жүктөп жөнөтүү",
@@ -38412,12 +38458,12 @@
     "lvl": "A2",
     "emo": "",
     "id": "w-en-2943",
-    "ru": "break",
+    "ru": "cliff",
     "stress": "",
     "gender": "",
     "example": {
       "ru": "The path runs along the cliff.",
-      "ky": "Чыйыр тик жарды бойлоп өтөт."
+      "ky": "Чыйыр жол тик жарды бойлой өтөт."
     }
   },
   {
@@ -38916,8 +38962,8 @@
     }
   },
   {
-    "ky": "бөлө, аталаш же энелеш тууган (ата-энеси бир тууган)",
-    "pos": "Сын атооч",
+    "ky": "эркек бөлө",
+    "pos": "Зат атооч",
     "cat": "Адамдар жана мамилелер",
     "lvl": "B1",
     "emo": "",
@@ -38926,8 +38972,8 @@
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "This is my cousin.",
-      "ky": "Бул менин бөлөм."
+      "ru": "He is my cousin.",
+      "ky": "Ал менин бөлөм."
     }
   },
   {
@@ -39246,13 +39292,13 @@
     }
   },
   {
-    "ky": "көнүү, кабыл алуу",
+    "ky": "бир нерсеге көнүү, кабыл алуу",
     "pos": "Этиш",
     "cat": "Эмоциялар жана сезимдер",
     "lvl": "B1",
     "emo": "",
     "id": "w-en-2999",
-    "ru": "reconcile",
+    "ru": "reconcile oneself to",
     "stress": "",
     "gender": "",
     "example": {
@@ -43845,5 +43891,53 @@
     "wordBatch": "13.7.0",
     "ruSource": "интегрируемость",
     "register": "technical"
+  },
+  {
+    "id": "w-en-v1371-01",
+    "ru": "request",
+    "ky": "өтүнүч",
+    "pos": "Зат атооч",
+    "cat": "Адамдар жана мамилелер",
+    "lvl": "A2",
+    "levelBasis": "editorial",
+    "stress": "",
+    "gender": "",
+    "emo": "",
+    "example": {
+      "ru": "I have a small request.",
+      "ky": "Менин бир чакан өтүнүчүм бар."
+    }
+  },
+  {
+    "id": "w-en-v1371-02",
+    "ru": "peace",
+    "ky": "тынчтык",
+    "pos": "Зат атооч",
+    "cat": "Адамдар жана мамилелер",
+    "lvl": "A2",
+    "levelBasis": "editorial",
+    "stress": "",
+    "gender": "",
+    "emo": "",
+    "example": {
+      "ru": "We all want peace.",
+      "ky": "Баарыбыз тынчтыкты каалайбыз."
+    }
+  },
+  {
+    "id": "w-en-v1371-03",
+    "ru": "pump",
+    "ky": "насос менен сордуруу",
+    "pos": "Этиш",
+    "cat": "Техника жана инженерия",
+    "lvl": "A2",
+    "levelBasis": "editorial",
+    "stress": "",
+    "gender": "",
+    "emo": "",
+    "example": {
+      "ru": "We pump water from the well.",
+      "ky": "Биз кудуктан сууну насос менен сордурабыз."
+    }
   }
 ]

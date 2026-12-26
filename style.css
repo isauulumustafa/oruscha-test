@@ -218,6 +218,47 @@ html[data-course="ru"] .tabs{grid-template-columns:repeat(4,minmax(0,1fr))}html:
 .home-dict-actions{display:flex;gap:8px;flex-wrap:wrap}
 .home-dict-actions .btn{flex:1 1 140px;min-width:0;min-height:44px;white-space:normal}
 body.quiz-screen .release-card,body.quiz-screen .expanded-home,body.quiz-screen .subtabs{display:none!important}
-@media(max-width:500px){html[data-course] .primary-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.grammar-lesson .lesson-question label{font-size:15px}.grammar-lesson .lesson-check{font-size:14px}.subtabs .tab{flex:1 1 calc(50% - 6px)}}
+@media(max-width:500px){.grammar-lesson .lesson-question label{font-size:15px}.grammar-lesson .lesson-check{font-size:14px}.subtabs .tab{flex:1 1 calc(50% - 6px)}}
 
 @media(max-width:500px){html[data-course] .primary-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}.primary-tabs .tab{font-size:12px;padding:8px 3px;min-height:44px;line-height:1.2;white-space:normal;overflow-wrap:anywhere}}
+
+/* 13.7.1. Keep the daily list and navigation within reach on small screens. */
+.news{margin:8px 0;font-size:14px}
+.news summary,.dict-reference-controls summary{cursor:pointer;font-weight:650;min-height:44px;padding:10px 0}
+body.quiz-screen .news,body[data-page]:not([data-page="daily"]) .news{display:none}
+#repeatRow{margin-bottom:8px;font-size:14px}
+#repeatRow label{display:inline-flex;align-items:center;gap:8px;min-height:44px}
+#dictRepeats{width:20px;height:20px;flex:none}
+#updateResult:not(:empty){width:100%;font-size:13px;color:white}
+.quality-flag{display:block;color:var(--mut)}
+.header-actions .tbtn{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:44px;min-height:44px;height:auto}
+#profileBtn{white-space:nowrap;flex-wrap:nowrap}
+#rankMini{line-height:1.25}
+:focus-visible{outline:3px solid #108e88;outline-offset:2px}
+#an,.word-dialog,.grammar-lesson,.grammar-lesson legend,.grammar-lesson label{max-width:100%;min-width:0;overflow-wrap:anywhere}
+#an .ans,#bArea .ans{width:100%;min-height:48px;white-space:normal;display:block}
+.word-dialog{width:min(440px,94vw);max-height:85dvh;overflow:auto}
+.grammar-lesson input[type=radio]{flex-shrink:0}
+.grammar-lesson .lesson-question label:has(input:checked){border-color:var(--blue)}
+@media(max-width:620px){
+ .header-actions{flex-shrink:0}.brand,.brand-copy,.htop>*{min-width:0}
+ .brand-copy h1{font-size:clamp(16px,4.6vw,21px);overflow-wrap:anywhere}
+ header{padding:10px 12px 7px}.courses button{min-height:44px}
+ .st{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;min-height:0}
+ .st .s{padding:7px 1px;min-width:0;border-radius:10px;text-align:center}
+ .st .s b{font-size:17px}.st .s span{display:block;font-size:11px;line-height:1.3;overflow-wrap:anywhere;white-space:normal}
+ .pwa-status{min-height:0;gap:4px 9px;margin-top:4px}.pwa-status button{min-height:44px;font-size:12px}
+ .news{margin:0}.primary-tabs,html[data-course] .primary-tabs{margin:6px 0 10px;padding:0;gap:4px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+ .primary-tabs .tab{min-width:0;min-height:46px;border-radius:10px;padding:8px 2px;font-size:clamp(12px,3.1vw,14px);line-height:1.2}
+ .word-row{grid-template-columns: minmax(20px,auto) minmax(0,1fr) minmax(0,1fr) 44px 44px;gap:3px;padding-inline:0}
+ .word-row button,.daily-table button,.daily-actions .btn,.page-btn{min-height:44px}
+ .word-row .btn{width:44px;min-width:44px;padding:4px}
+ .word-row .word-detail-link{min-width:0;white-space:normal;overflow-wrap:anywhere}
+ .lesson-controls button,.grammar-lesson .lesson-check{min-height:46px;margin:3px 4px 3px 0}
+ .daily-table table{width:100%;table-layout:fixed}.daily-table th:first-child{width:30px}.daily-table th:last-child{width:56px}
+ .daily-table td strong{display:flex;align-items:center;min-height:44px;overflow-wrap:anywhere}
+ .row,.compact-line,.pager{flex-wrap:wrap}.row>*,.compact-line>*,.daily-controls>*{min-width:0;max-width:100%}
+ #dailyDate{min-width:0;max-width:100%}#qw{overflow-wrap:anywhere}
+}
+@media(max-width:375px){#rankMini{display:none}.st .s span{font-size:10.5px}}
+@media(max-width:345px){html[data-course] .primary-tabs,.st{grid-template-columns:repeat(2,minmax(0,1fr))}}
