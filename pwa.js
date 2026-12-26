@@ -14,7 +14,7 @@
    const channel=new MessageChannel();
    const ok=await new Promise(resolve=>{
      const timeout=setTimeout(()=>resolve(false),25000);
-     channel.port1.onmessage=e=>{clearTimeout(timeout);resolve(e.data?.ok&&e.data?.version==='13.7.9')};
+     channel.port1.onmessage=e=>{clearTimeout(timeout);resolve(e.data?.ok&&e.data?.version==='13.7.12')};
      try{worker.postMessage({type:'verify'},[channel.port2])}catch{clearTimeout(timeout);resolve(false)}
    });
    channel.port1.close();if(current!==sequence||needsReload)return;

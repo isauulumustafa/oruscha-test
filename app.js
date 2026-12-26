@@ -3,7 +3,7 @@ try {
 async function load(name){
  name=Course.prefix+name;
  if(typeof EmbeddedData!=='undefined')return EmbeddedData[name];
- const response=await fetch('./'+name+'.json?v=13.7.9');
+ const response=await fetch('./'+name+'.json?v=13.7.12');
  if(!response.ok)throw Error(name+' '+response.status);
  const bytes=await response.arrayBuffer();
  const digest=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes));
@@ -645,7 +645,7 @@ function downloadText(text,filename){
 $('expBtn').onclick=()=>{
  const raw=broken?store.raw:committed;
  if(raw===null){storageError();return}
- downloadText(broken?raw:JSON.stringify({...JSON.parse(raw),course:Course.lang}),Course.lang+'_til_'+(broken?'original_':'v13.7.9_')+today()+'.json');
+ downloadText(broken?raw:JSON.stringify({...JSON.parse(raw),course:Course.lang}),Course.lang+'_til_'+(broken?'original_':'v13.7.12_')+today()+'.json');
  $('bkMsg').textContent='Файл экспортко даярдалды.';
 };
 function replaceProfile(text,backup,legacy=false){
@@ -790,6 +790,8 @@ if(Course.lang==="ru"){
 
 function showLatestWords(){if(Course.lang==="ru"){$("extSearch").value="";$("extMode").value="latest";document.querySelector('[data-p="extended"]').click();return}releaseOnly=true;for(const id of ["se","dc","dstar","dpos"])$(id).value="";dictPage=0;document.querySelector('[data-p="dict"]').click()}
 $("dictRelease").textContent="Акыркы 100 карточка";
+const readingUI=Course.lang==="ru"?ReadingUI.mount($("reading"),{getProgress:()=>S.readingProgress||{},setProgress:(id,value)=>{if(!/^read-\d{2}$/.test(id)||!Number.isSafeInteger(value.page)||value.page<0||value.page>10000||typeof value.completed!=="boolean")return false;S.readingProgress={...(S.readingProgress||{}),[id]:value};return save()}}):null;
+if(Course.lang!=="ru")document.querySelector('.primary-tabs [data-p="reading"]')?.remove();
 const dictPages=new Set(["dict","extended","add"]),practicePages=new Set(["learn","prac"]),grammarPages=new Set(["courseGrammar","phr"]);
 function navState(page){
  document.body.dataset.page=page;
@@ -801,7 +803,7 @@ document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{
  stopBlitz();navState(b.dataset.p);
  document.querySelectorAll(".pg").forEach(x=>x.classList.toggle("hid",x.id!==b.dataset.p));document.body.classList.toggle("quiz-screen",b.dataset.p==="prac");lastPage=b.dataset.p;window.scrollTo(0,0);
  if(b.dataset.p!=="daily")stopStudy();if(b.dataset.p==="prac"){if(!launchingCustom&&!resumeP())startP()}
- if(b.dataset.p==="dict")rd();if(b.dataset.p==="extended")renderExtended(true);if(b.dataset.p==="courseGrammar")renderLessonOverview(true);
+ if(b.dataset.p==="reading")readingUI?.show();if(b.dataset.p==="dict")rd();if(b.dataset.p==="extended")renderExtended(true);if(b.dataset.p==="courseGrammar")renderLessonOverview(true);
  if(b.dataset.p==="learn")renderReview();if(b.dataset.p==="daily"){stopStudy();renderDaily()}
 });
 
@@ -853,7 +855,7 @@ function bindSwipe(rows){
 }
 
 $("quizSize").value=S.quizSize;applyTheme();initPhrases();fillC();fillPos();restoreDailySettings();renderDaily();build();if(storageBlocked)storageError();renderAnalytics();document.querySelector(".tab.on").setAttribute("aria-current","page");
-if(new URL(location.href).searchParams.get("new")==="1")showLatestWords();else{const hash=location.hash.slice(1);if(["dict","extended","phr","add","courseGrammar","prac","learn","daily"].includes(hash)&&(hash!=="extended"||Course.lang==="ru"))document.querySelector('[data-p="'+hash+'"]').click()}
+if(new URL(location.href).searchParams.get("new")==="1")showLatestWords();else{const hash=location.hash.slice(1);if(["dict","extended","phr","add","courseGrammar","prac","learn","daily","reading"].includes(hash)&&(!["extended","reading"].includes(hash)||Course.lang==="ru"))document.querySelector('[data-p="'+hash+'"]').click()}
 
 } catch(error){console.error(error); const msg=document.createElement('p');msg.textContent='Сөздүк жүктөлгөн жок. Интернетти текшерип, баракты жаңыртыңыз.';msg.setAttribute('role','alert');const recover=document.createElement('a');recover.href='./update.html?lang='+Course.lang;recover.textContent=' Жаңыртууну калыбына келтирүү';msg.append(recover);document.querySelector('main').prepend(msg);}
 })();

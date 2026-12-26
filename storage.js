@@ -19,6 +19,7 @@ const ProfileStorage = (() => {
     for (const name of ['cards','hist','err','notebook','earned','skills','retryHits','retryAt','modeStats','grammarStats','orphans','blitz','sk','nt']) {
       if (data[name] !== undefined && !record(data[name])) throw Error('Талаа бузулган: '+name);
     }
+    if(data.readingProgress!==undefined&&(!record(data.readingProgress)||Object.entries(data.readingProgress).some(([id,v])=>!/^read-\d{2}$/.test(id)||!record(v)||!Number.isSafeInteger(v.page)||v.page<0||v.page>10000||typeof v.completed!=="boolean")))throw Error("Invalid reading progress");
     for (const n of ['xp','answers','correct']) {
       if (data[n] !== undefined && (!Number.isSafeInteger(data[n]) || data[n]<0)) throw Error('Упайлар туура эмес.');
     }
