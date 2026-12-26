@@ -59,7 +59,7 @@ const Vocabulary = (() => {
     function answersMatch(value,w){
       const x=exact(value);
       if(w.caseSensitive)return clean(value)===clean(w.ru);
-      return x===exact(display(w))||x===exact(w.ru)||
+      return x===exact(display(w))||(!w.requireCorrectForm&&x===exact(w.ru))||
         (!byRu.has(x)&&!w.strictYo&&exact(w.ru).includes('ё')&&x===exact(w.ru).replace(/ё/g,'е'))||
         (w.accepted||[]).some(a=>exact(a)===x);
     }

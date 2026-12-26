@@ -1564,7 +1564,7 @@
     "article": "die"
   },
   {
-    "ky": "айлык",
+    "ky": "айлык акы",
     "pos": "Зат атооч",
     "cat": "Жумуш жана бизнес",
     "lvl": "B1",
@@ -1575,7 +1575,9 @@
     "gender": "",
     "example": null,
     "article": "das",
-    "articleBasis": "editorial"
+    "articleBasis": "source-checked",
+    "articleSource": "https://www.duden.de/rechtschreibung/Gehalt_Lohn",
+    "usageNote": "das Gehalt — айлык акы; Австрияда der Gehalt да колдонулат. Башка маани: der Gehalt — курам, мазмун."
   },
   {
     "ky": "жолугушуу",
@@ -1629,8 +1631,8 @@
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Was kostet dieses Produkt?",
-      "ky": "Бул товардын баасы канча?"
+      "ru": "Wie hoch ist der Preis?",
+      "ky": "Баасы канча?"
     },
     "article": "der",
     "articleBasis": "editorial"
@@ -1725,7 +1727,8 @@
     "gender": "",
     "example": null,
     "article": "der",
-    "articleBasis": "editorial"
+    "articleBasis": "source-checked",
+    "articleSource": "https://www.duden.de/rechtschreibung/Kunde_Kaeufer_Kerl"
   },
   {
     "ky": "унаа",
@@ -1809,7 +1812,7 @@
     "articleBasis": "editorial"
   },
   {
-    "ky": "электр чыңалуусу, психологиялык чыңалуу",
+    "ky": "электр чыңалуусу; психологиялык чыңалуу",
     "pos": "Зат атооч",
     "cat": "Эмоциялар жана сезимдер",
     "lvl": "A1",
@@ -1819,11 +1822,23 @@
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Messen Sie die Spannung.",
-      "ky": "Чыңалууну өлчө."
+      "ru": "Die Spannung beträgt zwölf Volt.",
+      "ky": "Чыңалуу он эки вольт."
     },
     "article": "die",
-    "articleBasis": "editorial"
+    "articleBasis": "source-checked",
+    "articleSource": "https://www.duden.de/rechtschreibung/Spannung",
+    "usageNote": "Электр чыңалуусу: Die Spannung beträgt zwölf Volt. Психологиялык чыңалуу: Die Spannung im Raum steigt.",
+    "senses": [
+      {
+        "pos": "Зат атооч (электр)",
+        "ky": "электр чыңалуусу"
+      },
+      {
+        "pos": "Зат атооч (психология)",
+        "ky": "психологиялык чыңалуу"
+      }
+    ]
   },
   {
     "ky": "электр тогу",
@@ -1837,7 +1852,8 @@
     "gender": "",
     "example": null,
     "article": "der",
-    "articleBasis": "editorial"
+    "articleBasis": "source-checked",
+    "articleSource": "https://www.duden.de/rechtschreibung/Strom"
   },
   {
     "ky": "ылдамдык",
@@ -5465,7 +5481,7 @@
     "articleBasis": "editorial"
   },
   {
-    "ky": "метр",
+    "ky": "метр (узундуктун бирдиги)",
     "pos": "Зат атооч",
     "cat": "Тамак-аш жана соода",
     "lvl": "A2",
@@ -5476,7 +5492,8 @@
     "gender": "",
     "example": null,
     "article": "der",
-    "articleBasis": "editorial"
+    "articleBasis": "source-checked",
+    "articleSource": "https://www.duden.de/rechtschreibung/Meter"
   },
   {
     "ky": "кубаныч",
@@ -6432,7 +6449,7 @@
     "articleBasis": "editorial"
   },
   {
-    "ky": "вал",
+    "ky": "вал (айлануучу тетик)",
     "pos": "Зат атооч",
     "cat": "Техника жана инженерия",
     "lvl": "A2",
@@ -6443,7 +6460,8 @@
     "gender": "",
     "example": null,
     "article": "die",
-    "articleBasis": "editorial"
+    "articleBasis": "source-checked",
+    "articleSource": "https://www.duden.de/rechtschreibung/Welle"
   },
   {
     "ky": "тиштүү дөңгөлөк",
@@ -6474,7 +6492,8 @@
     "gender": "",
     "example": null,
     "article": "das",
-    "articleBasis": "editorial"
+    "articleBasis": "source-checked",
+    "articleSource": "https://www.duden.de/rechtschreibung/Lager"
   },
   {
     "ky": "болт",
@@ -6599,7 +6618,12 @@
     "gender": "",
     "example": null,
     "article": "der",
-    "articleBasis": "editorial"
+    "articleBasis": "source-checked",
+    "articleSource": "https://www.duden.de/rechtschreibung/Gummi_Erzeugnis_Kondom",
+    "usageNote": "der Gummi жана das Gummi — резина (материал).",
+    "accepted": [
+      "das Gummi"
+    ]
   },
   {
     "ky": "айнек",
@@ -6742,7 +6766,8 @@
       "ky": "Мотордун кубаттуулугу 500 ватт."
     },
     "article": "die",
-    "articleBasis": "editorial"
+    "articleBasis": "source-checked",
+    "articleSource": "https://www.duden.de/rechtschreibung/Leistung"
   },
   {
     "ky": "басым",
@@ -6845,21 +6870,25 @@
     "articleBasis": "editorial"
   },
   {
-    "ky": "схема",
+    "ky": "электр схемасы",
     "pos": "Зат атооч",
     "cat": "Техника жана инженерия",
     "lvl": "A2",
     "emo": "",
     "id": "w-de-515",
-    "ru": "Diagramm",
+    "ru": "Schaltplan",
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Wir haben den Stromkreis überprüft.",
+      "ru": "Wir haben den Schaltplan geprüft.",
       "ky": "Биз электр схемасын текшердик."
     },
-    "article": "das",
-    "articleBasis": "editorial"
+    "article": "der",
+    "articleBasis": "editorial",
+    "accepted": [
+      "Stromlaufplan",
+      "der Stromlaufplan"
+    ]
   },
   {
     "ky": "модель",
@@ -6985,7 +7014,8 @@
     "gender": "",
     "example": null,
     "article": "das",
-    "articleBasis": "editorial"
+    "articleBasis": "source-checked",
+    "articleSource": "https://www.duden.de/rechtschreibung/Ventil"
   },
   {
     "ky": "генератор",
@@ -7044,7 +7074,7 @@
     "articleBasis": "editorial"
   },
   {
-    "ky": "өчүргүч",
+    "ky": "өчүргүч, электр чынжырынын которгучу",
     "pos": "Зат атооч",
     "cat": "Техника жана инженерия",
     "lvl": "A2",
@@ -7055,7 +7085,8 @@
     "gender": "",
     "example": null,
     "article": "der",
-    "articleBasis": "editorial"
+    "articleBasis": "source-checked",
+    "articleSource": "https://www.duden.de/rechtschreibung/Schalter"
   },
   {
     "ky": "сактагыч",
@@ -8216,7 +8247,11 @@
     "ru": "sauber",
     "stress": "",
     "gender": "",
-    "example": null
+    "example": {
+      "ru": "Das Zimmer ist sauber.",
+      "ky": "Бөлмө таза."
+    },
+    "qualityBatch": "duplicate-audit-2026-12-26"
   },
   {
     "ky": "кир",
@@ -8336,7 +8371,11 @@
     "ru": "trocken",
     "stress": "",
     "gender": "",
-    "example": null
+    "example": {
+      "ru": "Die Schuhe sind trocken.",
+      "ky": "Бут кийимдер кургак."
+    },
+    "qualityBatch": "duplicate-audit-2026-12-26"
   },
   {
     "ky": "жумшак",
@@ -9359,7 +9398,14 @@
     "gender": "",
     "example": null,
     "article": "der",
-    "articleBasis": "editorial"
+    "articleBasis": "source-checked",
+    "articleSource": "https://www.duden.de/rechtschreibung/Verwandter",
+    "usageNote": "Белгилүү артикль менен der Verwandte, белгисиз артикль менен ein Verwandter. Аял: die Verwandte, eine Verwandte.",
+    "accepted": [
+      "ein Verwandter",
+      "Verwandter"
+    ],
+    "requireCorrectForm": true
   },
   {
     "ky": "курбу",
@@ -10016,7 +10062,12 @@
     "gender": "",
     "example": null,
     "article": "der",
-    "articleBasis": "editorial"
+    "articleBasis": "source-checked",
+    "articleSource": "https://www.duden.de/rechtschreibung/Laptop",
+    "usageNote": "der Laptop жана das Laptop — ноутбук.",
+    "accepted": [
+      "das Laptop"
+    ]
   },
   {
     "ky": "планшет",
@@ -10142,7 +10193,8 @@
     "gender": "",
     "example": null,
     "article": "der",
-    "articleBasis": "editorial"
+    "articleBasis": "source-checked",
+    "articleSource": "https://www.duden.de/rechtschreibung/Ton_Klang"
   },
   {
     "ky": "музыка",
@@ -11482,7 +11534,7 @@
     "articleBasis": "editorial"
   },
   {
-    "ky": "учур",
+    "ky": "кыска учур",
     "pos": "Зат атооч",
     "cat": "Адамдар жана мамилелер",
     "lvl": "A2",
@@ -11493,7 +11545,8 @@
     "gender": "",
     "example": null,
     "article": "der",
-    "articleBasis": "editorial"
+    "articleBasis": "source-checked",
+    "articleSource": "https://www.duden.de/rechtschreibung/Moment_Zeitpunkt"
   },
   {
     "ky": "мөөнөт",
@@ -12224,7 +12277,8 @@
     "gender": "",
     "example": null,
     "article": "die",
-    "articleBasis": "editorial"
+    "articleBasis": "source-checked",
+    "articleSource": "https://www.duden.de/rechtschreibung/Steuer_Abgabe"
   },
   {
     "ky": "эсеп",
@@ -12436,7 +12490,12 @@
     "gender": "",
     "example": null,
     "article": "der",
-    "articleBasis": "editorial"
+    "articleBasis": "editorial",
+    "accepted": [
+      "elektrischer Widerstand"
+    ],
+    "requireCorrectForm": true,
+    "usageNote": "Белгилүү артикль менен der elektrische Widerstand; артиклсиз elektrischer Widerstand."
   },
   {
     "ky": "кабель",
@@ -12877,7 +12936,10 @@
     "ru": "sauber",
     "stress": "",
     "gender": "",
-    "example": null
+    "example": null,
+    "unscored": true,
+    "reviewNote": "sauber — таза; тазалоо — putzen. Баштапкы маани такталууда.",
+    "qualityBatch": "duplicate-audit-2026-12-26"
   },
   {
     "ky": "ойгонуу",
@@ -13567,10 +13629,14 @@
     "ru": "warm",
     "stress": "",
     "gender": "",
-    "example": null
+    "example": {
+      "ru": "Die Suppe ist warm.",
+      "ky": "Шорпо жылуу."
+    },
+    "qualityBatch": "duplicate-audit-2026-12-26"
   },
   {
-    "ky": "салкын",
+    "ky": "сонун (оозеки)",
     "pos": "Сын атооч",
     "cat": "Сапат жана абал",
     "lvl": "B1",
@@ -13579,7 +13645,11 @@
     "ru": "cool",
     "stress": "",
     "gender": "",
-    "example": null
+    "example": {
+      "ru": "Das ist eine coole Idee.",
+      "ky": "Бул сонун идея."
+    },
+    "qualityBatch": "duplicate-audit-2026-12-26"
   },
   {
     "ky": "жаңы",
@@ -15360,7 +15430,10 @@
     "ru": "cool",
     "stress": "",
     "gender": "",
-    "example": null
+    "example": null,
+    "unscored": true,
+    "reviewNote": "cool — сонун (оозеки) же токтоо; муздатуу — kühlen. Баштапкы маани такталууда.",
+    "qualityBatch": "duplicate-audit-2026-12-26"
   },
   {
     "ky": "жүктөө",
@@ -15537,7 +15610,10 @@
     "ru": "warm",
     "stress": "",
     "gender": "",
-    "example": null
+    "example": null,
+    "unscored": true,
+    "reviewNote": "warm — жылуу; жылытуу — wärmen. Баштапкы маани такталууда.",
+    "qualityBatch": "duplicate-audit-2026-12-26"
   },
   {
     "ky": "согуу (шамал)",
@@ -17095,7 +17171,11 @@
     "ru": "von",
     "stress": "",
     "gender": "",
-    "example": null
+    "example": {
+      "ru": "Der Brief kommt von Anna.",
+      "ky": "Кат Аннадан келди."
+    },
+    "qualityBatch": "duplicate-audit-2026-12-26"
   },
   {
     "ky": "жөнүндө",
@@ -17713,7 +17793,8 @@
     "gender": "",
     "example": null,
     "article": "der",
-    "articleBasis": "editorial"
+    "articleBasis": "source-checked",
+    "articleSource": "https://www.duden.de/rechtschreibung/Widerstand"
   },
   {
     "ky": "транзистор",
@@ -17755,7 +17836,8 @@
     "gender": "",
     "example": null,
     "article": "das",
-    "articleBasis": "editorial"
+    "articleBasis": "source-checked",
+    "articleSource": "https://www.duden.de/rechtschreibung/Relais"
   },
   {
     "ky": "батарея",
@@ -17797,7 +17879,12 @@
     "gender": "",
     "example": null,
     "article": "der",
-    "articleBasis": "editorial"
+    "articleBasis": "editorial",
+    "accepted": [
+      "integrierter Schaltkreis"
+    ],
+    "requireCorrectForm": true,
+    "usageNote": "Белгилүү артикль менен der integrierte Schaltkreis; артиклсиз integrierter Schaltkreis."
   },
   {
     "ky": "электрондук такта",
@@ -17832,7 +17919,8 @@
     "gender": "",
     "example": null,
     "article": "die",
-    "articleBasis": "editorial"
+    "articleBasis": "source-checked",
+    "articleSource": "https://www.duden.de/rechtschreibung/Feder"
   },
   {
     "ky": "поршень",
@@ -19153,7 +19241,7 @@
     "articleBasis": "editorial"
   },
   {
-    "ky": "масса",
+    "ky": "масса (физика)",
     "pos": "Зат атооч",
     "cat": "Техника жана инженерия",
     "lvl": "B1",
@@ -19164,7 +19252,8 @@
     "gender": "",
     "example": null,
     "article": "die",
-    "articleBasis": "editorial"
+    "articleBasis": "source-checked",
+    "articleSource": "https://www.duden.de/rechtschreibung/Masse"
   },
   {
     "ky": "тыгыздык",
@@ -20832,7 +20921,7 @@
     "articleBasis": "editorial"
   },
   {
-    "ky": "кичине дарбаза",
+    "ky": "дарбаза",
     "pos": "Зат атооч",
     "cat": "Үй жана күнүмдүк жашоо",
     "lvl": "A2",
@@ -20843,7 +20932,9 @@
     "gender": "",
     "example": null,
     "article": "das",
-    "articleBasis": "editorial"
+    "articleBasis": "source-checked",
+    "articleSource": "https://www.duden.de/rechtschreibung/Tor_Treffer",
+    "usageNote": "Tor кичине да, чоң да дарбаза болушу мүмкүн; спортто гол мааниси да бар."
   },
   {
     "ky": "кампа бөлмө",
@@ -21860,7 +21951,10 @@
     "ru": "verdächtig",
     "stress": "",
     "gender": "",
-    "example": null
+    "example": null,
+    "unscored": true,
+    "reviewNote": "verdächtig — шектүү. Шектенүү этишинин так мааниси аныкталмайынча тестке кирбейт.",
+    "qualityBatch": "duplicate-audit-2026-12-26"
   },
   {
     "ky": "божомолдоо",
@@ -22268,7 +22362,11 @@
     "ru": "verdächtig",
     "stress": "",
     "gender": "",
-    "example": null
+    "example": {
+      "ru": "Das Geräusch klingt verdächtig.",
+      "ky": "Үн шектүү угулат."
+    },
+    "qualityBatch": "duplicate-audit-2026-12-26"
   },
   {
     "ky": "этият",
@@ -22280,7 +22378,11 @@
     "ru": "vorsichtig",
     "stress": "",
     "gender": "",
-    "example": null
+    "example": {
+      "ru": "Sei vorsichtig am Straßenrand.",
+      "ky": "Жолдун жээгинде этият бол."
+    },
+    "qualityBatch": "duplicate-audit-2026-12-26"
   },
   {
     "ky": "тобокелдүү",
@@ -22295,7 +22397,7 @@
     "example": null
   },
   {
-    "ky": "чечкиндүү",
+    "ky": "чечүүчү",
     "pos": "Сын атооч",
     "cat": "Сапат жана абал",
     "lvl": "B1",
@@ -22304,7 +22406,11 @@
     "ru": "entscheidend",
     "stress": "",
     "gender": "",
-    "example": null
+    "example": {
+      "ru": "Das ist ein entscheidender Vorteil.",
+      "ky": "Бул чечүүчү артыкчылык."
+    },
+    "qualityBatch": "duplicate-audit-2026-12-26"
   },
   {
     "ky": "чечкинсиз",
@@ -23568,7 +23674,7 @@
     "articleBasis": "editorial"
   },
   {
-    "ky": "сай (винттин оюгу)",
+    "ky": "резьба (винттин сайы)",
     "pos": "Зат атооч",
     "cat": "Техника жана инженерия",
     "lvl": "B1",
@@ -23579,7 +23685,8 @@
     "gender": "",
     "example": null,
     "article": "das",
-    "articleBasis": "editorial"
+    "articleBasis": "source-checked",
+    "articleSource": "https://www.duden.de/rechtschreibung/Gewinde"
   },
   {
     "ky": "оюкча",
@@ -23649,7 +23756,8 @@
     "gender": "",
     "example": null,
     "article": "das",
-    "articleBasis": "editorial"
+    "articleBasis": "source-checked",
+    "articleSource": "https://www.duden.de/rechtschreibung/Fitting"
   },
   {
     "ky": "түтүк бириктиргич",
@@ -24616,7 +24724,7 @@
     "articleBasis": "editorial"
   },
   {
-    "ky": "тынчсыздануу",
+    "ky": "коркуу, тынчсыздануу",
     "pos": "Зат атооч",
     "cat": "Эмоциялар жана сезимдер",
     "lvl": "B1",
@@ -24626,8 +24734,8 @@
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Ich bin besorgt.",
-      "ky": "Мен тынчсызданып жатам."
+      "ru": "Vor Prüfungen habe ich Angst.",
+      "ky": "Сынактын алдында тынчсызданам."
     },
     "article": "die",
     "articleBasis": "editorial"
@@ -26167,8 +26275,8 @@
     }
   },
   {
-    "ky": "өз ара; сизге да",
-    "pos": "Тактооч",
+    "ky": "бири-бирине",
+    "pos": "Сын атооч",
     "cat": "Байланыш жана жалпы сөздөр",
     "lvl": "B1",
     "emo": "",
@@ -26177,9 +26285,10 @@
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Vielen Dank, gegenseitig!",
-      "ky": "Рахмат, сизге да!"
-    }
+      "ru": "Wir helfen uns gegenseitig.",
+      "ky": "Биз бири-бирибизге жардам беребиз."
+    },
+    "qualityBatch": "duplicate-audit-2026-12-26"
   },
   {
     "ky": "каалаганча; тойгончо",
@@ -26299,7 +26408,10 @@
     "example": {
       "ru": "Der Bus fuhr vorbei.",
       "ky": "Автобус жанынан өтүп кетти."
-    }
+    },
+    "unscored": true,
+    "reviewNote": "von — …дан; vorbei — жанынан өтүп. Баштапкы маани такталууда.",
+    "qualityBatch": "duplicate-audit-2026-12-26"
   },
   {
     "ky": "алыста",
@@ -26764,7 +26876,10 @@
     "example": {
       "ru": "Sie trocknet ihre Haare.",
       "ky": "Ал чачын кургатып жатат."
-    }
+    },
+    "unscored": true,
+    "reviewNote": "trocken — кургак; кургатуу — trocknen. Баштапкы маани такталууда.",
+    "qualityBatch": "duplicate-audit-2026-12-26"
   },
   {
     "ky": "суу болуу",
@@ -27475,21 +27590,24 @@
     "articleBasis": "editorial"
   },
   {
-    "ky": "мекеме",
+    "ky": "окуу мекемеси",
     "pos": "Зат атооч",
     "cat": "Билим жана университет",
     "lvl": "A2",
     "emo": "",
     "id": "w-de-2074",
-    "ru": "Einrichtung",
+    "ru": "Bildungseinrichtung",
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Dies ist eine Bildungseinrichtung.",
+      "ru": "Das ist eine Bildungseinrichtung.",
       "ky": "Бул окуу мекемеси."
     },
     "article": "die",
-    "articleBasis": "editorial"
+    "articleBasis": "editorial",
+    "accepted": [
+      "Bildungsinstitution"
+    ]
   },
   {
     "ky": "бөлүм",
@@ -27526,7 +27644,7 @@
     "articleBasis": "editorial"
   },
   {
-    "ky": "имарат (мекеменин өзүнчө имараты); корпус",
+    "ky": "мекеменин имараты, корпус",
     "pos": "Зат атооч",
     "cat": "Билим жана университет",
     "lvl": "A2",
@@ -27536,8 +27654,8 @@
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Der Vortrag findet im neuen Gebäude statt.",
-      "ky": "Лекция жаңы корпуста болот."
+      "ru": "Die Vorlesung findet im neuen Gebäude statt.",
+      "ky": "Лекция жаңы имаратта өтөт."
     },
     "article": "das",
     "articleBasis": "editorial"
@@ -27628,7 +27746,7 @@
     "articleBasis": "editorial"
   },
   {
-    "ky": "окууга кабыл алуу",
+    "ky": "окууга каттоо",
     "pos": "Зат атооч",
     "cat": "Билим жана университет",
     "lvl": "B1",
@@ -27638,28 +27756,31 @@
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Der Immatrikulationsbescheid wurde bereits erteilt.",
-      "ky": "Окууга кабыл алуу буйругу чыкты."
+      "ru": "Die Einschreibung beginnt im Juli.",
+      "ky": "Окууга каттоо июлда башталат."
     },
     "article": "die",
     "articleBasis": "editorial"
   },
   {
-    "ky": "окуудан чыгаруу",
+    "ky": "окуудан мажбурлап чыгаруу",
     "pos": "Зат атооч",
     "cat": "Билим жана университет",
     "lvl": "B1",
     "emo": "",
     "id": "w-de-2084",
-    "ru": "Exmatrikulation",
+    "ru": "Zwangsexmatrikulation",
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Er möchte die Exmatrikulation vermeiden.",
-      "ky": "Ал окуудан чыгарылуудан сактангысы келет."
+      "ru": "Er fürchtet die Zwangsexmatrikulation.",
+      "ky": "Ал университеттен чыгарылып калуудан коркот."
     },
     "article": "die",
-    "articleBasis": "editorial"
+    "articleBasis": "editorial",
+    "accepted": [
+      "Exmatrikulation"
+    ]
   },
   {
     "ky": "окуу жайды бүтүрүү аземи",
@@ -27689,7 +27810,7 @@
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Sie erhielt eine Urkunde.",
+      "ru": "Sie bekam ein Zertifikat.",
       "ky": "Ал сертификат алды."
     },
     "article": "das",
@@ -27815,7 +27936,7 @@
     "articleBasis": "editorial"
   },
   {
-    "ky": "тексттин мазмунун өз сөзү менен жазуу",
+    "ky": "кыскача мазмун",
     "pos": "Зат атооч",
     "cat": "Билим жана университет",
     "lvl": "B1",
@@ -27825,8 +27946,8 @@
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Wir schreiben eine Zusammenfassung.",
-      "ky": "Биз текстти өз сөзүбүз менен баяндап жазып жатабыз."
+      "ru": "Schreib eine Zusammenfassung der Geschichte.",
+      "ky": "Аңгеменин кыскача мазмунун жаз."
     },
     "article": "die",
     "articleBasis": "editorial"
@@ -27882,7 +28003,7 @@
     "article": "das"
   },
   {
-    "ky": "пикир; баа-пикир",
+    "ky": "сын-пикир",
     "pos": "Зат атооч",
     "cat": "Билим жана университет",
     "lvl": "A2",
@@ -27892,8 +28013,8 @@
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Der Manager hat eine Bewertung geschrieben.",
-      "ky": "Жетекчи баа-пикир жазды."
+      "ru": "Ich las eine Rezension des Buches.",
+      "ky": "Китеп тууралуу сын-пикир окудум."
     },
     "article": "die",
     "articleBasis": "editorial"
@@ -27977,8 +28098,8 @@
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Der Auftragsverarbeiter verarbeitet die Daten.",
-      "ky": "Процессор маалыматты иштетет."
+      "ru": "Der Prozessor ist schnell.",
+      "ky": "Процессор тез иштейт."
     },
     "article": "der",
     "articleBasis": "editorial"
@@ -27994,7 +28115,7 @@
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Der Wandler regelt die Spannung herunter.",
+      "ru": "Der Konverter senkt die Spannung.",
       "ky": "Өзгөрткүч чыңалууну төмөндөтөт."
     },
     "article": "der",
@@ -28385,25 +28506,25 @@
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Das Roboterchassis ist bereits fertig.",
-      "ky": "Роботтун жүрүү бөлүгү даяр."
+      "ru": "Das Fahrgestell ist fertig.",
+      "ky": "Шасси даяр."
     },
     "article": "das",
     "articleBasis": "editorial"
   },
   {
-    "ky": "рейка; ичке узун таякча",
+    "ky": "тиштүү рейка",
     "pos": "Зат атооч",
     "cat": "Техника жана инженерия",
     "lvl": "B1",
     "emo": "",
     "id": "w-de-2128",
-    "ru": "Latte",
+    "ru": "Zahnstange",
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Das Gestell bewegt sich.",
-      "ky": "Тиштүү рейка жылат."
+      "ru": "Die Zahnstange bewegt sich nach links.",
+      "ky": "Тиштүү рейка солго жылат."
     },
     "article": "die",
     "articleBasis": "editorial"
@@ -28508,7 +28629,8 @@
       "ky": "Каңдоочу эритме эрип кетти."
     },
     "article": "das",
-    "articleBasis": "editorial"
+    "articleBasis": "source-checked",
+    "articleSource": "https://www.duden.de/rechtschreibung/Lot_Gewicht"
   },
   {
     "ky": "каңдоо",
@@ -28596,7 +28718,7 @@
     "articleBasis": "editorial"
   },
   {
-    "ky": "импульс",
+    "ky": "электрдик импульс",
     "pos": "Зат атооч",
     "cat": "Техника жана инженерия",
     "lvl": "B1",
@@ -29062,7 +29184,8 @@
     "example": {
       "ru": "Zwischen uns herrscht gegenseitiger Respekt.",
       "ky": "Ортобузда өз ара урмат бар."
-    }
+    },
+    "qualityBatch": "duplicate-audit-2026-12-26"
   },
   {
     "ky": "натыйжалуу",
@@ -29197,7 +29320,7 @@
     "articleBasis": "editorial"
   },
   {
-    "ky": "күйөө; жубай",
+    "ky": "күйөө, эркек жубай",
     "pos": "Зат атооч",
     "cat": "Адамдар жана мамилелер",
     "lvl": "B1",
@@ -29214,7 +29337,7 @@
     "articleBasis": "editorial"
   },
   {
-    "ky": "аял; жубай",
+    "ky": "аял, жубай",
     "pos": "Зат атооч",
     "cat": "Адамдар жана мамилелер",
     "lvl": "B1",
@@ -29225,7 +29348,7 @@
     "gender": "",
     "example": {
       "ru": "Meine Ehefrau ist zu Hause.",
-      "ky": "Жубайым үйдө."
+      "ky": "Менин аялым үйдө."
     },
     "article": "die",
     "articleBasis": "editorial"
@@ -29262,7 +29385,8 @@
       "ky": "Ал менин тууганым."
     },
     "article": "die",
-    "articleBasis": "editorial"
+    "articleBasis": "source-checked",
+    "articleSource": "https://www.duden.de/rechtschreibung/Verwandte"
   },
   {
     "ky": "күйөө бала",
@@ -29439,32 +29563,38 @@
     "lvl": "B1",
     "emo": "",
     "id": "w-de-2193",
-    "ru": "Peer",
+    "ru": "Gleichaltrige",
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Er kommuniziert mit Gleichaltrigen.",
-      "ky": "Ал теңтуштары менен баарлашат."
+      "ru": "Sie lernt von ihren Gleichaltrigen.",
+      "ky": "Ал теңтуштарынан үйрөнөт."
     },
     "article": "der",
-    "articleBasis": "editorial"
+    "articleBasis": "editorial",
+    "accepted": [
+      "Gleichaltriger"
+    ]
   },
   {
-    "ky": "теңтуш",
+    "ky": "куракташ адам",
     "pos": "Зат атооч",
     "cat": "Адамдар жана мамилелер",
     "lvl": "B1",
     "emo": "",
     "id": "w-de-2194",
-    "ru": "Peer",
+    "ru": "Altersgenosse",
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Kinder spielen mit Gleichaltrigen.",
-      "ky": "Балдар теңтуштары менен ойнойт."
+      "ru": "Finde einen Altersgenossen.",
+      "ky": "Өзүңө куракташ адамды тап."
     },
     "article": "der",
-    "articleBasis": "editorial"
+    "articleBasis": "editorial",
+    "accepted": [
+      "Gleichaltriger"
+    ]
   },
   {
     "ky": "пикирлеш",
@@ -29511,7 +29641,7 @@
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Er respektiert seinen Gegner.",
+      "ru": "Sie respektiert ihren Rivalen.",
       "ky": "Ал атаандашын сыйлайт."
     },
     "article": "der",
@@ -29579,7 +29709,7 @@
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Freiwillige helfen älteren Menschen.",
+      "ru": "Der Freiwillige hilft älteren Menschen.",
       "ky": "Ыктыярчы улгайган адамдарга жардам берет."
     },
     "article": "der",
@@ -29613,7 +29743,7 @@
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Der Arbeiter kam pünktlich an.",
+      "ru": "Der Mitarbeiter kam pünktlich.",
       "ky": "Кызматкер өз убагында келди."
     },
     "article": "der",
@@ -29698,7 +29828,7 @@
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Wir arbeiten ohne Zwischenhändler.",
+      "ru": "Wir arbeiten ohne Vermittler.",
       "ky": "Биз ортомчусуз иштейбиз."
     },
     "article": "der",
@@ -29766,8 +29896,8 @@
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Er bekam eine neue Stelle.",
-      "ky": "Ал жаңы кызмат ордуна дайындалды."
+      "ru": "Die Position ist frei.",
+      "ky": "Кызмат орду бош."
     },
     "article": "die",
     "articleBasis": "editorial"
@@ -29838,10 +29968,12 @@
       "ky": "Туруктуу айлык келишимде көрсөтүлгөн."
     },
     "article": "das",
-    "articleBasis": "editorial"
+    "articleBasis": "source-checked",
+    "articleSource": "https://www.duden.de/rechtschreibung/Gehalt_Lohn",
+    "usageNote": "das Gehalt — айлык акы; Австрияда der Gehalt да колдонулат. Башка маани: der Gehalt — курам, мазмун."
   },
   {
-    "ky": "жумуштан бошотуу; чыгуу",
+    "ky": "жумуштан бошотуу",
     "pos": "Зат атооч",
     "cat": "Жумуш жана бизнес",
     "lvl": "B1",
@@ -29851,8 +29983,8 @@
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Er reichte seinen Rücktritt ein.",
-      "ky": "Ал жумуштан чыгуу жөнүндө арыз берди."
+      "ru": "Seine Entlassung überraschte uns.",
+      "ky": "Анын жумуштан бошотулганы бизди таң калтырды."
     },
     "article": "die",
     "articleBasis": "editorial"
@@ -29885,8 +30017,8 @@
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Die Mitarbeiter erhielten eine Prämie.",
-      "ky": "Кызматкерлер сый акы алышты."
+      "ru": "Wir bekamen einen Bonus.",
+      "ky": "Биз кошумча сый акы алдык."
     },
     "article": "der",
     "articleBasis": "editorial"
@@ -29919,8 +30051,8 @@
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Der Filialumsatz stieg.",
-      "ky": "Дүкөндүн сатуудан түшкөн акчасы көбөйдү."
+      "ru": "Die Einnahmen stiegen im Mai.",
+      "ky": "Май айында түшкөн акча көбөйдү."
     },
     "article": "die",
     "articleBasis": "editorial"
@@ -29936,8 +30068,8 @@
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Wir haben die Kosten der Ware berechnet.",
-      "ky": "Биз товардын өздүк наркын эсептедик."
+      "ru": "Wir berechneten den Selbstkostenpreis.",
+      "ky": "Биз өздүк наркты эсептедик."
     },
     "article": "der",
     "articleBasis": "editorial"
@@ -29994,7 +30126,7 @@
     "articleBasis": "editorial"
   },
   {
-    "ky": "чыгымдардын алдын ала эсеби; смета",
+    "ky": "болжолдуу баа, алдын ала эсеп",
     "pos": "Зат атооч",
     "cat": "Жумуш жана бизнес",
     "lvl": "B1",
@@ -30004,8 +30136,8 @@
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Der Auftragnehmer erstellte einen Kostenvoranschlag.",
-      "ky": "Подрядчы чыгымдардын сметасын даярдады."
+      "ru": "Das ist eine grobe Schätzung.",
+      "ky": "Бул болжолдуу эсеп."
     },
     "article": "die",
     "articleBasis": "editorial"
@@ -30079,7 +30211,7 @@
     "articleBasis": "editorial"
   },
   {
-    "ky": "кайтаруу",
+    "ky": "төлөнгөн акчаны кайтаруу",
     "pos": "Зат атооч",
     "cat": "Жумуш жана бизнес",
     "lvl": "B1",
@@ -30089,8 +30221,8 @@
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Der Kunde hat eine Rücksendung der Ware veranlasst.",
-      "ky": "Кардар товарды кайтарууну тариздеди."
+      "ru": "Ich habe eine Rückerstattung beantragt.",
+      "ky": "Акчамды кайтарып берүүнү сурандым."
     },
     "article": "die",
     "articleBasis": "editorial"
@@ -30360,28 +30492,31 @@
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Er verbarg seine Verlegenheit nicht.",
-      "ky": "Ал ыңгайсызданганын жашырган жок."
+      "ru": "Ich wollte ihr die Peinlichkeit ersparen.",
+      "ky": "Мен аны ыңгайсыз абалга калтыргым келген жок."
     },
     "article": "die",
     "articleBasis": "editorial"
   },
   {
-    "ky": "ишенбөөчүлүк",
+    "ky": "ишенбөө, ишенбестик",
     "pos": "Зат атооч",
     "cat": "Эмоциялар жана сезимдер",
     "lvl": "B1",
     "emo": "",
     "id": "w-de-2249",
-    "ru": "Ungläubigkeit",
+    "ru": "Unglaube",
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Misstrauen stört die Kommunikation.",
-      "ky": "Ишенбөөчүлүк баарлашууга тоскоол болот."
+      "ru": "Er sah mich voller Unglauben an.",
+      "ky": "Ал мага ишенбей карады."
     },
-    "article": "die",
-    "articleBasis": "editorial"
+    "article": "der",
+    "articleBasis": "editorial",
+    "accepted": [
+      "Unglauben"
+    ]
   },
   {
     "ky": "сезимталдык",
@@ -30394,8 +30529,8 @@
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Seine Sensibilität macht sich im Gespräch bemerkbar.",
-      "ky": "Анын сезимталдыгы сүйлөшүүдө байкалат."
+      "ru": "Der Sensor hat eine hohe Empfindlichkeit.",
+      "ky": "Датчиктин сезимталдыгы жогору."
     },
     "article": "die",
     "articleBasis": "editorial"
@@ -31163,7 +31298,10 @@
     "example": {
       "ru": "Putzen Sie Ihre Zähne vor dem Schlafengehen.",
       "ky": "Уктаардан мурда тишиңди тазала."
-    }
+    },
+    "unscored": true,
+    "reviewNote": "sauber — таза; тазалоо — putzen. Баштапкы маани такталууда.",
+    "qualityBatch": "duplicate-audit-2026-12-26"
   },
   {
     "ky": "тарап коюу",
@@ -31428,8 +31566,8 @@
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Ich brauche ein wenig Hilfe.",
-      "ky": "Мага кичине жардамчы ишарат керек."
+      "ru": "Gib mir einen Hinweis.",
+      "ky": "Мага багыт берип койчу."
     },
     "article": "der",
     "articleBasis": "editorial"
@@ -31524,7 +31662,10 @@
     "example": {
       "ru": "Jemand wartet auf Sie.",
       "ky": "Кандайдыр бир киши сени күтүп жатат."
-    }
+    },
+    "unscored": true,
+    "reviewNote": "irgendwie — кандайдыр бир жол менен; jemand — кимдир бирөө. Маани такталууда.",
+    "qualityBatch": "duplicate-audit-2026-12-26"
   },
   {
     "ky": "кандай болсо да бир",
@@ -31914,8 +32055,8 @@
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Erklären Sie den Kern der Frage.",
-      "ky": "Суроонун маңызын түшүндүр."
+      "ru": "Das ist die Essenz der Idee.",
+      "ky": "Идеянын маңызы ушунда."
     },
     "article": "die",
     "articleBasis": "editorial"
@@ -31948,8 +32089,8 @@
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Er deutete in die Richtung.",
-      "ky": "Ал багытты жаңсоо менен көрсөттү."
+      "ru": "Ich verstand seine Geste.",
+      "ky": "Анын жаңсоосун түшүндүм."
     },
     "article": "die",
     "articleBasis": "editorial"
@@ -31969,7 +32110,8 @@
       "ky": "Мындай үн ыргагы менен сүйлөбө."
     },
     "article": "der",
-    "articleBasis": "editorial"
+    "articleBasis": "source-checked",
+    "articleSource": "https://www.duden.de/rechtschreibung/Ton_Klang"
   },
   {
     "ky": "интонация; үн ыргагы",
@@ -32033,8 +32175,8 @@
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Wir haben einen Inspektionsbescheid erhalten.",
-      "ky": "Биз текшерүү жөнүндө кабар алдык."
+      "ru": "Ich erhielt eine Benachrichtigung.",
+      "ky": "Мага билдирүү келди."
     },
     "article": "die",
     "articleBasis": "editorial"
@@ -32067,8 +32209,8 @@
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Wir erhielten eine Absage.",
-      "ky": "Биз баш тартуу жообун алдык."
+      "ru": "Ihre Ablehnung war eindeutig.",
+      "ky": "Анын баш тартканы айкын болду."
     },
     "article": "die",
     "articleBasis": "editorial"
@@ -32411,7 +32553,8 @@
       "ky": "Которгуч капталында жайгашкан."
     },
     "article": "der",
-    "articleBasis": "editorial"
+    "articleBasis": "source-checked",
+    "articleSource": "https://www.duden.de/rechtschreibung/Schalter"
   },
   {
     "ky": "контактор",
@@ -32428,7 +32571,8 @@
       "ky": "Контактор кыймылдаткычты иштетет."
     },
     "article": "das",
-    "articleBasis": "editorial"
+    "articleBasis": "source-checked",
+    "articleSource": "https://www.duden.de/rechtschreibung/Schuetz_Schalter"
   },
   {
     "ky": "жерге туташтыруу",
@@ -32798,8 +32942,8 @@
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Ein Teil wurde aus einem Rohling gedreht.",
-      "ky": "Даярдамадан тетик жонуп жасашты."
+      "ru": "Das Werkstück ist aus Stahl.",
+      "ky": "Даярдама болоттон жасалган."
     },
     "article": "das",
     "articleBasis": "editorial"
@@ -32832,8 +32976,8 @@
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Der Fräser bearbeitet die Oberfläche des Teils.",
-      "ky": "Фреза тетиктин бетин иштетет."
+      "ru": "Der Fräser ist scharf.",
+      "ky": "Фреза курч."
     },
     "article": "der",
     "articleBasis": "editorial"
@@ -32870,7 +33014,8 @@
       "ky": "Микрометр калыңдыкты так өлчөөгө мүмкүндүк берет."
     },
     "article": "das",
-    "articleBasis": "editorial"
+    "articleBasis": "source-checked",
+    "articleSource": "https://www.duden.de/rechtschreibung/Mikrometer_Messgeraet"
   },
   {
     "ky": "багыттоочу тетик",
@@ -32958,24 +33103,24 @@
     "articleBasis": "editorial"
   },
   {
-    "ky": "өздөштүрүү",
+    "ky": "билимди өздөштүрүү",
     "pos": "Зат атооч",
     "cat": "Билим жана университет",
     "lvl": "B1",
     "emo": "",
     "id": "w-de-2412",
-    "ru": "Assimilation",
+    "ru": "Wissenserwerb",
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Übung hilft Ihnen, den Stoff zu beherrschen.",
-      "ky": "Практика материалды өздөштүрүүгө жардам берет."
+      "ru": "Der Wissenserwerb braucht Zeit.",
+      "ky": "Билимди өздөштүрүүгө убакыт керек."
     },
-    "article": "die",
+    "article": "der",
     "articleBasis": "editorial"
   },
   {
-    "ky": "эсте сактоо",
+    "ky": "жаттап алуу",
     "pos": "Зат атооч",
     "cat": "Билим жана университет",
     "lvl": "B1",
@@ -32985,8 +33130,8 @@
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Durch Wiederholung fällt es leichter, sich Wörter zu merken.",
-      "ky": "Кайталоо сөздөрдү эсте сактоону жеңилдетет."
+      "ru": "Wiederholung hilft beim Auswendiglernen.",
+      "ky": "Кайталоо жаттап алууга жардам берет."
     },
     "article": "das",
     "articleBasis": "editorial"
@@ -33002,8 +33147,8 @@
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Beginnen wir die Lektion mit einem Rückblick.",
-      "ky": "Сабакты кайталоодон баштайбыз."
+      "ru": "Wiederholung hilft mir beim Lernen.",
+      "ky": "Кайталоо мага үйрөнүүгө жардам берет."
     },
     "article": "die",
     "articleBasis": "editorial"
@@ -33087,8 +33232,8 @@
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Die Bibliothek verfügt über einen Bibliotheksausweis.",
-      "ky": "Китепканада окурмандык абонемент бар."
+      "ru": "Mein Abonnement endet im Juni.",
+      "ky": "Менин абонементим июнда бүтөт."
     },
     "article": "das",
     "articleBasis": "editorial"
@@ -33362,7 +33507,7 @@
     }
   },
   {
-    "ky": "маалыматтык буклет; кең көчө",
+    "ky": "эки жагында бак өскөн кең көчө",
     "pos": "Зат атооч",
     "cat": "Билим жана университет",
     "lvl": "A1",
@@ -33372,8 +33517,8 @@
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Der Prospekt beschreibt die Ausbildungsprogramme.",
-      "ky": "Буклетте окуу программалары баяндалган."
+      "ru": "An der Allee stehen Bäume.",
+      "ky": "Кең көчөнүн эки тарабында бактар өсөт."
     },
     "article": "die",
     "articleBasis": "editorial"
@@ -33464,7 +33609,7 @@
     "articleBasis": "editorial"
   },
   {
-    "ky": "иштин тиркемеси",
+    "ky": "жазуу ишинин тиркемеси",
     "pos": "Зат атооч",
     "cat": "Билим жана университет",
     "lvl": "B1",
@@ -33474,8 +33619,8 @@
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Die Zeichnungen sind im Anhang zum Werk enthalten.",
-      "ky": "Чиймелер иштин тиркемесине жайгаштырылган."
+      "ru": "Das Diagramm steht im Anhang.",
+      "ky": "Диаграмма тиркемеде берилген."
     },
     "article": "der",
     "articleBasis": "editorial"
@@ -33491,8 +33636,8 @@
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Abschließend fassen wir zusammen.",
-      "ky": "Корутундуда жыйынтык чыгарабыз."
+      "ru": "Unser Fazit ist klar.",
+      "ky": "Биздин корутундубуз түшүнүктүү."
     },
     "article": "das",
     "articleBasis": "editorial"
@@ -33525,8 +33670,8 @@
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Der Lehrer hat den Text korrigiert.",
-      "ky": "Мугалим текстке түзөтүүлөрдү киргизди."
+      "ru": "Die Bearbeitung des Textes dauerte eine Stunde.",
+      "ky": "Текстти түзөтүүгө бир саат кетти."
     },
     "article": "die",
     "articleBasis": "editorial"
@@ -34285,8 +34430,8 @@
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Die Universität hilft bei der Jobvermittlung.",
-      "ky": "Университет жумушка орношууга жардам берет."
+      "ru": "Sie fand eine Beschäftigung in einer Werkstatt.",
+      "ky": "Ал устаканадан жумуш тапты."
     },
     "article": "die",
     "articleBasis": "editorial"
@@ -34309,7 +34454,7 @@
     "articleBasis": "editorial"
   },
   {
-    "ky": "кошумча жумуш",
+    "ky": "толук эмес убакыттагы жумуш",
     "pos": "Зат атооч",
     "cat": "Жумуш жана бизнес",
     "lvl": "A2",
@@ -34319,8 +34464,8 @@
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Ein Student sucht einen Nebenjob.",
-      "ky": "Студент кошумча жумуш издеп жатат."
+      "ru": "Ich habe einen Teilzeitjob.",
+      "ky": "Мен толук эмес жумуш күнүндө иштейм."
     },
     "article": "der",
     "articleBasis": "editorial"
@@ -34353,8 +34498,8 @@
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Die Gehaltszahlung erfolgt am Freitag.",
-      "ky": "Айлык жума күнү төлөнөт."
+      "ru": "Die Zahlung ist am Freitag fällig.",
+      "ky": "Төлөмдү жума күнү төлөө керек."
     },
     "article": "die",
     "articleBasis": "editorial"
@@ -34489,8 +34634,8 @@
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Das Unternehmen sucht nach neuen Vertriebskanälen.",
-      "ky": "Ишкана сатуунун жаңы жолдорун издеп жатат."
+      "ru": "Die Verkäufe stiegen im April.",
+      "ky": "Апрелде сатуу көбөйдү."
     },
     "article": "die",
     "articleBasis": "editorial"
@@ -34506,8 +34651,8 @@
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Wir kaufen Waren in großen Mengen ein.",
-      "ky": "Биз товарларды дүңүнөн сатып алабыз."
+      "ru": "Sie arbeitet im Großhandel.",
+      "ky": "Ал дүң соода тармагында иштейт."
     },
     "article": "der",
     "articleBasis": "editorial"
@@ -34591,8 +34736,8 @@
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Bewahren Sie Ihren Zahlungsbeleg auf.",
-      "ky": "Төлөм дүмүрчөгүн сактап кой."
+      "ru": "Bewahre die Quittung auf.",
+      "ky": "Дүмүрчөктү сактап кой."
     },
     "article": "die",
     "articleBasis": "editorial"
@@ -34649,18 +34794,18 @@
     "articleBasis": "editorial"
   },
   {
-    "ky": "күрөө",
+    "ky": "насыя үчүн күрөө",
     "pos": "Зат атооч",
     "cat": "Жумуш жана бизнес",
     "lvl": "B1",
     "emo": "",
     "id": "w-de-2517",
-    "ru": "Kaution",
+    "ru": "Sicherheit",
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Für einen Kredit sind Sicherheiten erforderlich.",
-      "ky": "Насыя үчүн күрөө керек."
+      "ru": "Die Bank verlangt eine Sicherheit.",
+      "ky": "Банк күрөө талап кылат."
     },
     "article": "die",
     "articleBasis": "editorial"
@@ -34676,8 +34821,8 @@
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Für das Gerät gilt eine Garantie.",
-      "ky": "Түзмөккө кепилдик бар."
+      "ru": "Die Garantie gilt zwei Jahre.",
+      "ky": "Кепилдик эки жылга берилет."
     },
     "article": "die",
     "articleBasis": "editorial"
@@ -34693,8 +34838,8 @@
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Das Unternehmen versprach eine Rückerstattung.",
-      "ky": "Компания чыгымдардын ордун толтурууга убада берди."
+      "ru": "Sie zahlten uns eine Entschädigung.",
+      "ky": "Алар бизге кенемте төлөштү."
     },
     "article": "die",
     "articleBasis": "editorial"
@@ -34776,7 +34921,10 @@
     "example": {
       "ru": "Bitte lesen Sie die Allgemeinen Geschäftsbedingungen sorgfältig durch.",
       "ky": "Шартты кунт коюп оку."
-    }
+    },
+    "unscored": true,
+    "reviewNote": "vorsichtig — этият; кылдат, кунт коюп — sorgfältig. Маани такталууда.",
+    "qualityBatch": "duplicate-audit-2026-12-26"
   },
   {
     "ky": "көңүл бурбай",
@@ -34806,7 +34954,10 @@
     "example": {
       "ru": "Falten Sie die Papiere sorgfältig.",
       "ky": "Кагаздарды тыкан жыйна."
-    }
+    },
+    "unscored": true,
+    "reviewNote": "vorsichtig — этият; кылдат — sorgfältig. Маани такталууда.",
+    "qualityBatch": "duplicate-audit-2026-12-26"
   },
   {
     "ky": "этият; аяр",
@@ -34821,7 +34972,10 @@
     "example": {
       "ru": "Er bewahrt die Briefe sorgfältig auf.",
       "ky": "Ал каттарды аяр сактайт."
-    }
+    },
+    "unscored": true,
+    "reviewNote": "vorsichtig — этият; кылдат — sorgfältig. Маани такталууда.",
+    "qualityBatch": "duplicate-audit-2026-12-26"
   },
   {
     "ky": "шалаакы түрдө",
@@ -34974,8 +35128,8 @@
     }
   },
   {
-    "ky": "этияттык менен; ойлонуп",
-    "pos": "Тактооч",
+    "ky": "этияттык менен",
+    "pos": "Сын атооч",
     "cat": "Байланыш жана жалпы сөздөр",
     "lvl": "B1",
     "emo": "",
@@ -34985,12 +35139,13 @@
     "gender": "",
     "example": {
       "ru": "Wir müssen vorsichtig handeln.",
-      "ky": "Ойлонуп, этият аракет кылуу керек."
-    }
+      "ky": "Биз этият аракет кылышыбыз керек."
+    },
+    "qualityBatch": "duplicate-audit-2026-12-26"
   },
   {
-    "ky": "этият",
-    "pos": "Тактооч",
+    "ky": "этияттык менен",
+    "pos": "Сын атооч",
     "cat": "Байланыш жана жалпы сөздөр",
     "lvl": "A2",
     "emo": "",
@@ -35000,8 +35155,9 @@
     "gender": "",
     "example": {
       "ru": "Öffnen Sie den Karton vorsichtig.",
-      "ky": "Кутуну этият ач."
-    }
+      "ky": "Картон кутуну этият ачыңыз."
+    },
+    "qualityBatch": "duplicate-audit-2026-12-26"
   },
   {
     "ky": "чечкиндүү түрдө",
@@ -35016,7 +35172,10 @@
     "example": {
       "ru": "Sie lehnte entschieden ab.",
       "ky": "Ал чечкиндүү баш тартты."
-    }
+    },
+    "unscored": true,
+    "reviewNote": "entscheidend — чечүүчү; чечкиндүү түрдө — entschieden. Маани такталууда.",
+    "qualityBatch": "duplicate-audit-2026-12-26"
   },
   {
     "ky": "өжөрлүк менен; тынымсыз",
@@ -35091,7 +35250,10 @@
     "example": {
       "ru": "Überprüfen Sie Ihre Berechnungen sorgfältig.",
       "ky": "Эсептөөлөрдү кылдат текшер."
-    }
+    },
+    "unscored": true,
+    "reviewNote": "vorsichtig — этият; кылдат — sorgfältig. Маани такталууда.",
+    "qualityBatch": "duplicate-audit-2026-12-26"
   },
   {
     "ky": "кеңири; майда-чүйдөсүнө чейин",
@@ -35344,9 +35506,10 @@
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Wir werden es schon irgendwie schaffen.",
-      "ky": "Биз кандайдыр бир жол менен эптейбиз."
-    }
+      "ru": "Irgendwie finden wir eine Lösung.",
+      "ky": "Кандайдыр бир жол менен чечим табабыз."
+    },
+    "qualityBatch": "duplicate-audit-2026-12-26"
   },
   {
     "ky": "эмне себептен",
@@ -37239,7 +37402,12 @@
       "ky": "Мен йогурт сатып алдым."
     },
     "article": "der",
-    "articleBasis": "editorial"
+    "articleBasis": "source-checked",
+    "articleSource": "https://www.duden.de/rechtschreibung/Joghurt",
+    "usageNote": "der Joghurt жана das Joghurt — йогурт; аймактык айырма бар.",
+    "accepted": [
+      "das Joghurt"
+    ]
   },
   {
     "ky": "колбаса",
@@ -37446,7 +37614,7 @@
     "articleBasis": "editorial"
   },
   {
-    "ky": "витрина",
+    "ky": "дүкөндүн витринасы",
     "pos": "Зат атооч",
     "cat": "Тамак-аш жана соода",
     "lvl": "A2",
@@ -37456,11 +37624,14 @@
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Auf der Vitrine liegt Käse.",
-      "ky": "Витринада сыр турат."
+      "ru": "Das Schaufenster ist leer.",
+      "ky": "Дүкөндүн витринасы бош."
     },
     "article": "das",
-    "articleBasis": "editorial"
+    "articleBasis": "editorial",
+    "accepted": [
+      "Auslage"
+    ]
   },
   {
     "ky": "соода текчеси",
@@ -37507,8 +37678,8 @@
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Überprüfen Sie das Verfallsdatum der Milch.",
-      "ky": "Сүттүн жарактуулук мөөнөтүн текшер."
+      "ru": "Prüfe das Ablaufdatum.",
+      "ky": "Жарактуулук мөөнөтүн текшер."
     },
     "article": "das",
     "articleBasis": "editorial"
@@ -37531,7 +37702,7 @@
     "articleBasis": "editorial"
   },
   {
-    "ky": "кофта",
+    "ky": "күрмө",
     "pos": "Зат атооч",
     "cat": "Кийим жана буюмдар",
     "lvl": "A2",
@@ -37541,8 +37712,8 @@
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Sie zog einen Pullover an.",
-      "ky": "Ал кофта кийди."
+      "ru": "Meine Jacke ist warm.",
+      "ky": "Менин күрмөм жылуу."
     },
     "article": "die",
     "articleBasis": "editorial"
@@ -37582,7 +37753,7 @@
     "articleBasis": "editorial"
   },
   {
-    "ky": "майка",
+    "ky": "футболка",
     "pos": "Зат атооч",
     "cat": "Кийим жана буюмдар",
     "lvl": "A2",
@@ -37592,8 +37763,8 @@
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Das Hemd ist trocken.",
-      "ky": "Майка кургады."
+      "ru": "Mein T-Shirt ist trocken.",
+      "ky": "Футболкам кургады."
     },
     "article": "das",
     "articleBasis": "editorial"
@@ -37667,20 +37838,20 @@
     "articleBasis": "editorial"
   },
   {
-    "ky": "халат",
+    "ky": "мончодон кийин кийчү халат",
     "pos": "Зат атооч",
     "cat": "Кийим жана буюмдар",
     "lvl": "A2",
     "emo": "",
     "id": "w-de-2711",
-    "ru": "Gewand",
+    "ru": "Bademantel",
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Der Bademantel hängt im Badezimmer.",
-      "ky": "Халат жуунучу бөлмөдө илинип турат."
+      "ru": "Der Bademantel hängt an der Tür.",
+      "ky": "Халат эшикте илинип турат."
     },
-    "article": "das",
+    "article": "der",
     "articleBasis": "editorial"
   },
   {
@@ -37694,8 +37865,8 @@
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Das Kind zog seinen Schlafanzug an.",
-      "ky": "Бала пижама кийди."
+      "ru": "Diese Pyjamas sind weich.",
+      "ky": "Бул пижамалар жумшак."
     },
     "article": "die",
     "articleBasis": "editorial"
@@ -38017,8 +38188,8 @@
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Die Innensohle kann ausgetauscht werden.",
-      "ky": "Ички таманды алмаштырса болот."
+      "ru": "Die Einlegesohle ist nass.",
+      "ky": "Бут кийимдин ички таманы суу болуп калды."
     },
     "article": "die",
     "articleBasis": "editorial"
@@ -38293,7 +38464,9 @@
       "ky": "Соккудан кийин жаак сөөгү ооруйт."
     },
     "article": "der",
-    "articleBasis": "editorial"
+    "articleBasis": "source-checked",
+    "articleSource": "https://www.duden.de/rechtschreibung/Kiefer_Knochen",
+    "usageNote": "der Kiefer — жаак сөөгү; аймакта das Kiefer да кездешет. die Kiefer — карагай."
   },
   {
     "ky": "бүйлө",
@@ -38425,8 +38598,8 @@
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Unter dem Schulterblatt sind Schmerzen zu spüren.",
-      "ky": "Далы сөөгүнүн асты ооруйт."
+      "ru": "Mein linkes Schulterblatt tut weh.",
+      "ky": "Сол далы сөөгүм ооруйт."
     },
     "article": "das",
     "articleBasis": "editorial"
@@ -38493,14 +38666,14 @@
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Er verletzte sich an der Hüfte.",
-      "ky": "Ал санын жаракаттап алды."
+      "ru": "Mein Oberschenkel tut weh.",
+      "ky": "Саным ооруп жатат."
     },
     "article": "der",
     "articleBasis": "editorial"
   },
   {
-    "ky": "балтыр",
+    "ky": "шыйрактын алды, жото жилик тушу",
     "pos": "Зат атооч",
     "cat": "Ден соолук жана дене",
     "lvl": "A2",
@@ -38510,8 +38683,8 @@
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Der Unterschenkel ist geschwollen.",
-      "ky": "Балтыры шишип кетти."
+      "ru": "Ich habe mir das Schienbein gestoßen.",
+      "ky": "Шыйрагымдын алды жагын уруп алдым."
     },
     "article": "das",
     "articleBasis": "editorial"
@@ -38612,11 +38785,12 @@
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Das Band stärkt das Gelenk.",
+      "ru": "Das Band stabilisiert das Gelenk.",
       "ky": "Байламта муунду бекемдейт."
     },
     "article": "das",
-    "articleBasis": "editorial"
+    "articleBasis": "source-checked",
+    "articleSource": "https://www.duden.de/rechtschreibung/Band_Gewebestreifen"
   },
   {
     "ky": "тарамыш",
@@ -38731,8 +38905,8 @@
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Der Patient kam zur Untersuchung.",
-      "ky": "Бейтап текшерүүгө келди."
+      "ru": "Die Inspektion beginnt heute.",
+      "ky": "Текшерүү бүгүн башталат."
     },
     "article": "die",
     "articleBasis": "editorial"
@@ -38833,8 +39007,8 @@
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "An meinem Arm entstand ein blauer Fleck.",
-      "ky": "Колунда көгөргөн жер пайда болду."
+      "ru": "Ich habe einen Bluterguss am Arm.",
+      "ky": "Колумда көгөргөн жер бар."
     },
     "article": "der",
     "articleBasis": "editorial"
@@ -38930,14 +39104,19 @@
     "lvl": "A2",
     "emo": "",
     "id": "w-de-2785",
-    "ru": "Zug",
+    "ru": "Elektrozug",
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Wir fahren mit der Bahn.",
-      "ky": "Биз электр поезди менен барабыз."
+      "ru": "Der Elektrozug fährt ein.",
+      "ky": "Электр поезди келип жатат."
     },
-    "article": "der"
+    "article": "der",
+    "articleBasis": "editorial",
+    "accepted": [
+      "elektrischer Zug",
+      "der elektrische Zug"
+    ]
   },
   {
     "ky": "вагон",
@@ -38957,7 +39136,7 @@
     "articleBasis": "editorial"
   },
   {
-    "ky": "купе",
+    "ky": "поезддеги купе",
     "pos": "Зат атооч",
     "cat": "Транспорт жана саякат",
     "lvl": "A2",
@@ -38967,8 +39146,8 @@
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Wir haben das Abteil genommen.",
-      "ky": "Биз купеге жайгаштык."
+      "ru": "Unser Abteil ist leer.",
+      "ky": "Купебиз бош."
     },
     "article": "das",
     "articleBasis": "editorial"
@@ -39090,8 +39269,8 @@
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Der Zugbegleiter zeigt uns unsere Plätze.",
-      "ky": "Вагон тейлөөчүсү бизге орундарыбызды көрсөтөт."
+      "ru": "Der Zugbegleiter half uns.",
+      "ky": "Вагон тейлөөчүсү бизге жардам берди."
     },
     "article": "der",
     "articleBasis": "editorial"
@@ -39209,14 +39388,14 @@
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Auf der Karte ist eine Umleitung eingezeichnet.",
-      "ky": "Картада айланып өтүүчү жол көрсөтүлгөн."
+      "ru": "Wir nahmen einen Umweg.",
+      "ky": "Биз айланып өттүк."
     },
     "article": "der",
     "articleBasis": "editorial"
   },
   {
-    "ky": "жол түйүнү",
+    "ky": "жол кесилиши",
     "pos": "Зат атооч",
     "cat": "Транспорт жана саякат",
     "lvl": "A2",
@@ -39226,8 +39405,8 @@
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Wir passierten die Kreuzung.",
-      "ky": "Биз жол түйүнүнөн өттүк."
+      "ru": "Bieg an der Kreuzung links ab.",
+      "ky": "Жол кесилишинде солго бурул."
     },
     "article": "die",
     "articleBasis": "editorial"
@@ -39256,15 +39435,19 @@
     "lvl": "A2",
     "emo": "",
     "id": "w-de-2804",
-    "ru": "Streifen",
+    "ru": "Fahrstreifen",
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Nehmen Sie die rechte Spur.",
-      "ky": "Оң жол тилкесине өт."
+      "ru": "Bleib auf dem rechten Fahrstreifen.",
+      "ky": "Жолдун оң тилкесинде кал."
     },
     "article": "der",
-    "articleBasis": "editorial"
+    "articleBasis": "editorial",
+    "accepted": [
+      "Fahrspur",
+      "die Fahrspur"
+    ]
   },
   {
     "ky": "жол сызыктары",
@@ -39284,7 +39467,7 @@
     "articleBasis": "editorial"
   },
   {
-    "ky": "жолдон бурулуп чыгуучу жер",
+    "ky": "унаа жолунан чыгуучу бурулуш",
     "pos": "Зат атооч",
     "cat": "Транспорт жана саякат",
     "lvl": "A2",
@@ -39294,8 +39477,8 @@
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Die nächste Ausfahrt befindet sich auf der rechten Seite.",
-      "ky": "Кийинки бурулуп чыгуучу жер оң жакта."
+      "ru": "Nimm die nächste Ausfahrt.",
+      "ky": "Кийинки бурулуштан жолдон чык."
     },
     "article": "die",
     "articleBasis": "editorial"
@@ -39358,15 +39541,18 @@
     "lvl": "A2",
     "emo": "",
     "id": "w-de-2810",
-    "ru": "Salon",
+    "ru": "Innenraum",
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Es ist warm in der Kabine.",
-      "ky": "Унаанын ичи жылуу."
+      "ru": "Der Innenraum des Autos ist sauber.",
+      "ky": "Унаанын ичи таза."
     },
     "article": "der",
-    "articleBasis": "editorial"
+    "articleBasis": "editorial",
+    "accepted": [
+      "Fahrzeuginnenraum"
+    ]
   },
   {
     "ky": "руль",
@@ -39447,8 +39633,8 @@
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Das Reserverad liegt im Kofferraum.",
-      "ky": "Запастагы дөңгөлөк багажда жатат."
+      "ru": "Wir brauchen einen Ersatzreifen.",
+      "ky": "Бизге кошумча дөңгөлөк керек."
     },
     "article": "der",
     "articleBasis": "editorial"
@@ -39740,7 +39926,12 @@
       "ky": "Термостат температураны кармап турат."
     },
     "article": "der",
-    "articleBasis": "editorial"
+    "articleBasis": "source-checked",
+    "articleSource": "https://www.duden.de/rechtschreibung/Thermostat",
+    "usageNote": "der Thermostat жана das Thermostat — температураны жөндөгүч.",
+    "accepted": [
+      "das Thermostat"
+    ]
   },
   {
     "ky": "басым релеси",
@@ -39845,21 +40036,26 @@
     "articleBasis": "editorial"
   },
   {
-    "ky": "коммутатор",
+    "ky": "тармактык коммутатор",
     "pos": "Зат атооч",
     "cat": "Техника жана инженерия",
     "lvl": "B1",
     "emo": "",
     "id": "w-de-2839",
-    "ru": "Schalter",
+    "ru": "Netzwerk-Switch",
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Ein Switch verbindet Geräte in einem Netzwerk.",
-      "ky": "Коммутатор тармактагы түзмөктөрдү бириктирет."
+      "ru": "Der Netzwerk-Switch verbindet die Computer.",
+      "ky": "Тармактык коммутатор компьютерлерди туташтырат."
     },
     "article": "der",
-    "articleBasis": "editorial"
+    "articleBasis": "editorial",
+    "accepted": [
+      "Switch",
+      "der Switch",
+      "Netzwerkswitch"
+    ]
   },
   {
     "ky": "роутер",
@@ -40066,7 +40262,7 @@
     "articleBasis": "editorial"
   },
   {
-    "ky": "коюлган мааниси",
+    "ky": "алдын ала коюлган маани",
     "pos": "Зат атооч",
     "cat": "Техника жана инженерия",
     "lvl": "B1",
@@ -40076,8 +40272,8 @@
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Die Temperatureinstellung beträgt zwanzig Grad.",
-      "ky": "Температуранын коюлган мааниси жыйырма градус."
+      "ru": "Der Sollwert beträgt 20 Grad.",
+      "ky": "Белгиленген маани 20 градус."
     },
     "article": "der",
     "articleBasis": "editorial"
@@ -40342,7 +40538,7 @@
     "articleBasis": "editorial"
   },
   {
-    "ky": "арыз",
+    "ky": "расмий арыз",
     "pos": "Зат атооч",
     "cat": "Билим жана университет",
     "lvl": "B1",
@@ -40352,44 +40548,48 @@
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Der Student hat einen Antrag eingereicht.",
+      "ru": "Der Student stellte einen Antrag.",
       "ky": "Студент арыз берди."
     },
     "article": "der",
     "articleBasis": "editorial"
   },
   {
-    "ky": "маалымкат",
+    "ky": "окугандыгы тууралуу маалымкат",
     "pos": "Зат атооч",
     "cat": "Билим жана университет",
     "lvl": "B1",
     "emo": "",
     "id": "w-de-2869",
-    "ru": "Zertifikat",
+    "ru": "Studienbescheinigung",
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Voraussetzung ist eine Bescheinigung der Hochschule.",
-      "ky": "Университеттен маалымкат керек."
+      "ru": "Die Universität stellte eine Studienbescheinigung aus.",
+      "ky": "Университет окугандыгы тууралуу маалымкат берди."
     },
-    "article": "das",
-    "articleBasis": "editorial"
+    "article": "die",
+    "articleBasis": "editorial",
+    "accepted": [
+      "Immatrikulationsbescheinigung",
+      "die Immatrikulationsbescheinigung"
+    ]
   },
   {
-    "ky": "күбөлүк",
+    "ky": "туулгандыгы тууралуу күбөлүк",
     "pos": "Зат атооч",
     "cat": "Билим жана университет",
     "lvl": "B1",
     "emo": "",
     "id": "w-de-2870",
-    "ru": "Zertifikat",
+    "ru": "Geburtsurkunde",
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Zeigen Sie Ihren Ausweis vor.",
-      "ky": "Күбөлүгүңүздү көрсөтүңүз."
+      "ru": "Zeig deine Geburtsurkunde.",
+      "ky": "Туулгандыгың тууралуу күбөлүгүңдү көрсөт."
     },
-    "article": "das",
+    "article": "die",
     "articleBasis": "editorial"
   },
   {
@@ -40461,7 +40661,7 @@
     "articleBasis": "editorial"
   },
   {
-    "ky": "аралык текшерүү",
+    "ky": "аралык сынак",
     "pos": "Зат атооч",
     "cat": "Билим жана университет",
     "lvl": "B1",
@@ -40471,11 +40671,14 @@
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Wir bereiten uns auf die Zwischenprüfung vor.",
-      "ky": "Биз аралык текшерүүгө даярданып жатабыз."
+      "ru": "Wir haben die Zwischenprüfung bestanden.",
+      "ky": "Биз аралык сынактан өттүк."
     },
     "article": "die",
-    "articleBasis": "editorial"
+    "articleBasis": "editorial",
+    "accepted": [
+      "Zwischenexamen"
+    ]
   },
   {
     "ky": "экзамен билети",
@@ -40505,8 +40708,8 @@
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Ich habe eine hohe Punktzahl erreicht.",
-      "ky": "Мен жогорку упай алдым."
+      "ru": "Ich bekam einen Punkt.",
+      "ky": "Мен бир упай алдым."
     },
     "article": "der",
     "articleBasis": "editorial"
@@ -40543,7 +40746,8 @@
       "ky": "Биринчи модуль аяктады."
     },
     "article": "das",
-    "articleBasis": "editorial"
+    "articleBasis": "source-checked",
+    "articleSource": "https://www.duden.de/rechtschreibung/Modul_Element"
   },
   {
     "ky": "окуу планы",
@@ -40586,32 +40790,36 @@
     "lvl": "B1",
     "emo": "",
     "id": "w-de-2882",
-    "ru": "Geschicklichkeit",
+    "ru": "Fertigkeit",
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Übung stärkt die Fähigkeit.",
-      "ky": "Практика көндүмдү бекемдейт."
+      "ru": "Diese Fertigkeit erfordert Übung.",
+      "ky": "Бул көндүмдү үйрөнүш үчүн машыгуу керек."
     },
     "article": "die",
     "articleBasis": "editorial"
   },
   {
-    "ky": "жасай билүү жөндөмү",
+    "ky": "колдун эптүүлүгү",
     "pos": "Зат атооч",
     "cat": "Билим жана университет",
     "lvl": "B1",
     "emo": "",
     "id": "w-de-2883",
-    "ru": "Geschicklichkeit",
+    "ru": "handwerkliche Geschick",
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Die Fähigkeit zu erklären ist wichtig.",
-      "ky": "Түшүндүрө билүү маанилүү."
+      "ru": "Die Arbeit erfordert handwerkliches Geschick.",
+      "ky": "Бул иш колдун эптүүлүгүн талап кылат."
     },
-    "article": "die",
-    "articleBasis": "editorial"
+    "article": "das",
+    "articleBasis": "editorial",
+    "accepted": [
+      "Geschicklichkeit",
+      "Fingerfertigkeit"
+    ]
   },
   {
     "ky": "термин",
@@ -40964,8 +41172,8 @@
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Die Partner einigten sich.",
-      "ky": "Өнөктөштөр макулдашууга жетишти."
+      "ru": "Wir unterschrieben eine Vereinbarung.",
+      "ky": "Биз макулдашууга кол койдук."
     },
     "article": "die",
     "articleBasis": "editorial"
@@ -41002,7 +41210,8 @@
       "ky": "Буйрутма берүүчү ишти текшерди."
     },
     "article": "der",
-    "articleBasis": "editorial"
+    "articleBasis": "source-checked",
+    "articleSource": "https://www.duden.de/rechtschreibung/Kunde_Kaeufer_Kerl"
   },
   {
     "ky": "подрядчы",
@@ -41138,7 +41347,8 @@
       "ky": "Товар кампага келди."
     },
     "article": "das",
-    "articleBasis": "editorial"
+    "articleBasis": "source-checked",
+    "articleSource": "https://www.duden.de/rechtschreibung/Lager"
   },
   {
     "ky": "мүлктү санап текшерүү",
@@ -41168,8 +41378,8 @@
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Überprüfen Sie den Rest der Ware.",
-      "ky": "Товардын калдыгын текшер."
+      "ru": "Behalte den Rest.",
+      "ky": "Калганын өзүңө ал."
     },
     "article": "der",
     "articleBasis": "editorial"
@@ -41225,8 +41435,8 @@
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Die Anhäufung von Geldern braucht Zeit.",
-      "ky": "Каражат топтоо убакытты талап кылат."
+      "ru": "Die Akkumulation von Kapital braucht Zeit.",
+      "ky": "Капитал топтоого убакыт керек."
     },
     "article": "die",
     "articleBasis": "editorial"
@@ -41276,8 +41486,8 @@
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Das Projekt erhielt Fördermittel.",
-      "ky": "Долбоор каржылоо алды."
+      "ru": "Die Finanzierung ist gesichert.",
+      "ky": "Каржылоо камсыздалды."
     },
     "article": "die",
     "articleBasis": "editorial"
@@ -41368,18 +41578,18 @@
     "articleBasis": "editorial"
   },
   {
-    "ky": "тейлөө",
+    "ky": "кардарларды тейлөө",
     "pos": "Зат атооч",
     "cat": "Жумуш жана бизнес",
     "lvl": "B1",
     "emo": "",
     "id": "w-de-2928",
-    "ru": "Dienst",
+    "ru": "Service",
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Die Kunden sind mit dem Service zufrieden.",
-      "ky": "Кардарлар тейлөөгө ыраазы."
+      "ru": "Der Service war gut.",
+      "ky": "Тейлөө жакшы болду."
     },
     "article": "der",
     "articleBasis": "editorial"
@@ -41429,8 +41639,8 @@
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Es herrschte Warenmangel.",
-      "ky": "Товар тартыштыгы пайда болду."
+      "ru": "Das Defizit wird kleiner.",
+      "ky": "Тартыштык азайып жатат."
     },
     "article": "das",
     "articleBasis": "editorial"
@@ -41458,15 +41668,18 @@
     "lvl": "A2",
     "emo": "",
     "id": "w-de-2933",
-    "ru": "Reservoir",
+    "ru": "Stausee",
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Im Frühjahr füllt sich der Stausee.",
-      "ky": "Суу сактагыч жазында толот."
+      "ru": "Der Stausee ist voll.",
+      "ky": "Суу сактагыч толду."
     },
-    "article": "das",
-    "articleBasis": "editorial"
+    "article": "der",
+    "articleBasis": "editorial",
+    "accepted": [
+      "Wasserreservoir"
+    ]
   },
   {
     "ky": "көлмө",
@@ -41500,7 +41713,8 @@
       "ky": "Толкун жээкке жетти."
     },
     "article": "die",
-    "articleBasis": "editorial"
+    "articleBasis": "source-checked",
+    "articleSource": "https://www.duden.de/rechtschreibung/Welle"
   },
   {
     "ky": "дарыянын агымы",
@@ -41524,18 +41738,18 @@
     "articleBasis": "editorial"
   },
   {
-    "ky": "суунун нугу",
+    "ky": "дарыянын нугу",
     "pos": "Зат атооч",
     "cat": "Жаратылыш жана аба ырайы",
     "lvl": "A2",
     "emo": "",
     "id": "w-de-2937",
-    "ru": "Bett",
+    "ru": "Flussbett",
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Der Fluss änderte seinen Lauf.",
-      "ky": "Дарыя нугун өзгөрттү."
+      "ru": "Das Flussbett ist trocken.",
+      "ky": "Дарыянын нугу кургак."
     },
     "article": "das",
     "articleBasis": "editorial"
@@ -41551,8 +41765,8 @@
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Der Nebenfluss mündet in den Fluss.",
-      "ky": "Куйма дарыяга куят."
+      "ru": "Dieser Nebenfluss ist flach.",
+      "ky": "Бул куйма дарыя тайыз."
     },
     "article": "der",
     "articleBasis": "editorial"
@@ -41581,14 +41795,19 @@
     "lvl": "A2",
     "emo": "",
     "id": "w-de-2940",
-    "ru": "Mund",
+    "ru": "Flussmündung",
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Wir näherten uns der Flussmündung.",
-      "ky": "Биз дарыянын куйган жерине жакындадык."
+      "ru": "Wir erreichten die Flussmündung.",
+      "ky": "Биз дарыянын куйган жерине жеттик."
     },
-    "article": "der"
+    "article": "die",
+    "articleBasis": "editorial",
+    "accepted": [
+      "Mündung",
+      "die Mündung"
+    ]
   },
   {
     "ky": "тайыз жер",
@@ -41830,7 +42049,8 @@
       "ky": "Чоподон идиш жасашат."
     },
     "article": "der",
-    "articleBasis": "editorial"
+    "articleBasis": "source-checked",
+    "articleSource": "https://www.duden.de/rechtschreibung/Ton_Sediment"
   },
   {
     "ky": "шүүдүрүм",
@@ -41847,7 +42067,8 @@
       "ky": "Эртең менен чөптө шүүдүрүм бар."
     },
     "article": "der",
-    "articleBasis": "editorial"
+    "articleBasis": "source-checked",
+    "articleSource": "https://www.duden.de/rechtschreibung/Tau_Wasser"
   },
   {
     "ky": "кыроо",
@@ -41856,15 +42077,18 @@
     "lvl": "A2",
     "emo": "",
     "id": "w-de-2956",
-    "ru": "Frost",
+    "ru": "Reif",
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Die Zweige waren mit Reif bedeckt.",
+      "ru": "Reif bedeckte die Zweige.",
       "ky": "Бутактарды кыроо басты."
     },
     "article": "der",
-    "articleBasis": "editorial"
+    "articleBasis": "editorial",
+    "accepted": [
+      "Raureif"
+    ]
   },
   {
     "ky": "тайгак муз",
@@ -41894,8 +42118,8 @@
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "In der Nacht begann ein Schneesturm.",
-      "ky": "Түнкүсүн кар бороону башталды."
+      "ru": "Der Schneesturm dauerte die ganze Nacht.",
+      "ky": "Кар бороону түнү бою созулду."
     },
     "article": "der",
     "articleBasis": "editorial"
@@ -41911,8 +42135,8 @@
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Am Abend gab es einen Regenguss.",
-      "ky": "Кечинде нөшөр жаады."
+      "ru": "Wir gerieten in einen Regenguss.",
+      "ky": "Биз нөшөргө туш болдук."
     },
     "article": "der",
     "articleBasis": "editorial"
@@ -41945,8 +42169,8 @@
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Das Hochwasser erhöhte den Pegel des Flusses.",
-      "ky": "Ташкын дарыянын деңгээлин көтөрдү."
+      "ru": "Die Überschwemmung beschädigte die Brücke.",
+      "ky": "Суу ташкыны көпүрөгө зыян келтирди."
     },
     "article": "die",
     "articleBasis": "editorial"
@@ -42313,8 +42537,8 @@
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Der Spaziergang brachte mir Seelenfrieden.",
-      "ky": "Сейилдөө жан дүйнөгө тынчтык алып келди."
+      "ru": "Endlich fand ich meinen Seelenfrieden.",
+      "ky": "Акыры көңүлүм тынч алды."
     },
     "article": "der",
     "articleBasis": "editorial"
@@ -42347,8 +42571,8 @@
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Wir freuten uns auf die Reise.",
-      "ky": "Биз сапарды чыдамсыздык менен күттүк."
+      "ru": "Die Vorfreude auf die Reise hielt uns wach.",
+      "ky": "Сапарды чыдамсыздык менен күтүп, уктай албай жаттык."
     },
     "article": "die",
     "articleBasis": "editorial"
@@ -42381,27 +42605,27 @@
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Er empfand Reue.",
-      "ky": "Ал кылганына өкүнүп калды."
+      "ru": "Er zeigte aufrichtige Reue.",
+      "ky": "Ал күнөөсү үчүн чын жүрөктөн өкүндү."
     },
     "article": "die",
     "articleBasis": "editorial"
   },
   {
-    "ky": "көңүл чөгүү",
+    "ky": "көңүл калуу",
     "pos": "Зат атооч",
     "cat": "Эмоциялар жана сезимдер",
     "lvl": "B1",
     "emo": "",
     "id": "w-de-2988",
-    "ru": "Verdruss",
+    "ru": "Enttäuschung",
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Die Nachricht war enttäuschend.",
-      "ky": "Кабар көңүлдү чөктүрдү."
+      "ru": "Er konnte seine Enttäuschung nicht verbergen.",
+      "ky": "Ал көңүлү калганын жашыра алган жок."
     },
-    "article": "der",
+    "article": "die",
     "articleBasis": "editorial"
   },
   {
@@ -42503,7 +42727,7 @@
     "articleBasis": "editorial"
   },
   {
-    "ky": "жагымсыз окуя",
+    "ky": "түйшүк, көйгөй",
     "pos": "Зат атооч",
     "cat": "Эмоциялар жана сезимдер",
     "lvl": "B1",
@@ -42513,8 +42737,8 @@
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Es ist ein Problem aufgetreten.",
-      "ky": "Жагымсыз окуя болду."
+      "ru": "Wir hatten Ärger bei der Arbeit.",
+      "ky": "Жумушта көйгөй жаралды."
     },
     "article": "der",
     "articleBasis": "editorial"
@@ -42562,8 +42786,8 @@
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Er braucht aufmunternde Worte.",
-      "ky": "Ага дем берүүчү сөздөр керек."
+      "ru": "Danke für die Ermutigung.",
+      "ky": "Мага дем бергениңе рахмат."
     },
     "article": "die",
     "articleBasis": "editorial"
@@ -45737,7 +45961,10 @@
     "topicOriginal": "Тамак-аш жана соода · Тамак-аш жана соода",
     "wordBatch": "13.7.0",
     "ruSource": "пахлава",
-    "article": "das"
+    "article": "das",
+    "accepted": [
+      "die Baklava"
+    ]
   },
   {
     "id": "w-de-v137-019",

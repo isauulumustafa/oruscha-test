@@ -222,7 +222,7 @@ body.quiz-screen .release-card,body.quiz-screen .expanded-home,body.quiz-screen 
 
 @media(max-width:500px){html[data-course] .primary-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}.primary-tabs .tab{font-size:12px;padding:8px 3px;min-height:44px;line-height:1.2;white-space:normal;overflow-wrap:anywhere}}
 
-/* 13.7.1. Keep the daily list and navigation within reach on small screens. */
+/* 13.7.2. Keep the daily list and navigation within reach on small screens. */
 .news{margin:8px 0;font-size:14px}
 .news summary,.dict-reference-controls summary{cursor:pointer;font-weight:650;min-height:44px;padding:10px 0}
 body.quiz-screen .news,body[data-page]:not([data-page="daily"]) .news{display:none}
@@ -262,3 +262,13 @@ body.quiz-screen .news,body[data-page]:not([data-page="daily"]) .news{display:no
 }
 @media(max-width:375px){#rankMini{display:none}.st .s span{font-size:10.5px}}
 @media(max-width:345px){html[data-course] .primary-tabs,.st{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+#extWord,.reference-row,.reference-row>*{min-width:0;overflow-wrap:anywhere}
+#extWord,.word-detail-link,.ans,.daily-table td strong{line-height:1.42}
+@media(max-width:620px){
+ .ext-card button,#extended .btn,#extended select,#extended input,#dict input:not([type=checkbox]),#dict select{min-height:44px}
+ #extWord{font-size:clamp(21px,6vw,28px)}
+ .reference-row .word-detail-link,#repeatRow label{display:flex;align-items:center;min-height:44px;gap:8px}
+ #repeatRow input{width:20px;height:20px;flex-shrink:0}
+ #blitzBox input,#quizBox input,#dict input:not([type=checkbox]),#extended input{font-size:16px}
+}
