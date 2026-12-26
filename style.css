@@ -445,3 +445,10 @@ html[data-course="ru"] .primary-tabs{grid-template-columns:repeat(5,minmax(0,1fr
 #an input,#bArea input{width:100%;box-sizing:border-box;min-height:48px}
 .word-dialog{overscroll-behavior:contain}
 @media(max-width:620px){.hint-row{flex-wrap:wrap}#fb button{min-height:46px;margin:6px 4px 0 0}.word-dialog .section-head{align-items:start}.word-dialog h2{min-width:0;overflow-wrap:anywhere}}
+
+/* Review and lesson navigation */
+#reviewTitle{scroll-margin-top:6rem;overflow-wrap:anywhere}
+#reviewNotice{line-height:1.5;padding-block:8px}
+#reviewDetail [hidden]{display:none!important}
+#reviewGroups .review-tile:focus-visible,#reviewTitle:focus-visible,.word-dialog button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+#reviewGroups .review-tile{min-height:48px;overflow-wrap:anywhere}
