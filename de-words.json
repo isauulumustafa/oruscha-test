@@ -4032,16 +4032,28 @@
     "example": null
   },
   {
-    "ky": "жанында",
+    "ky": "жанында, жакын жерде",
     "pos": "Жандооч",
     "cat": "Байланыш жана жалпы сөздөр",
     "lvl": "A2",
     "emo": "",
     "id": "w-de-308",
-    "ru": "ungefähr",
+    "ru": "in der Nähe von",
     "stress": "",
     "gender": "",
-    "example": null
+    "example": {
+      "ru": "Ich wohne in der Nähe vom Bahnhof.",
+      "ky": "Мен бекеттин жанында жашайм."
+    },
+    "qualityBatch": "13.7.15",
+    "accepted": [
+      "nahe",
+      "bei"
+    ],
+    "unscored": true,
+    "reviewContext": true,
+    "reviewNote": "жанында, жакын жерде",
+    "usageNote": " Мааниси же формасы оңдолду: мурунку окуу прогресси сакталып, азыр упайсыз кайра каралат."
   },
   {
     "ky": "болуу",
@@ -4260,16 +4272,27 @@
     "example": null
   },
   {
-    "ky": "өтүнүү",
+    "ky": "бир нерсени өтүнүү",
     "pos": "Этиш",
     "cat": "Жалпы аракеттер",
     "lvl": "A2",
     "emo": "",
     "id": "w-de-327",
-    "ru": "fragen",
+    "ru": "um etwas bitten",
     "stress": "",
     "gender": "",
-    "example": null
+    "example": {
+      "ru": "Ich bitte um Hilfe.",
+      "ky": "Жардам сурайм."
+    },
+    "qualityBatch": "13.7.15",
+    "accepted": [
+      "bitten"
+    ],
+    "unscored": true,
+    "reviewContext": true,
+    "reviewNote": "бир нерсени өтүнүү",
+    "usageNote": " Мааниси же формасы оңдолду: мурунку окуу прогресси сакталып, азыр упайсыз кайра каралат."
   },
   {
     "ky": "жардам берүү",
@@ -5684,16 +5707,27 @@
     "example": null
   },
   {
-    "ky": "жагуу",
+    "ky": "жакшы көрүү, жактыруу",
     "pos": "Этиш",
     "cat": "Эмоциялар жана сезимдер",
     "lvl": "A2",
     "emo": "",
     "id": "w-de-431",
-    "ru": "wie",
+    "ru": "mögen",
     "stress": "",
     "gender": "",
-    "example": null
+    "example": {
+      "ru": "Ich mag Tee.",
+      "ky": "Чайды жакшы көрөм."
+    },
+    "qualityBatch": "13.7.15",
+    "accepted": [
+      "gern haben"
+    ],
+    "unscored": true,
+    "reviewContext": true,
+    "reviewNote": "жакшы көрүү, жактыруу",
+    "usageNote": " Мааниси же формасы оңдолду: мурунку окуу прогресси сакталып, азыр упайсыз кайра каралат."
   },
   {
     "ky": "бирөөнү сагынуу",
@@ -7680,16 +7714,24 @@
     "example": null
   },
   {
-    "ky": "кайтуу",
+    "ky": "кайра келүү",
     "pos": "Этиш",
     "cat": "Жалпы аракеттер",
     "lvl": "A2",
     "emo": "",
     "id": "w-de-577",
-    "ru": "komm zurück",
+    "ru": "zurückkommen",
     "stress": "",
     "gender": "",
-    "example": null
+    "example": {
+      "ru": "Ich komme bald zurück.",
+      "ky": "Жакында кайра келем."
+    },
+    "qualityBatch": "13.7.15",
+    "unscored": true,
+    "reviewContext": true,
+    "reviewNote": "кайра келүү",
+    "usageNote": " Мааниси же формасы оңдолду: мурунку окуу прогресси сакталып, азыр упайсыз кайра каралат."
   },
   {
     "ky": "кетүү",
@@ -7716,16 +7758,27 @@
     "example": null
   },
   {
-    "ky": "жөнөө",
+    "ky": "жолго чыгуу",
     "pos": "Этиш",
     "cat": "Жалпы аракеттер",
     "lvl": "A1",
     "emo": "",
     "id": "w-de-580",
-    "ru": "geh",
+    "ru": "aufbrechen",
     "stress": "",
     "gender": "",
-    "example": null
+    "example": {
+      "ru": "Wir brechen im Morgengrauen auf.",
+      "ky": "Таң атканда жолго чыгабыз."
+    },
+    "qualityBatch": "13.7.15",
+    "accepted": [
+      "losgehen"
+    ],
+    "unscored": true,
+    "reviewContext": true,
+    "reviewNote": "жолго чыгуу",
+    "usageNote": " Мааниси же формасы оңдолду: мурунку окуу прогресси сакталып, азыр упайсыз кайра каралат."
   },
   {
     "ky": "жолугуу",
@@ -7800,28 +7853,50 @@
     "example": null
   },
   {
-    "ky": "коюу",
+    "ky": "жаткырып коюу",
     "pos": "Этиш",
     "cat": "Жалпы аракеттер",
     "lvl": "A2",
     "emo": "",
     "id": "w-de-587",
-    "ru": "setzen",
+    "ru": "hinlegen",
     "stress": "",
     "gender": "",
-    "example": null
+    "example": {
+      "ru": "Leg das Buch hier hin.",
+      "ky": "Китепти бул жерге жаткырып кой."
+    },
+    "qualityBatch": "13.7.15",
+    "accepted": [
+      "legen"
+    ],
+    "unscored": true,
+    "reviewContext": true,
+    "reviewNote": "жаткырып коюу",
+    "usageNote": " Мааниси же формасы оңдолду: мурунку окуу прогресси сакталып, азыр упайсыз кайра каралат."
   },
   {
-    "ky": "тургузуу",
+    "ky": "тигинен тургузуп коюу",
     "pos": "Этиш",
     "cat": "Жалпы аракеттер",
     "lvl": "A2",
     "emo": "",
     "id": "w-de-588",
-    "ru": "setzen",
+    "ru": "aufstellen",
     "stress": "",
     "gender": "",
-    "example": null
+    "example": {
+      "ru": "Stell die Flasche auf.",
+      "ky": "Бөтөлкөнү тигинен тургузуп кой."
+    },
+    "qualityBatch": "13.7.15",
+    "accepted": [
+      "hinstellen"
+    ],
+    "unscored": true,
+    "reviewContext": true,
+    "reviewNote": "тигинен тургузуп коюу",
+    "usageNote": " Мааниси же формасы оңдолду: мурунку окуу прогресси сакталып, азыр упайсыз кайра каралат."
   },
   {
     "ky": "алуу",
@@ -8872,16 +8947,27 @@
     "example": null
   },
   {
-    "ky": "үстүндө",
+    "ky": "үстү жагында",
     "pos": "Жандооч",
     "cat": "Байланыш жана жалпы сөздөр",
     "lvl": "B1",
     "emo": "",
     "id": "w-de-675",
-    "ru": "vorbei",
+    "ru": "über",
     "stress": "",
     "gender": "",
-    "example": null
+    "example": {
+      "ru": "Über dem Tisch hängt eine Lampe.",
+      "ky": "Столдун үстүндө чырак илинип турат."
+    },
+    "qualityBatch": "13.7.15",
+    "accepted": [
+      "oberhalb"
+    ],
+    "unscored": true,
+    "reviewContext": true,
+    "reviewNote": "үстү жагында",
+    "usageNote": " Мааниси же формасы оңдолду: мурунку окуу прогресси сакталып, азыр упайсыз кайра каралат."
   },
   {
     "ky": "төмөн жагында",
@@ -9360,7 +9446,7 @@
     "articleBasis": "editorial"
   },
   {
-    "ky": "чоң киши",
+    "ky": "бойго жеткен адам (эркек)",
     "pos": "Зат атооч",
     "cat": "Адамдар жана мамилелер",
     "lvl": "B1",
@@ -9371,7 +9457,13 @@
     "gender": "",
     "example": null,
     "article": "der",
-    "articleBasis": "editorial"
+    "articleBasis": "editorial",
+    "requireCorrectForm": true,
+    "accepted": [
+      "Erwachsener",
+      "ein Erwachsener"
+    ],
+    "usageNote": "Артикль менен «der Erwachsene», артиклсиз «Erwachsener» деп жазылат. Аял: die Erwachsene, eine Erwachsene. Бул карточка эркек формасын үйрөтөт."
   },
   {
     "ky": "ата",
@@ -11616,7 +11708,13 @@
     "gender": "",
     "example": null,
     "article": "der",
-    "articleBasis": "editorial"
+    "articleBasis": "editorial",
+    "requireCorrectForm": true,
+    "accepted": [
+      "freier Tag",
+      "ein freier Tag"
+    ],
+    "usageNote": "Артикль менен «der freie Tag», артиклсиз «freier Tag» деп жазылат."
   },
   {
     "ky": "окуя",
@@ -12492,7 +12590,8 @@
     "article": "der",
     "articleBasis": "editorial",
     "accepted": [
-      "elektrischer Widerstand"
+      "elektrischer Widerstand",
+      "ein elektrischer Widerstand"
     ],
     "requireCorrectForm": true,
     "usageNote": "Белгилүү артикль менен der elektrische Widerstand; артиклсиз elektrischer Widerstand."
@@ -12927,31 +13026,49 @@
     }
   },
   {
-    "ky": "тазалоо",
+    "ky": "жууп же сүртүп тазалоо",
     "pos": "Этиш",
     "cat": "Жалпы аракеттер",
     "lvl": "B1",
     "emo": "",
     "id": "w-de-971",
-    "ru": "sauber",
+    "ru": "putzen",
     "stress": "",
     "gender": "",
-    "example": null,
+    "example": {
+      "ru": "Ich putze die Fenster.",
+      "ky": "Терезелерди тазалайм."
+    },
+    "qualityBatch": "13.7.15",
+    "accepted": [
+      "reinigen",
+      "sauber machen",
+      "saubermachen"
+    ],
     "unscored": true,
-    "reviewNote": "sauber — таза; тазалоо — putzen. Баштапкы маани такталууда.",
-    "qualityBatch": "duplicate-audit-2026-12-26"
+    "reviewContext": true,
+    "reviewNote": "жууп же сүртүп тазалоо",
+    "usageNote": " Мааниси же формасы оңдолду: мурунку окуу прогресси сакталып, азыр упайсыз кайра каралат."
   },
   {
-    "ky": "ойгонуу",
+    "ky": "уйкудан ойгонуу",
     "pos": "Этиш",
     "cat": "Жалпы аракеттер",
     "lvl": "B1",
     "emo": "",
     "id": "w-de-972",
-    "ru": "wach auf",
+    "ru": "aufwachen",
     "stress": "",
     "gender": "",
-    "example": null
+    "example": {
+      "ru": "Ich wache früh auf.",
+      "ky": "Мен эрте ойгоном."
+    },
+    "qualityBatch": "13.7.15",
+    "unscored": true,
+    "reviewContext": true,
+    "reviewNote": "уйкудан ойгонуу",
+    "usageNote": " Мааниси же формасы оңдолду: мурунку окуу прогресси сакталып, азыр упайсыз кайра каралат."
   },
   {
     "ky": "сууга түшүү",
@@ -13026,16 +13143,27 @@
     "example": null
   },
   {
-    "ky": "оңдоо",
+    "ky": "катаны оңдоо",
     "pos": "Этиш",
     "cat": "Жалпы аракеттер",
     "lvl": "A2",
     "emo": "",
     "id": "w-de-979",
-    "ru": "richtig",
+    "ru": "korrigieren",
     "stress": "",
     "gender": "",
-    "example": null
+    "example": {
+      "ru": "Bitte korrigiere den Fehler.",
+      "ky": "Катаны оңдоп койчу."
+    },
+    "qualityBatch": "13.7.15",
+    "accepted": [
+      "berichtigen"
+    ],
+    "unscored": true,
+    "reviewContext": true,
+    "reviewNote": "катаны оңдоо",
+    "usageNote": " Мааниси же формасы оңдолду: мурунку окуу прогресси сакталып, азыр упайсыз кайра каралат."
   },
   {
     "ky": "кайталоо",
@@ -13748,16 +13876,27 @@
     "example": null
   },
   {
-    "ky": "кадимки",
+    "ky": "кадимки, жөнөкөй",
     "pos": "Сын атооч",
     "cat": "Сапат жана абал",
     "lvl": "B1",
     "emo": "",
     "id": "w-de-1038",
-    "ru": "regelmäßig",
+    "ru": "gewöhnlich",
     "stress": "",
     "gender": "",
-    "example": null
+    "example": {
+      "ru": "Es war ein gewöhnlicher Tag.",
+      "ky": "Кадимки эле күн болчу."
+    },
+    "qualityBatch": "13.7.15",
+    "accepted": [
+      "normal"
+    ],
+    "unscored": true,
+    "reviewContext": true,
+    "reviewNote": "кадимки, жөнөкөй",
+    "usageNote": " Мааниси же формасы оңдолду: мурунку окуу прогресси сакталып, азыр упайсыз кайра каралат."
   },
   {
     "ky": "таң калыштуу",
@@ -14395,16 +14534,24 @@
     "example": null
   },
   {
-    "ky": "чакыруу",
+    "ky": "конокко чакыруу",
     "pos": "Этиш",
     "cat": "Жалпы аракеттер",
     "lvl": "A2",
     "emo": "",
     "id": "w-de-1091",
-    "ru": "anrufen",
+    "ru": "einladen",
     "stress": "",
     "gender": "",
-    "example": null
+    "example": {
+      "ru": "Wir laden unsere Freunde zum Abendessen ein.",
+      "ky": "Досторубузду кечки тамакка чакырабыз."
+    },
+    "qualityBatch": "13.7.15",
+    "unscored": true,
+    "reviewContext": true,
+    "reviewNote": "конокко чакыруу",
+    "usageNote": " Мааниси же формасы оңдолду: мурунку окуу прогресси сакталып, азыр упайсыз кайра каралат."
   },
   {
     "ky": "аталуу",
@@ -14626,16 +14773,24 @@
     "example": null
   },
   {
-    "ky": "алып баруу (унаа менен)",
+    "ky": "унаа менен ташуу",
     "pos": "Этиш",
     "cat": "Жалпы аракеттер",
     "lvl": "A2",
     "emo": "",
     "id": "w-de-1110",
-    "ru": "tragen",
+    "ru": "transportieren",
     "stress": "",
     "gender": "",
-    "example": null
+    "example": {
+      "ru": "Wir transportieren die Teile mit dem Lkw.",
+      "ky": "Тетиктерди жүк ташуучу унаа менен ташыйбыз."
+    },
+    "qualityBatch": "13.7.15",
+    "unscored": true,
+    "reviewContext": true,
+    "reviewNote": "унаа менен ташуу",
+    "usageNote": " Мааниси же формасы оңдолду: мурунку окуу прогресси сакталып, азыр упайсыз кайра каралат."
   },
   {
     "ky": "жетектөө",
@@ -14698,16 +14853,24 @@
     "example": null
   },
   {
-    "ky": "кирип кетүү",
+    "ky": "ичкери кирүү",
     "pos": "Этиш",
     "cat": "Жалпы аракеттер",
     "lvl": "A2",
     "emo": "",
     "id": "w-de-1116",
-    "ru": "komm rein",
+    "ru": "hereinkommen",
     "stress": "",
     "gender": "",
-    "example": null
+    "example": {
+      "ru": "Bitte kommen Sie herein.",
+      "ky": "Ичкери кириңиз."
+    },
+    "qualityBatch": "13.7.15",
+    "unscored": true,
+    "reviewContext": true,
+    "reviewNote": "ичкери кирүү",
+    "usageNote": " Мааниси же формасы оңдолду: мурунку окуу прогресси сакталып, азыр упайсыз кайра каралат."
   },
   {
     "ky": "жайгашуу",
@@ -15028,10 +15191,18 @@
     "lvl": "A1",
     "emo": "",
     "id": "w-de-1143",
-    "ru": "geben",
+    "ru": "schenken",
     "stress": "",
     "gender": "",
-    "example": null
+    "example": {
+      "ru": "Ich schenkte ihm ein Buch.",
+      "ky": "Ага китеп белек кылдым."
+    },
+    "qualityBatch": "13.7.15",
+    "unscored": true,
+    "reviewContext": true,
+    "reviewNote": "белек кылуу",
+    "usageNote": " Мааниси же формасы оңдолду: мурунку окуу прогресси сакталып, азыр упайсыз кайра каралат."
   },
   {
     "ky": "окуу",
@@ -15397,16 +15568,24 @@
     "example": null
   },
   {
-    "ky": "айлануу",
+    "ky": "өз огунда айлануу",
     "pos": "Этиш",
     "cat": "Жалпы аракеттер",
     "lvl": "B1",
     "emo": "",
     "id": "w-de-1174",
-    "ru": "drehen",
+    "ru": "sich drehen",
     "stress": "",
     "gender": "",
-    "example": null
+    "example": {
+      "ru": "Die Räder drehen sich langsam.",
+      "ky": "Дөңгөлөктөр жай айланат."
+    },
+    "qualityBatch": "13.7.15",
+    "unscored": true,
+    "reviewContext": true,
+    "reviewNote": "өз огунда айлануу",
+    "usageNote": " Мааниси же формасы оңдолду: мурунку окуу прогресси сакталып, азыр упайсыз кайра каралат."
   },
   {
     "ky": "ысытуу",
@@ -15427,13 +15606,21 @@
     "lvl": "B1",
     "emo": "",
     "id": "w-de-1176",
-    "ru": "cool",
+    "ru": "kühlen",
     "stress": "",
     "gender": "",
-    "example": null,
+    "example": {
+      "ru": "Wir kühlen den Motor mit Luft.",
+      "ky": "Кыймылдаткычты аба менен муздатабыз."
+    },
+    "qualityBatch": "13.7.15",
+    "accepted": [
+      "abkühlen"
+    ],
     "unscored": true,
-    "reviewNote": "cool — сонун (оозеки) же токтоо; муздатуу — kühlen. Баштапкы маани такталууда.",
-    "qualityBatch": "duplicate-audit-2026-12-26"
+    "reviewContext": true,
+    "reviewNote": "муздатуу",
+    "usageNote": " Мааниси же формасы оңдолду: мурунку окуу прогресси сакталып, азыр упайсыз кайра каралат."
   },
   {
     "ky": "жүктөө",
@@ -15607,13 +15794,21 @@
     "lvl": "B1",
     "emo": "",
     "id": "w-de-1190",
-    "ru": "warm",
+    "ru": "wärmen",
     "stress": "",
     "gender": "",
-    "example": null,
+    "example": {
+      "ru": "Handschuhe wärmen meine Hände.",
+      "ky": "Кол кап колумду жылытат."
+    },
+    "qualityBatch": "13.7.15",
+    "accepted": [
+      "erwärmen"
+    ],
     "unscored": true,
-    "reviewNote": "warm — жылуу; жылытуу — wärmen. Баштапкы маани такталууда.",
-    "qualityBatch": "duplicate-audit-2026-12-26"
+    "reviewContext": true,
+    "reviewNote": "жылытуу",
+    "usageNote": " Мааниси же формасы оңдолду: мурунку окуу прогресси сакталып, азыр упайсыз кайра каралат."
   },
   {
     "ky": "согуу (шамал)",
@@ -15664,16 +15859,27 @@
     "example": null
   },
   {
-    "ky": "тоңуу",
+    "ky": "суюктуктун тоңушу",
     "pos": "Этиш",
     "cat": "Жалпы аракеттер",
     "lvl": "B1",
     "emo": "",
     "id": "w-de-1195",
-    "ru": "einfrieren",
+    "ru": "gefrieren",
     "stress": "",
     "gender": "",
-    "example": null
+    "example": {
+      "ru": "Das Wasser gefriert.",
+      "ky": "Суу тоңот."
+    },
+    "qualityBatch": "13.7.15",
+    "accepted": [
+      "einfrieren"
+    ],
+    "unscored": true,
+    "reviewContext": true,
+    "reviewNote": "суюктуктун тоңушу",
+    "usageNote": " Мааниси же формасы оңдолду: мурунку окуу прогресси сакталып, азыр упайсыз кайра каралат."
   },
   {
     "ky": "эрүү",
@@ -16027,16 +16233,24 @@
     "example": null
   },
   {
-    "ky": "сыйлоо",
+    "ky": "бирөөгө өз эсебинен сый көрсөтүү",
     "pos": "Этиш",
     "cat": "Жалпы аракеттер",
     "lvl": "A2",
     "emo": "",
     "id": "w-de-1225",
-    "ru": "behandeln",
+    "ru": "einladen",
     "stress": "",
     "gender": "",
-    "example": null
+    "example": {
+      "ru": "Ich lade dich zum Mittagessen ein.",
+      "ky": "Сени түшкү тамакка мен сыйлайын."
+    },
+    "qualityBatch": "13.7.15",
+    "unscored": true,
+    "reviewContext": true,
+    "reviewNote": "бирөөгө өз эсебинен сый көрсөтүү",
+    "usageNote": " Мааниси же формасы оңдолду: мурунку окуу прогресси сакталып, азыр упайсыз кайра каралат."
   },
   {
     "ky": "тамактандыруу",
@@ -16839,7 +17053,13 @@
     "gender": "",
     "example": null,
     "article": "der",
-    "articleBasis": "editorial"
+    "articleBasis": "editorial",
+    "requireCorrectForm": true,
+    "accepted": [
+      "alter Mann",
+      "ein alter Mann"
+    ],
+    "usageNote": "Артикль менен «der alte Mann», артиклсиз «alter Mann» деп жазылат."
   },
   {
     "ky": "башчы",
@@ -17184,10 +17404,18 @@
     "lvl": "A2",
     "emo": "",
     "id": "w-de-1309",
-    "ru": "ungefähr",
+    "ru": "über",
     "stress": "",
     "gender": "",
-    "example": null
+    "example": {
+      "ru": "Wir sprechen über die Arbeit.",
+      "ky": "Жумуш жөнүндө сүйлөшүп жатабыз."
+    },
+    "qualityBatch": "13.7.15",
+    "unscored": true,
+    "reviewContext": true,
+    "reviewNote": "жөнүндө",
+    "usageNote": " Мааниси же формасы оңдолду: мурунку окуу прогресси сакталып, азыр упайсыз кайра каралат."
   },
   {
     "ky": "жанында",
@@ -17278,15 +17506,23 @@
   },
   {
     "ky": "ордуна",
-    "pos": "Байламта",
+    "pos": "Жандооч",
     "cat": "Байланыш жана жалпы сөздөр",
     "lvl": "A2",
     "emo": "",
     "id": "w-de-1317",
-    "ru": "aber",
+    "ru": "statt",
     "stress": "",
     "gender": "",
-    "example": null
+    "example": {
+      "ru": "Er wählte Tee statt Kaffee.",
+      "ky": "Ал кофенин ордуна чай тандады."
+    },
+    "qualityBatch": "13.7.15",
+    "unscored": true,
+    "reviewContext": true,
+    "reviewNote": "ордуна",
+    "usageNote": " Мааниси же формасы оңдолду: мурунку окуу прогресси сакталып, азыр упайсыз кайра каралат."
   },
   {
     "ky": "…үчүн",
@@ -17881,7 +18117,8 @@
     "article": "der",
     "articleBasis": "editorial",
     "accepted": [
-      "integrierter Schaltkreis"
+      "integrierter Schaltkreis",
+      "ein integrierter Schaltkreis"
     ],
     "requireCorrectForm": true,
     "usageNote": "Белгилүү артикль менен der integrierte Schaltkreis; артиклсиз integrierter Schaltkreis."
@@ -19095,28 +19332,44 @@
     "articleBasis": "editorial"
   },
   {
-    "ky": "мокок (буюм жөнүндө), акылсыз (адам жөнүндө)",
+    "ky": "мокок, өтпөгөн",
     "pos": "Сын атооч",
     "cat": "Сапат жана абал",
     "lvl": "A2",
     "emo": "",
     "id": "w-de-1448",
-    "ru": "dumm",
+    "ru": "stumpf",
     "stress": "",
     "gender": "",
-    "example": null
+    "example": {
+      "ru": "Das Messer ist stumpf.",
+      "ky": "Бычак мокок."
+    },
+    "qualityBatch": "13.7.15",
+    "unscored": true,
+    "reviewContext": true,
+    "reviewNote": "мокок, өтпөгөн",
+    "usageNote": " Мааниси же формасы оңдолду: мурунку окуу прогресси сакталып, азыр упайсыз кайра каралат."
   },
   {
-    "ky": "майда, кичине, тайыз (суу жөнүндө)",
+    "ky": "тайыз",
     "pos": "Сын атооч",
     "cat": "Сапат жана абал",
     "lvl": "B1",
     "emo": "",
     "id": "w-de-1449",
-    "ru": "klein",
+    "ru": "flach",
     "stress": "",
     "gender": "",
-    "example": null
+    "example": {
+      "ru": "Hier ist der See flach.",
+      "ky": "Бул жерде көл тайыз."
+    },
+    "qualityBatch": "13.7.15",
+    "unscored": true,
+    "reviewContext": true,
+    "reviewNote": "тайыз",
+    "usageNote": " Мааниси же формасы оңдолду: мурунку окуу прогресси сакталып, азыр упайсыз кайра каралат."
   },
   {
     "ky": "бекем",
@@ -19775,10 +20028,18 @@
     "lvl": "A2",
     "emo": "",
     "id": "w-de-1498",
-    "ru": "ändern",
+    "ru": "sich ändern",
     "stress": "",
     "gender": "",
-    "example": null
+    "example": {
+      "ru": "Pläne können sich ändern.",
+      "ky": "Пландар өзгөрүшү мүмкүн."
+    },
+    "qualityBatch": "13.7.15",
+    "unscored": true,
+    "reviewContext": true,
+    "reviewNote": "өзгөрүү",
+    "usageNote": " Мааниси же формасы оңдолду: мурунку окуу прогресси сакталып, азыр упайсыз кайра каралат."
   },
   {
     "ky": "текшерилүү",
@@ -20065,10 +20326,18 @@
     "lvl": "B1",
     "emo": "",
     "id": "w-de-1522",
-    "ru": "entwickeln",
+    "ru": "sich entwickeln",
     "stress": "",
     "gender": "",
-    "example": null
+    "example": {
+      "ru": "Die Stadt entwickelt sich schnell.",
+      "ky": "Шаар тез өнүгүп жатат."
+    },
+    "qualityBatch": "13.7.15",
+    "unscored": true,
+    "reviewContext": true,
+    "reviewNote": "өнүгүү",
+    "usageNote": " Мааниси же формасы оңдолду: мурунку окуу прогресси сакталып, азыр упайсыз кайра каралат."
   },
   {
     "ky": "жакшыруу",
@@ -20077,10 +20346,18 @@
     "lvl": "B1",
     "emo": "",
     "id": "w-de-1523",
-    "ru": "verbessern",
+    "ru": "sich verbessern",
     "stress": "",
     "gender": "",
-    "example": null
+    "example": {
+      "ru": "Meine Aussprache verbessert sich.",
+      "ky": "Айтылышым жакшырып жатат."
+    },
+    "qualityBatch": "13.7.15",
+    "unscored": true,
+    "reviewContext": true,
+    "reviewNote": "жакшыруу",
+    "usageNote": " Мааниси же формасы оңдолду: мурунку окуу прогресси сакталып, азыр упайсыз кайра каралат."
   },
   {
     "ky": "азайуу",
@@ -20095,28 +20372,47 @@
     "example": null
   },
   {
-    "ky": "көбөйүү",
+    "ky": "саны же көлөмү көбөйүү",
     "pos": "Этиш",
     "cat": "Адамдар жана мамилелер",
     "lvl": "B1",
     "emo": "",
     "id": "w-de-1525",
-    "ru": "erhöhen",
+    "ru": "zunehmen",
     "stress": "",
     "gender": "",
-    "example": null
+    "example": {
+      "ru": "Die Zahl der Aufträge nimmt zu.",
+      "ky": "Буйрутмалардын саны көбөйүп жатат."
+    },
+    "qualityBatch": "13.7.15",
+    "accepted": [
+      "ansteigen"
+    ],
+    "unscored": true,
+    "reviewContext": true,
+    "reviewNote": "саны же көлөмү көбөйүү",
+    "usageNote": " Мааниси же формасы оңдолду: мурунку окуу прогресси сакталып, азыр упайсыз кайра каралат."
   },
   {
-    "ky": "кийлигишүү",
+    "ky": "башканын ишине кийлигишүү",
     "pos": "Этиш",
     "cat": "Адамдар жана мамилелер",
     "lvl": "B1",
     "emo": "",
     "id": "w-de-1526",
-    "ru": "stören",
+    "ru": "sich einmischen",
     "stress": "",
     "gender": "",
-    "example": null
+    "example": {
+      "ru": "Bitte misch dich nicht ein.",
+      "ky": "Сураныч, кийлигишпе."
+    },
+    "qualityBatch": "13.7.15",
+    "unscored": true,
+    "reviewContext": true,
+    "reviewNote": "башканын ишине кийлигишүү",
+    "usageNote": " Мааниси же формасы оңдолду: мурунку окуу прогресси сакталып, азыр упайсыз кайра каралат."
   },
   {
     "ky": "таасир этүү",
@@ -20414,7 +20710,12 @@
     "gender": "",
     "example": null,
     "article": "das",
-    "articleBasis": "editorial"
+    "articleBasis": "editorial",
+    "requireCorrectForm": true,
+    "accepted": [
+      "kochendes Wasser"
+    ],
+    "usageNote": "Артикль менен «das kochende Wasser», артиклсиз «kochendes Wasser» деп жазылат."
   },
   {
     "ky": "бүтүн бөлкө нан",
@@ -21942,19 +22243,27 @@
     "example": null
   },
   {
-    "ky": "шектенүү",
+    "ky": "бирөөнү күнөөлүү деп шектенүү",
     "pos": "Этиш",
     "cat": "Жалпы аракеттер",
     "lvl": "B1",
     "emo": "",
     "id": "w-de-1665",
-    "ru": "verdächtig",
+    "ru": "verdächtigen",
     "stress": "",
     "gender": "",
-    "example": null,
+    "example": {
+      "ru": "Sie verdächtigen ihn des Diebstahls.",
+      "ky": "Алар аны уурулук кылды деп шектенишет."
+    },
+    "qualityBatch": "13.7.15",
+    "accepted": [
+      "jemanden verdächtigen"
+    ],
     "unscored": true,
-    "reviewNote": "verdächtig — шектүү. Шектенүү этишинин так мааниси аныкталмайынча тестке кирбейт.",
-    "qualityBatch": "duplicate-audit-2026-12-26"
+    "reviewContext": true,
+    "reviewNote": "бирөөнү күнөөлүү деп шектенүү",
+    "usageNote": " Мааниси же формасы оңдолду: мурунку окуу прогресси сакталып, азыр упайсыз кайра каралат."
   },
   {
     "ky": "божомолдоо",
@@ -22005,16 +22314,24 @@
     "example": null
   },
   {
-    "ky": "түзөтүү",
+    "ky": "кемчиликти жоюу",
     "pos": "Этиш",
     "cat": "Жалпы аракеттер",
     "lvl": "B1",
     "emo": "",
     "id": "w-de-1670",
-    "ru": "richtig",
+    "ru": "beheben",
     "stress": "",
     "gender": "",
-    "example": null
+    "example": {
+      "ru": "Wir haben die Störung behoben.",
+      "ky": "Мүчүлүштүктү жойдук."
+    },
+    "qualityBatch": "13.7.15",
+    "unscored": true,
+    "reviewContext": true,
+    "reviewNote": "кемчиликти жоюу",
+    "usageNote": " Мааниси же формасы оңдолду: мурунку окуу прогресси сакталып, азыр упайсыз кайра каралат."
   },
   {
     "ky": "айыгып келүү",
@@ -22077,16 +22394,27 @@
     "example": null
   },
   {
-    "ky": "башка убакытка жылдыруу",
+    "ky": "кийинки убакытка жылдыруу",
     "pos": "Этиш",
     "cat": "Жалпы аракеттер",
     "lvl": "B1",
     "emo": "",
     "id": "w-de-1676",
-    "ru": "tragen",
+    "ru": "verschieben",
     "stress": "",
     "gender": "",
-    "example": null
+    "example": {
+      "ru": "Wir haben das Treffen verschoben.",
+      "ky": "Жолугушууну кийинкиге жылдырдык."
+    },
+    "qualityBatch": "13.7.15",
+    "accepted": [
+      "verlegen"
+    ],
+    "unscored": true,
+    "reviewContext": true,
+    "reviewNote": "кийинки убакытка жылдыруу",
+    "usageNote": " Мааниси же формасы оңдолду: мурунку окуу прогресси сакталып, азыр упайсыз кайра каралат."
   },
   {
     "ky": "мөөнөтүн узартуу",
@@ -22901,18 +23229,31 @@
     "articleBasis": "editorial"
   },
   {
-    "ky": "баалар тизмеси",
+    "ky": "окуудан алган баалардын тизмеси",
     "pos": "Зат атооч",
     "cat": "Билим жана университет",
     "lvl": "A2",
     "emo": "",
     "id": "w-de-1742",
-    "ru": "Notenliste",
+    "ru": "Notenübersicht",
     "stress": "",
     "gender": "",
-    "example": null,
+    "example": {
+      "ru": "Ich habe meine Notenübersicht angefordert.",
+      "ky": "Окуудан алган бааларымдын тизмесин сурадым."
+    },
     "article": "die",
-    "articleBasis": "editorial"
+    "articleBasis": "editorial",
+    "qualityBatch": "13.7.15",
+    "accepted": [
+      "Notenliste",
+      "die Notenliste",
+      "das Transcript of Records"
+    ],
+    "unscored": true,
+    "reviewContext": true,
+    "reviewNote": "окуудан алган баалардын тизмеси",
+    "usageNote": " Мааниси же формасы оңдолду: мурунку окуу прогресси сакталып, азыр упайсыз кайра каралат."
   },
   {
     "ky": "сынактар китепчеси",
@@ -24971,12 +25312,20 @@
     "lvl": "B1",
     "emo": "",
     "id": "w-de-1891",
-    "ru": "Vertrauen",
+    "ru": "Zuverlässigkeit",
     "stress": "",
     "gender": "",
-    "example": null,
-    "article": "das",
-    "articleBasis": "editorial"
+    "example": {
+      "ru": "Wir prüfen die Zuverlässigkeit des Systems.",
+      "ky": "Системанын ишенимдүүлүгүн текшеребиз."
+    },
+    "article": "die",
+    "articleBasis": "editorial",
+    "qualityBatch": "13.7.15",
+    "unscored": true,
+    "reviewContext": true,
+    "reviewNote": "ишенимдүүлүк",
+    "usageNote": " Мааниси же формасы оңдолду: мурунку окуу прогресси сакталып, азыр упайсыз кайра каралат."
   },
   {
     "ky": "сергектик",
@@ -25816,13 +26165,21 @@
     "lvl": "B1",
     "emo": "",
     "id": "w-de-1957",
-    "ru": "für",
+    "ru": "weil",
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Ich blieb zu Hause, weil ich müde war.",
-      "ky": "Чарчагандыктан үйдө калдым."
-    }
+      "ru": "Ich bleibe zu Hause, weil es regnet.",
+      "ky": "Үйдө калам, анткени жамгыр жаап жатат."
+    },
+    "qualityBatch": "13.7.15",
+    "accepted": [
+      "denn"
+    ],
+    "unscored": true,
+    "reviewContext": true,
+    "reviewNote": "анткени",
+    "usageNote": " Мааниси же формасы оңдолду: мурунку окуу прогресси сакталып, азыр упайсыз кайра каралат."
   },
   {
     "ky": "башкача; болбосо",
@@ -26035,19 +26392,24 @@
     }
   },
   {
-    "ky": "жакшылап; жөндөп",
-    "pos": "Тактооч",
+    "ky": "анча деле эмес",
+    "pos": "Сөз айкашы",
     "cat": "Байланыш жана жалпы сөздөр",
     "lvl": "A2",
     "emo": "",
     "id": "w-de-1972",
-    "ru": "wirklich",
+    "ru": "nicht wirklich",
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Ich habe die Frage nicht wirklich verstanden.",
-      "ky": "Суроону жакшылап түшүнгөн жокмун."
-    }
+      "ru": "Ich bin nicht wirklich müde.",
+      "ky": "Мен анча деле чарчаган жокмун."
+    },
+    "qualityBatch": "13.7.15",
+    "unscored": true,
+    "reviewContext": true,
+    "reviewNote": "анча деле эмес",
+    "usageNote": " Мааниси же формасы оңдолду: мурунку окуу прогресси сакталып, азыр упайсыз кайра каралат."
   },
   {
     "ky": "бекерге",
@@ -26402,16 +26764,18 @@
     "lvl": "A2",
     "emo": "",
     "id": "w-de-1996",
-    "ru": "von",
+    "ru": "vorbei",
     "stress": "",
     "gender": "",
     "example": {
       "ru": "Der Bus fuhr vorbei.",
-      "ky": "Автобус жанынан өтүп кетти."
+      "ky": "Автобус жаныбыздан өтүп кетти."
     },
+    "qualityBatch": "13.7.15",
     "unscored": true,
-    "reviewNote": "von — …дан; vorbei — жанынан өтүп. Баштапкы маани такталууда.",
-    "qualityBatch": "duplicate-audit-2026-12-26"
+    "reviewContext": true,
+    "reviewNote": "жанынан өтүп",
+    "usageNote": " Мааниси же формасы оңдолду: мурунку окуу прогресси сакталып, азыр упайсыз кайра каралат."
   },
   {
     "ky": "алыста",
@@ -26774,34 +27138,51 @@
     }
   },
   {
-    "ky": "ойготуу",
+    "ky": "бирөөнү уйкудан ойготуу",
     "pos": "Этиш",
     "cat": "Жалпы аракеттер",
     "lvl": "A1",
     "emo": "",
     "id": "w-de-2021",
-    "ru": "wach auf",
+    "ru": "jemanden wecken",
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Wecken Sie das Kind nicht.",
-      "ky": "Баланы ойготпо."
-    }
+      "ru": "Bitte weck mich um sieben.",
+      "ky": "Мени саат жетиде ойготуп койчу."
+    },
+    "qualityBatch": "13.7.15",
+    "accepted": [
+      "wecken",
+      "aufwecken"
+    ],
+    "unscored": true,
+    "reviewContext": true,
+    "reviewNote": "бирөөнү уйкудан ойготуу",
+    "usageNote": " Мааниси же формасы оңдолду: мурунку окуу прогресси сакталып, азыр упайсыз кайра каралат."
   },
   {
-    "ky": "ойготуп коюу",
+    "ky": "уйкусунан ойготуп коюу",
     "pos": "Этиш",
     "cat": "Жалпы аракеттер",
     "lvl": "A2",
     "emo": "",
     "id": "w-de-2022",
-    "ru": "wach auf",
+    "ru": "aufwecken",
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Weck mich um sieben.",
-      "ky": "Мени жетиде ойгот."
-    }
+      "ru": "Weck das Baby nicht auf.",
+      "ky": "Ымыркайды ойготуп алба."
+    },
+    "qualityBatch": "13.7.15",
+    "accepted": [
+      "wecken"
+    ],
+    "unscored": true,
+    "reviewContext": true,
+    "reviewNote": "уйкусунан ойготуп коюу",
+    "usageNote": " Мааниси же формасы оңдолду: мурунку окуу прогресси сакталып, азыр упайсыз кайра каралат."
   },
   {
     "ky": "үшкүрүү",
@@ -26840,13 +27221,18 @@
     "lvl": "A2",
     "emo": "",
     "id": "w-de-2025",
-    "ru": "einfrieren",
+    "ru": "frieren",
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Draußen werden die Hände kalt.",
-      "ky": "Сыртта колдор үшүп жатат."
-    }
+      "ru": "Ohne Mantel friere ich.",
+      "ky": "Пальтосуз үшүйм."
+    },
+    "qualityBatch": "13.7.15",
+    "unscored": true,
+    "reviewContext": true,
+    "reviewNote": "үшүү",
+    "usageNote": " Мааниси же формасы оңдолду: мурунку окуу прогресси сакталып, азыр упайсыз кайра каралат."
   },
   {
     "ky": "жылынуу",
@@ -26870,16 +27256,18 @@
     "lvl": "A1",
     "emo": "",
     "id": "w-de-2027",
-    "ru": "trocken",
+    "ru": "trocknen",
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Sie trocknet ihre Haare.",
-      "ky": "Ал чачын кургатып жатат."
+      "ru": "Ich trockne meine Haare.",
+      "ky": "Чачымды кургатам."
     },
+    "qualityBatch": "13.7.15",
     "unscored": true,
-    "reviewNote": "trocken — кургак; кургатуу — trocknen. Баштапкы маани такталууда.",
-    "qualityBatch": "duplicate-audit-2026-12-26"
+    "reviewContext": true,
+    "reviewNote": "кургатуу",
+    "usageNote": " Мааниси же формасы оңдолду: мурунку окуу прогресси сакталып, азыр упайсыз кайра каралат."
   },
   {
     "ky": "суу болуу",
@@ -27381,19 +27769,24 @@
     }
   },
   {
-    "ky": "тандап табуу; жерден алуу",
+    "ky": "жерден алып коюу",
     "pos": "Этиш",
     "cat": "Жалпы аракеттер",
     "lvl": "B1",
     "emo": "",
     "id": "w-de-2061",
-    "ru": "abholen",
+    "ru": "aufheben",
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Ich suche nach den richtigen Worten.",
-      "ky": "Мен ылайыктуу сөздөрдү тандап жатам."
-    }
+      "ru": "Heb bitte den Schlüssel auf.",
+      "ky": "Ачкычты жерден алып койчу."
+    },
+    "qualityBatch": "13.7.15",
+    "unscored": true,
+    "reviewContext": true,
+    "reviewNote": "жерден алып коюу",
+    "usageNote": " Мааниси же формасы оңдолду: мурунку окуу прогресси сакталып, азыр упайсыз кайра каралат."
   },
   {
     "ky": "зачётко тиешелүү",
@@ -28323,7 +28716,13 @@
       "ky": "Электр жетеги валды айландырат."
     },
     "article": "der",
-    "articleBasis": "editorial"
+    "articleBasis": "editorial",
+    "requireCorrectForm": true,
+    "accepted": [
+      "elektrischer Antrieb",
+      "ein elektrischer Antrieb"
+    ],
+    "usageNote": "Артикль менен «der elektrische Antrieb», артиклсиз «elektrischer Antrieb» деп жазылат."
   },
   {
     "ky": "аткаруучу механизм; актуатор",
@@ -29557,7 +29956,7 @@
     }
   },
   {
-    "ky": "теңтуш",
+    "ky": "теңтуш (эркек)",
     "pos": "Зат атооч",
     "cat": "Адамдар жана мамилелер",
     "lvl": "B1",
@@ -29573,8 +29972,11 @@
     "article": "der",
     "articleBasis": "editorial",
     "accepted": [
-      "Gleichaltriger"
-    ]
+      "Gleichaltriger",
+      "ein Gleichaltriger"
+    ],
+    "requireCorrectForm": true,
+    "usageNote": "Артикль менен «der Gleichaltrige», артиклсиз «Gleichaltriger» деп жазылат. Аял: die Gleichaltrige, eine Gleichaltrige. Бул карточка эркек формасын үйрөтөт."
   },
   {
     "ky": "куракташ адам",
@@ -29597,7 +29999,7 @@
     ]
   },
   {
-    "ky": "пикирлеш",
+    "ky": "пикирлеш адам (эркек)",
     "pos": "Зат атооч",
     "cat": "Адамдар жана мамилелер",
     "lvl": "B1",
@@ -29611,10 +30013,16 @@
       "ky": "Мен пикирлеш адамды таптым."
     },
     "article": "der",
-    "articleBasis": "editorial"
+    "articleBasis": "editorial",
+    "requireCorrectForm": true,
+    "accepted": [
+      "Gleichgesinnter",
+      "ein Gleichgesinnter"
+    ],
+    "usageNote": "Артикль менен «der Gleichgesinnte», артиклсиз «Gleichgesinnter» деп жазылат. Аял: die Gleichgesinnte, eine Gleichgesinnte. Бул карточка эркек формасын үйрөтөт."
   },
   {
-    "ky": "союздаш",
+    "ky": "союздаш (эркек)",
     "pos": "Зат атооч",
     "cat": "Адамдар жана мамилелер",
     "lvl": "B1",
@@ -29628,7 +30036,13 @@
       "ky": "Ал биздин союздашыбыз болду."
     },
     "article": "der",
-    "articleBasis": "editorial"
+    "articleBasis": "editorial",
+    "requireCorrectForm": true,
+    "accepted": [
+      "Verbündeter",
+      "ein Verbündeter"
+    ],
+    "usageNote": "Артикль менен «der Verbündete», артиклсиз «Verbündeter» деп жазылат. Аял: die Verbündete, eine Verbündete. Бул карточка эркек формасын үйрөтөт."
   },
   {
     "ky": "атаандаш",
@@ -29699,7 +30113,7 @@
     "articleBasis": "editorial"
   },
   {
-    "ky": "ыктыярчы",
+    "ky": "ыктыярчы (эркек)",
     "pos": "Зат атооч",
     "cat": "Адамдар жана мамилелер",
     "lvl": "B1",
@@ -29713,7 +30127,13 @@
       "ky": "Ыктыярчы улгайган адамдарга жардам берет."
     },
     "article": "der",
-    "articleBasis": "editorial"
+    "articleBasis": "editorial",
+    "requireCorrectForm": true,
+    "accepted": [
+      "Freiwilliger",
+      "ein Freiwilliger"
+    ],
+    "usageNote": "Артикль менен «der Freiwillige», артиклсиз «Freiwilliger» деп жазылат. Аял: die Freiwillige, eine Freiwillige. Бул карточка эркек формасын үйрөтөт."
   },
   {
     "ky": "иш берүүчү",
@@ -30746,19 +31166,24 @@
     }
   },
   {
-    "ky": "тосуп кармап алуу",
+    "ky": "түшүп бараткан нерсени кармап калуу",
     "pos": "Этиш",
     "cat": "Жалпы аракеттер",
     "lvl": "B1",
     "emo": "",
     "id": "w-de-2265",
-    "ru": "abholen",
+    "ru": "auffangen",
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Er fing die fallende Kiste auf.",
-      "ky": "Ал кулап бараткан кутуну тосуп кармады."
-    }
+      "ru": "Fang den Ball auf, bevor er den Boden berührt.",
+      "ky": "Топ жерге түшө электе кармап кал."
+    },
+    "qualityBatch": "13.7.15",
+    "unscored": true,
+    "reviewContext": true,
+    "reviewNote": "түшүп бараткан нерсени кармап калуу",
+    "usageNote": " Мааниси же формасы оңдолду: мурунку окуу прогресси сакталып, азыр упайсыз кайра каралат."
   },
   {
     "ky": "колдон түшүрүп алуу",
@@ -30866,19 +31291,24 @@
     }
   },
   {
-    "ky": "себелетип түшүрүп алуу",
+    "ky": "байкабай төгүп алуу",
     "pos": "Этиш",
     "cat": "Жалпы аракеттер",
     "lvl": "A2",
     "emo": "",
     "id": "w-de-2273",
-    "ru": "wach auf",
+    "ru": "verschütten",
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Verschütten Sie das Mehl nicht.",
-      "ky": "Унду чачып алба."
-    }
+      "ru": "Ich habe etwas Salz verschüttet.",
+      "ky": "Бир аз туз төгүп алдым."
+    },
+    "qualityBatch": "13.7.15",
+    "unscored": true,
+    "reviewContext": true,
+    "reviewNote": "байкабай төгүп алуу",
+    "usageNote": " Мааниси же формасы оңдолду: мурунку окуу прогресси сакталып, азыр упайсыз кайра каралат."
   },
   {
     "ky": "төгүп алуу",
@@ -31016,19 +31446,24 @@
     }
   },
   {
-    "ky": "тазалоо; кабыгын аарчуу",
+    "ky": "кабыгын аарчуу",
     "pos": "Этиш",
     "cat": "Жалпы аракеттер",
     "lvl": "A2",
     "emo": "",
     "id": "w-de-2283",
-    "ru": "reinigen",
+    "ru": "schälen",
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Er schält die Kartoffeln.",
-      "ky": "Ал картошканын кабыгын аарчып жатат."
-    }
+      "ru": "Ich schäle die Kartoffeln.",
+      "ky": "Картошканын кабыгын аарчыйм."
+    },
+    "qualityBatch": "13.7.15",
+    "unscored": true,
+    "reviewContext": true,
+    "reviewNote": "кабыгын аарчуу",
+    "usageNote": " Мааниси же формасы оңдолду: мурунку окуу прогресси сакталып, азыр упайсыз кайра каралат."
   },
   {
     "ky": "суу менен чайкап тазалоо",
@@ -31286,22 +31721,29 @@
     }
   },
   {
-    "ky": "тазалап коюу",
+    "ky": "тишти щётка менен тазалоо",
     "pos": "Этиш",
     "cat": "Жалпы аракеттер",
     "lvl": "B1",
     "emo": "",
     "id": "w-de-2301",
-    "ru": "sauber",
+    "ru": "putzen",
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Putzen Sie Ihre Zähne vor dem Schlafengehen.",
-      "ky": "Уктаардан мурда тишиңди тазала."
+      "ru": "Ich putze mir jeden Morgen die Zähne.",
+      "ky": "Күнүгө эртең менен тишимди тазалайм."
     },
+    "qualityBatch": "13.7.15",
+    "accepted": [
+      "Zähne putzen",
+      "die Zähne putzen",
+      "sich die Zähne putzen"
+    ],
     "unscored": true,
-    "reviewNote": "sauber — таза; тазалоо — putzen. Баштапкы маани такталууда.",
-    "qualityBatch": "duplicate-audit-2026-12-26"
+    "reviewContext": true,
+    "reviewNote": "тишти щётка менен тазалоо",
+    "usageNote": " Мааниси же формасы оңдолду: мурунку окуу прогресси сакталып, азыр упайсыз кайра каралат."
   },
   {
     "ky": "тарап коюу",
@@ -31656,16 +32098,21 @@
     "lvl": "A2",
     "emo": "",
     "id": "w-de-2324",
-    "ru": "irgendwie",
+    "ru": "irgendein",
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Jemand wartet auf Sie.",
-      "ky": "Кандайдыр бир киши сени күтүп жатат."
+      "ru": "Er braucht irgendein Werkzeug.",
+      "ky": "Ага кандайдыр бир шайман керек."
     },
+    "qualityBatch": "13.7.15",
+    "accepted": [
+      "irgendeine"
+    ],
     "unscored": true,
-    "reviewNote": "irgendwie — кандайдыр бир жол менен; jemand — кимдир бирөө. Маани такталууда.",
-    "qualityBatch": "duplicate-audit-2026-12-26"
+    "reviewContext": true,
+    "reviewNote": "кандайдыр бир",
+    "usageNote": " Мааниси же формасы оңдолду: мурунку окуу прогресси сакталып, азыр упайсыз кайра каралат."
   },
   {
     "ky": "кандай болсо да бир",
@@ -33254,7 +33701,7 @@
     }
   },
   {
-    "ky": "доцент",
+    "ky": "кафедра жетектебеген профессор (Австриядагы же тарыхый макам)",
     "pos": "Зат атооч",
     "cat": "Билим жана университет",
     "lvl": "B1",
@@ -33265,10 +33712,19 @@
     "gender": "",
     "example": {
       "ru": "Der außerordentliche Professor erläuterte das neue Thema.",
-      "ky": "Доцент жаңы теманы түшүндүрдү."
+      "ky": "Бул макамдагы профессор жаңы теманы түшүндүрдү."
     },
     "article": "der",
-    "articleBasis": "editorial"
+    "articleBasis": "editorial",
+    "requireCorrectForm": true,
+    "accepted": [
+      "außerordentlicher Professor",
+      "ein außerordentlicher Professor"
+    ],
+    "usageNote": "Duden: өзгөчө профессордук макам, доцентке түз тең келбейт; өлкө жана мезгилге жараша. Бул карточка упайсыз такталат. Мааниси же формасы оңдолду: мурунку окуу прогресси сакталып, азыр упайсыз кайра каралат.",
+    "unscored": true,
+    "reviewContext": true,
+    "reviewNote": "кафедра жетектебеген профессор (Австриядагы же тарыхый макам)"
   },
   {
     "ky": "аспирантура",
@@ -34041,19 +34497,24 @@
     }
   },
   {
-    "ky": "күңүрт",
+    "ky": "күңүрт, жарыгы аз",
     "pos": "Сын атооч",
     "cat": "Сапат жана абал",
     "lvl": "B1",
     "emo": "",
     "id": "w-de-2470",
-    "ru": "langweilig",
+    "ru": "schwach",
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Im Flur herrscht schwaches Licht.",
-      "ky": "Коридордо күңүрт жарык күйүп турат."
-    }
+      "ru": "Das Licht war schwach.",
+      "ky": "Жарык күңүрт болчу."
+    },
+    "qualityBatch": "13.7.15",
+    "unscored": true,
+    "reviewContext": true,
+    "reviewNote": "күңүрт, жарыгы аз",
+    "usageNote": " Мааниси же формасы оңдолду: мурунку окуу прогресси сакталып, азыр упайсыз кайра каралат."
   },
   {
     "ky": "ала-була",
@@ -34910,21 +35371,23 @@
   },
   {
     "ky": "кунт коюп",
-    "pos": "Тактооч",
+    "pos": "Сын атооч",
     "cat": "Байланыш жана жалпы сөздөр",
     "lvl": "A1",
     "emo": "",
     "id": "w-de-2524",
-    "ru": "vorsichtig",
+    "ru": "aufmerksam",
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Bitte lesen Sie die Allgemeinen Geschäftsbedingungen sorgfältig durch.",
-      "ky": "Шартты кунт коюп оку."
+      "ru": "Hör aufmerksam zu.",
+      "ky": "Кунт коюп ук."
     },
+    "qualityBatch": "13.7.15",
+    "usageNote": " Бул мисалда тактоочтук кызматта колдонулат. Мааниси же формасы оңдолду: мурунку окуу прогресси сакталып, азыр упайсыз кайра каралат.",
     "unscored": true,
-    "reviewNote": "vorsichtig — этият; кылдат, кунт коюп — sorgfältig. Маани такталууда.",
-    "qualityBatch": "duplicate-audit-2026-12-26"
+    "reviewContext": true,
+    "reviewNote": "кунт коюп"
   },
   {
     "ky": "көңүл бурбай",
@@ -34942,40 +35405,50 @@
     }
   },
   {
-    "ky": "тыкан; кылдат",
-    "pos": "Тактооч",
+    "ky": "тыкан кылып",
+    "pos": "Сын атооч",
     "cat": "Байланыш жана жалпы сөздөр",
     "lvl": "A2",
     "emo": "",
     "id": "w-de-2526",
-    "ru": "vorsichtig",
+    "ru": "ordentlich",
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Falten Sie die Papiere sorgfältig.",
-      "ky": "Кагаздарды тыкан жыйна."
+      "ru": "Falte das Papier ordentlich.",
+      "ky": "Кагазды тыкан бүктө."
     },
+    "qualityBatch": "13.7.15",
+    "accepted": [
+      "sauber"
+    ],
+    "usageNote": " Бул мисалда тактоочтук кызматта колдонулат. Мааниси же формасы оңдолду: мурунку окуу прогресси сакталып, азыр упайсыз кайра каралат.",
     "unscored": true,
-    "reviewNote": "vorsichtig — этият; кылдат — sorgfältig. Маани такталууда.",
-    "qualityBatch": "duplicate-audit-2026-12-26"
+    "reviewContext": true,
+    "reviewNote": "тыкан кылып"
   },
   {
-    "ky": "этият; аяр",
-    "pos": "Тактооч",
+    "ky": "аяр мамиле менен",
+    "pos": "Сын атооч",
     "cat": "Байланыш жана жалпы сөздөр",
     "lvl": "B1",
     "emo": "",
     "id": "w-de-2527",
-    "ru": "vorsichtig",
+    "ru": "behutsam",
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Er bewahrt die Briefe sorgfältig auf.",
-      "ky": "Ал каттарды аяр сактайт."
+      "ru": "Heb den Vogel behutsam hoch.",
+      "ky": "Кушту аяр көтөр."
     },
+    "qualityBatch": "13.7.15",
+    "accepted": [
+      "vorsichtig"
+    ],
+    "usageNote": " Бул мисалда тактоочтук кызматта колдонулат. Мааниси же формасы оңдолду: мурунку окуу прогресси сакталып, азыр упайсыз кайра каралат.",
     "unscored": true,
-    "reviewNote": "vorsichtig — этият; кылдат — sorgfältig. Маани такталууда.",
-    "qualityBatch": "duplicate-audit-2026-12-26"
+    "reviewContext": true,
+    "reviewNote": "аяр мамиле менен"
   },
   {
     "ky": "шалаакы түрдө",
@@ -35161,21 +35634,26 @@
   },
   {
     "ky": "чечкиндүү түрдө",
-    "pos": "Тактооч",
+    "pos": "Сын атооч",
     "cat": "Байланыш жана жалпы сөздөр",
     "lvl": "B1",
     "emo": "",
     "id": "w-de-2540",
-    "ru": "entscheidend",
+    "ru": "entschieden",
     "stress": "",
     "gender": "",
     "example": {
       "ru": "Sie lehnte entschieden ab.",
-      "ky": "Ал чечкиндүү баш тартты."
+      "ky": "Ал чечкиндүү түрдө баш тартты."
     },
+    "qualityBatch": "13.7.15",
+    "accepted": [
+      "entschlossen"
+    ],
+    "usageNote": " Бул мисалда тактоочтук кызматта колдонулат. Мааниси же формасы оңдолду: мурунку окуу прогресси сакталып, азыр упайсыз кайра каралат.",
     "unscored": true,
-    "reviewNote": "entscheidend — чечүүчү; чечкиндүү түрдө — entschieden. Маани такталууда.",
-    "qualityBatch": "duplicate-audit-2026-12-26"
+    "reviewContext": true,
+    "reviewNote": "чечкиндүү түрдө"
   },
   {
     "ky": "өжөрлүк менен; тынымсыз",
@@ -35239,21 +35717,26 @@
   },
   {
     "ky": "кылдаттык менен",
-    "pos": "Тактооч",
+    "pos": "Сын атооч",
     "cat": "Байланыш жана жалпы сөздөр",
     "lvl": "B1",
     "emo": "",
     "id": "w-de-2545",
-    "ru": "vorsichtig",
+    "ru": "sorgfältig",
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Überprüfen Sie Ihre Berechnungen sorgfältig.",
-      "ky": "Эсептөөлөрдү кылдат текшер."
+      "ru": "Prüfe die Rechnung sorgfältig.",
+      "ky": "Эсепти кылдаттык менен текшер."
     },
+    "qualityBatch": "13.7.15",
+    "accepted": [
+      "gründlich"
+    ],
+    "usageNote": " Бул мисалда тактоочтук кызматта колдонулат. Мааниси же формасы оңдолду: мурунку окуу прогресси сакталып, азыр упайсыз кайра каралат.",
     "unscored": true,
-    "reviewNote": "vorsichtig — этият; кылдат — sorgfältig. Маани такталууда.",
-    "qualityBatch": "duplicate-audit-2026-12-26"
+    "reviewContext": true,
+    "reviewNote": "кылдаттык менен"
   },
   {
     "ky": "кеңири; майда-чүйдөсүнө чейин",
@@ -35346,19 +35829,27 @@
     }
   },
   {
-    "ky": "өйдө жакка",
+    "ky": "өйдө карай",
     "pos": "Тактооч",
     "cat": "Байланыш жана жалпы сөздөр",
     "lvl": "B1",
     "emo": "",
     "id": "w-de-2552",
-    "ru": "auf",
+    "ru": "nach oben",
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Geh nach oben.",
-      "ky": "Өйдө чык."
-    }
+      "ru": "Schau nach oben.",
+      "ky": "Өйдө кара."
+    },
+    "qualityBatch": "13.7.15",
+    "accepted": [
+      "aufwärts"
+    ],
+    "unscored": true,
+    "reviewContext": true,
+    "reviewNote": "өйдө карай",
+    "usageNote": " Мааниси же формасы оңдолду: мурунку окуу прогресси сакталып, азыр упайсыз кайра каралат."
   },
   {
     "ky": "бул жерден",
@@ -35397,13 +35888,18 @@
     "lvl": "A1",
     "emo": "",
     "id": "w-de-2555",
-    "ru": "hier",
+    "ru": "hierher",
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Komm her.",
+      "ru": "Komm hierher.",
       "ky": "Бул жакка кел."
-    }
+    },
+    "qualityBatch": "13.7.15",
+    "unscored": true,
+    "reviewContext": true,
+    "reviewNote": "бул жакка",
+    "usageNote": " Мааниси же формасы оңдолду: мурунку окуу прогресси сакталып, азыр упайсыз кайра каралат."
   },
   {
     "ky": "тигил жакка",
@@ -35412,13 +35908,18 @@
     "lvl": "A2",
     "emo": "",
     "id": "w-de-2556",
-    "ru": "dort",
+    "ru": "dorthin",
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Wir werden dorthin gehen.",
-      "ky": "Биз тигил жакка барабыз."
-    }
+      "ru": "Geh dorthin.",
+      "ky": "Тигил жакка бар."
+    },
+    "qualityBatch": "13.7.15",
+    "unscored": true,
+    "reviewContext": true,
+    "reviewNote": "тигил жакка",
+    "usageNote": " Мааниси же формасы оңдолду: мурунку окуу прогресси сакталып, азыр упайсыз кайра каралат."
   },
   {
     "ky": "бардык жерде",
@@ -36037,19 +36538,27 @@
     }
   },
   {
-    "ky": "туурасында",
+    "ky": "туурасында, боюнча",
     "pos": "Жандооч",
     "cat": "Байланыш жана жалпы сөздөр",
     "lvl": "B1",
     "emo": "",
     "id": "w-de-2598",
-    "ru": "ungefähr",
+    "ru": "bezüglich",
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Wir reden über die Arbeit.",
-      "ky": "Биз жумуш тууралуу сүйлөшөбүз."
-    }
+      "ru": "Ich habe eine Frage bezüglich der Bestellung.",
+      "ky": "Буйрутма боюнча суроом бар."
+    },
+    "qualityBatch": "13.7.15",
+    "accepted": [
+      "über"
+    ],
+    "unscored": true,
+    "reviewContext": true,
+    "reviewNote": "туурасында, боюнча",
+    "usageNote": " Мааниси же формасы оңдолду: мурунку окуу прогресси сакталып, азыр упайсыз кайра каралат."
   },
   {
     "ky": "себебинен",
@@ -36427,19 +36936,28 @@
     }
   },
   {
-    "ky": "карап көрүү",
+    "ky": "бир нерсени кароо",
     "pos": "Этиш",
     "cat": "Жалпы аракеттер",
     "lvl": "A1",
     "emo": "",
     "id": "w-de-2624",
-    "ru": "schau",
+    "ru": "anschauen",
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Schauen Sie auf den Bildschirm.",
-      "ky": "Экранды карап көр."
-    }
+      "ru": "Schau den Bildschirm an.",
+      "ky": "Экранды кара."
+    },
+    "qualityBatch": "13.7.15",
+    "accepted": [
+      "ansehen",
+      "sich ansehen"
+    ],
+    "unscored": true,
+    "reviewContext": true,
+    "reviewNote": "бир нерсени кароо",
+    "usageNote": " Мааниси же формасы оңдолду: мурунку окуу прогресси сакталып, азыр упайсыз кайра каралат."
   },
   {
     "ky": "угуп көрүү",
@@ -36502,19 +37020,24 @@
     }
   },
   {
-    "ky": "жеткирип коюу",
+    "ky": "буйрутманы жеткирип берүү",
     "pos": "Этиш",
     "cat": "Жалпы аракеттер",
     "lvl": "A1",
     "emo": "",
     "id": "w-de-2629",
-    "ru": "nehmen",
+    "ru": "liefern",
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Ich bringe dich nach Hause.",
-      "ky": "Мен сени үйүңө жеткирип коём."
-    }
+      "ru": "Wir liefern die Ware pünktlich.",
+      "ky": "Товарды өз убагында жеткиребиз."
+    },
+    "qualityBatch": "13.7.15",
+    "unscored": true,
+    "reviewContext": true,
+    "reviewNote": "буйрутманы жеткирип берүү",
+    "usageNote": " Мааниси же формасы оңдолду: мурунку окуу прогресси сакталып, азыр упайсыз кайра каралат."
   },
   {
     "ky": "алып келүү (унаа менен)",
@@ -36727,19 +37250,28 @@
     }
   },
   {
-    "ky": "кирип чыгуу",
+    "ky": "кыска убакытка кирип чыгуу",
     "pos": "Этиш",
     "cat": "Жалпы аракеттер",
     "lvl": "A2",
     "emo": "",
     "id": "w-de-2644",
-    "ru": "komm rein",
+    "ru": "vorbeischauen",
     "stress": "",
     "gender": "",
     "example": {
-      "ru": "Ich gehe in den Laden.",
-      "ky": "Мен дүкөнгө кирип чыгам."
-    }
+      "ru": "Kann ich morgen kurz vorbeischauen?",
+      "ky": "Эртең бир азга кирип чыксам болобу?"
+    },
+    "qualityBatch": "13.7.15",
+    "accepted": [
+      "kurz vorbeikommen",
+      "vorbeikommen"
+    ],
+    "unscored": true,
+    "reviewContext": true,
+    "reviewNote": "кыска убакытка кирип чыгуу",
+    "usageNote": " Мааниси же формасы оңдолду: мурунку окуу прогресси сакталып, азыр упайсыз кайра каралат."
   },
   {
     "ky": "чыгуу",
@@ -37164,7 +37696,12 @@
       "ky": "Кургатылган өрүк баштыкта турат."
     },
     "article": "die",
-    "articleBasis": "editorial"
+    "articleBasis": "editorial",
+    "requireCorrectForm": true,
+    "accepted": [
+      "getrocknete Aprikosen"
+    ],
+    "usageNote": "Артикль менен «die getrockneten Aprikosen», артиклсиз «getrocknete Aprikosen» деп жазылат."
   },
   {
     "ky": "жаңгак",
@@ -38650,10 +39187,15 @@
     "gender": "",
     "example": {
       "ru": "Mein unterer Rücken schmerzt nach der Arbeit.",
-      "ky": "Жумуштан кийин белим ооруйт."
+      "ky": "Жумуштан кийин белимдин төмөнкү бөлүгү ооруйт."
     },
     "article": "der",
-    "articleBasis": "editorial"
+    "articleBasis": "editorial",
+    "requireCorrectForm": true,
+    "accepted": [
+      "unterer Rücken"
+    ],
+    "usageNote": "Артикль менен «der untere Rücken», артиклсиз «unterer Rücken» деп жазылат."
   },
   {
     "ky": "сан",
@@ -39167,7 +39709,13 @@
       "ky": "Ал плацкарт вагонуна билет алды."
     },
     "article": "der",
-    "articleBasis": "editorial"
+    "articleBasis": "editorial",
+    "requireCorrectForm": true,
+    "accepted": [
+      "offener Schlafwagen",
+      "ein offener Schlafwagen"
+    ],
+    "usageNote": "Артикль менен «der offene Schlafwagen», артиклсиз «offener Schlafwagen» деп жазылат."
   },
   {
     "ky": "перрон",
@@ -40817,9 +41365,10 @@
     "article": "das",
     "articleBasis": "editorial",
     "accepted": [
-      "Geschicklichkeit",
-      "Fingerfertigkeit"
-    ]
+      "handwerkliches Geschick"
+    ],
+    "requireCorrectForm": true,
+    "usageNote": "Артикль менен «das handwerkliche Geschick», артиклсиз «handwerkliches Geschick» деп жазылат. Так сөз айкашы: «колдун эптүүлүгү»; Geschicklichkeit, Fingerfertigkeit — жакын, бирок кеңири/тар маанилер."
   },
   {
     "ky": "термин",
@@ -42244,7 +42793,7 @@
     "articleBasis": "editorial"
   },
   {
-    "ky": "жолдош, сапарлаш",
+    "ky": "сапарлаш (эркек)",
     "pos": "Зат атооч",
     "cat": "Адамдар жана мамилелер",
     "lvl": "B1",
@@ -42258,7 +42807,13 @@
       "ky": "Сапарлашым окуя айтып берди."
     },
     "article": "der",
-    "articleBasis": "editorial"
+    "articleBasis": "editorial",
+    "requireCorrectForm": true,
+    "accepted": [
+      "Mitreisender",
+      "ein Mitreisender"
+    ],
+    "usageNote": "Артикль менен «der Mitreisende», артиклсиз «Mitreisender» деп жазылат. Аял: die Mitreisende, eine Mitreisende. Бул карточка эркек формасын үйрөтөт."
   },
   {
     "ky": "өтүп бара жаткан адам",

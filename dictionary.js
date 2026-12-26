@@ -21,7 +21,7 @@ const Vocabulary = (() => {
     const rows=builtins.map(w=>personal.has(w.id)?{...w,...personal.get(w.id),pos:personal.get(w.id).pos||w.pos,example:null,senses:[],accepted:[]}:w);
     for(const w of custom)if(!builtinIds.has(w.id))rows.push(w);
     const byId=new Map(),byRu=new Map(),glosses=new Map(),categories=new Map(),search=new Map();
-    const senses=new Map(),seen=new Map(),duplicates=new Set(),eligible=new Set();
+    const related=new Map(),senses=new Map(),seen=new Map(),duplicates=new Set(),eligible=new Set();
     for(const w of rows){
       byId.set(w.id,w);
       byRu.set(exact(w.ru),w);
@@ -29,7 +29,10 @@ const Vocabulary = (() => {
       const terms=[...new Set(w.ky.split(/[;,]/).map(exact).filter(Boolean))];
       const form=searchKey(w.ru);
       const key=JSON.stringify([clean(display(w)),exact(w.ky),w.pos||'']);
-      search.set(w.id,{ru:form,full:searchKey(display(w)),ky:searchKey(w.ky),aliases:(w.accepted||[]).map(searchKey),terms,key});
+      if(!related.has(form))related.set(form,[]);
+      related.get(form).push(w);
+      const spellings=[...new Set([form,searchKey(display(w)),...(w.accepted||[]).map(searchKey)])];
+      search.set(w.id,{spellings,ru:form,full:searchKey(display(w)),ky:searchKey(w.ky),aliases:(w.accepted||[]).map(searchKey),terms,key});
       if(!categories.has(w.cat))categories.set(w.cat,[]);
       categories.get(w.cat).push(w);
       if(w.unscored)continue;
@@ -63,12 +66,25 @@ const Vocabulary = (() => {
         (!byRu.has(x)&&!w.strictYo&&exact(w.ru).includes('ё')&&x===exact(w.ru).replace(/ё/g,'е'))||
         (w.accepted||[]).some(a=>exact(a)===x);
     }
+    function conflict(a,b){
+      const sa=search.get(a.id),sb=search.get(b.id);
+      return sa.terms.some(t=>sb.terms.includes(t)) || sa.spellings.some(t=>sb.spellings.includes(t));
+    }
+    function validOptions(ids,answer){
+      if(ids.length!==4 || !ids.includes(answer.id))return false;
+      const pool=ids.map(id=>byId.get(id));
+      return pool.every((w,i)=>w&&!w.unscored&&!pool.slice(0,i).some(v=>conflict(w,v)));
+    }
+    function otherMeanings(w){
+      const current=search.get(w.id);
+      return distinct((related.get(current.ru)||[]).filter(v=>!v.unscored && search.get(v.id).key!==current.key));
+    }
     function choices(w){
       const out=[w],ru=new Set([searchKey(w.ru)]),terms=new Set(search.get(w.id).terms);
       function take(v){
         if(v.unscored)return;
         const t=search.get(v.id).terms,r=searchKey(v.ru);
-        if(ru.has(r)||t.some(s=>terms.has(s))||out.some(o=>answersMatch(v.ru,o)||answersMatch(o.ru,v)||searchKey(display(o))===searchKey(display(v))))return;
+        if(ru.has(r)||t.some(s=>terms.has(s))||out.some(o=>conflict(o,v)))return;
         out.push(v);ru.add(r);t.forEach(s=>terms.add(s));
       }
       for(const pool of [categories.get(w.cat)||[],rows]){
@@ -85,7 +101,7 @@ const Vocabulary = (() => {
     }
     const ambiguous=w=>(senses.get(search.get(w.id).ru)?.size||0)>1;
     return {rows,byId,byRu,categories,search,matches,distinct,duplicates,ambiguous,
-      canWrite:w=>eligible.has(w.id),answersMatch,choices};
+      otherMeanings,validOptions,conflict,canWrite:w=>eligible.has(w.id),answersMatch,choices};
   }
   return {languages,exact,searchKey,idFor,availableId,create,shuffle,display};
 })();

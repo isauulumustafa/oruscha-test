@@ -432,3 +432,16 @@ html[data-course="ru"] .primary-tabs{grid-template-columns:repeat(5,minmax(0,1fr
 .reader-topic{display:grid;gap:4px;padding:4px 0 9px}.reader-topic label{font-size:13px;font-weight:650;color:var(--mut)}.reader-topic select{width:100%;min-height:44px;min-width:0;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:9px;padding:8px;font:inherit}.reader-part{scroll-margin-top:70px}.reader #readingTitle{font-size:23px;margin:12px 0 3px}.reader .reader-edition{font-size:12px;line-height:1.45;margin:4px 0}.reader #readingCredits{border-top:1px solid var(--line);margin-top:15px}.reader-credit-row{padding:9px 0;border-bottom:1px solid var(--line)}.reader-credit-row h3{font-size:15px}.reader-credit-row a{display:inline-block;min-height:44px;padding:10px 7px;overflow-wrap:anywhere}.reader #readingBody p{margin-bottom:0.75em}.reader #readingChapterTitle{margin-bottom:2px}.reader #readingChapterSelect{font-size:14px}
 
 .reader #readingBody.reader-verse p{white-space:pre-wrap;overflow-wrap:break-word;line-height:1.65}
+
+.related{margin:12px 0;border-block:1px solid var(--line);text-align:left}
+.related summary{display:flex;align-items:center;min-height:46px;cursor:pointer;font-weight:700}
+.related summary::after{content:"＋";margin-left:auto}
+.related[open] summary::after{content:"−"}
+.related>div{border-top:1px solid var(--line);padding:10px 0;overflow-wrap:anywhere}
+.related p{margin:4px 0 8px}
+.worked-example{display:grid;gap:4px;margin:10px auto;padding:10px 12px;font-size:15px;line-height:1.45;color:var(--ink);background:var(--bg);border-radius:10px;overflow-wrap:anywhere}
+#fb{overflow-wrap:anywhere}
+.hchip{min-width:44px;min-height:44px}
+#an input,#bArea input{width:100%;box-sizing:border-box;min-height:48px}
+.word-dialog{overscroll-behavior:contain}
+@media(max-width:620px){.hint-row{flex-wrap:wrap}#fb button{min-height:46px;margin:6px 4px 0 0}.word-dialog .section-head{align-items:start}.word-dialog h2{min-width:0;overflow-wrap:anywhere}}
