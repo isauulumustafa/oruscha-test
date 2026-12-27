@@ -1,6 +1,15 @@
 'use strict';
 (async()=>{
  const msg=document.getElementById('msg'),retry=document.getElementById('retry'),home=document.getElementById('home');
+ const REQUIRED_RELEASE='13.8.2';
+ const requestedRelease=new URL(document.currentScript?.src||'',location.href).searchParams.get('release');
+ function versionAtLeast(actual,required){
+  if(!/^\d+\.\d+\.\d+$/.test(actual||'')||!/^\d+\.\d+\.\d+$/.test(required||''))return false;
+  const a=actual.split('.').map(Number),b=required.split('.').map(Number);
+  if(!a.every(Number.isSafeInteger)||!b.every(Number.isSafeInteger))return false;
+  for(let i=0;i<3;i++){if(a[i]!==b[i])return a[i]>b[i]}
+  return true;
+ }
  const url=new URL('./',location.href),lang=new URL(location.href).searchParams.get('lang');
  if(['ru','en','de'].includes(lang))url.searchParams.set('lang',lang);
  url.searchParams.set('refresh',Date.now());home.href=url.href;
@@ -16,7 +25,7 @@
   })}finally{c.port1.close()}
  }
  async function update(){
-  if(!sw)return location.replace(url.href);
+  if(requestedRelease!==REQUIRED_RELEASE||!sw)throw Error('Unverified release request');
   const reg=await sw.register('./sw.js',{updateViaCache:'none'});
   await reg.update().catch(()=>{});
   msg.textContent='Оффлайн файлдар текшерилүүдө. Баракты ачык карма.';
@@ -27,12 +36,9 @@
    if(w&&(w!==last||i%15===0)&&w.state==='activated'){
     last=w;
     const r=await verify(w);
-    if(r?.ok&&/^\d+\.\d+\.\d+$/.test(r.version)){
-     const [a,b,c]=r.version.split('.').map(Number);
-     if(a>13||a===13&&(b>7||b===7&&c>=16)){
+    if(r?.ok===true&&versionAtLeast(r.version,REQUIRED_RELEASE)){
       msg.textContent='v'+r.version+' даяр. Курс ачылууда…';
       location.replace(url.href);return;
-     }
     }
    }
    await delay(1000);

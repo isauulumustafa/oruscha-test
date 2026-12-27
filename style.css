@@ -457,3 +457,26 @@ html[data-course] body .primary-tabs{grid-template-columns:1fr 1fr .87fr 1.2fr;g
 html[data-course] body .primary-tabs button.tab{font-size:clamp(.75rem,3.35vw,.94rem);min-height:52px;padding-inline:1px;min-width:0;letter-spacing:-.02em;overflow-wrap:anywhere}
 #lessonFeedback{padding:12px;border-inline-start:4px solid var(--blue);background:var(--b2);border-radius:8px;scroll-margin:100px}
 @media(max-width:500px){html[data-course] body .primary-tabs button.tab{flex-direction:column;line-height:1.25}}
+
+#drill{border:1px solid var(--line);border-radius:18px;background:var(--card);padding:clamp(12px,3vw,22px);margin:10px 0 22px;box-shadow:0 5px 16px #11375c0a}
+#drill [hidden]{display:none!important}
+.drill-head,.drill-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.drill-head strong{font-size:18px}#drillStep{font-weight:700;color:var(--blue)}
+#drillMeter{display:block;width:100%;height:7px;accent-color:#159877;margin:10px 0 15px}
+.drill-modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.drill-modes button,.drill-option{font:inherit;font-weight:600;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:11px;min-height:46px;padding:10px;overflow-wrap:anywhere}
+.drill-modes button{font-size:14px;padding:6px 2px}
+.drill-modes button[aria-pressed=true],#drill .drill-good{background:#086652;color:white;border-color:#086652;opacity:1}
+#drillPrompt{line-height:1.4;font-size:clamp(18px,4.8vw,23px);margin:8px 0 15px;overflow-wrap:anywhere}
+#drillChoices,#drillLine{display:flex;gap:7px;flex-wrap:wrap}
+#drillLine{border:1px dashed var(--blue);padding:8px;min-height:60px;border-radius:12px;margin-bottom:14px;background:var(--b2)}
+#drillLine:empty:before{content:"Сөздөрдү ирети менен бас";margin:auto;color:var(--mut);font-size:14px}
+#drillChoices .drill-option{flex:1 1 auto;text-align:left}
+#drill:has([data-drill=pick][aria-pressed=true]) #drillChoices .drill-option{flex-basis:100%}
+.drill-option:disabled{opacity:.52}
+#drillResult:not(:empty){border-inline-start:4px solid #da9235;background:var(--b2);padding:12px;border-radius:8px;line-height:1.5}
+#drillResult[data-state=ok]{border-color:#159877}
+#drillInput{font-size:17px}
+#drillCue{margin:-6px 0 14px;padding:8px 12px;border-radius:10px;background:var(--b2);color:var(--ink);overflow-wrap:anywhere}
+#readingStress{min-height:44px;margin:8px 0}
+#readingBody p{line-height:1.85}
