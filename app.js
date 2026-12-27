@@ -3,7 +3,7 @@ try {
 async function load(name){
  name=Course.prefix+name;
  if(typeof EmbeddedData!=='undefined')return EmbeddedData[name];
- const response=await fetch('./'+name+'.json?v=13.8.2');
+ const response=await fetch('./'+name+'.json?v=13.8.3');
  if(!response.ok)throw Error(name+' '+response.status);
  const bytes=await response.arrayBuffer();
  const digest=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes));
@@ -141,7 +141,7 @@ function toggleStar(id){
 function relatedMeanings(w){
  const rows=index.otherMeanings(w);
  if(!rows.length)return "";
- return '<details class="related"><summary>Башка маанилери · '+rows.length+'</summary>'+rows.map(v=>'<div><strong lang="'+Course.lang+'">'+esc(sf(v))+'</strong> · '+esc(v.pos||'')+'<p>'+esc(v.ky)+'</p>'+(getEx(v)?'<span lang="'+Course.lang+'">'+esc(v.example.ru)+'</span><p>'+esc(v.example.ky)+'</p>':'')+'</div>').join("")+'</details>';
+ return '<details class="related"><summary>Башка маанилери · '+rows.length+'</summary>'+rows.map(v=>{const ex=getEx(v);return '<div><strong lang="'+Course.lang+'">'+esc(sf(v))+'</strong> · '+esc(v.pos||'')+'<p>'+esc(v.ky)+'</p>'+(ex?'<span lang="'+Course.lang+'">'+esc(ex.ru)+'</span><p>'+esc(ex.ky)+'</p>':'')+'</div>'}).join("")+'</details>';
 }
 function getEx(w){return index.exampleFor(w)}
 const visibleGloss=w=>w.unscored&&w.reviewNote?w.reviewNote:w.ky;
@@ -688,7 +688,7 @@ function downloadText(text,filename){
 $('expBtn').onclick=()=>{
  const raw=broken?store.raw:committed;
  if(raw===null){storageError();return}
- downloadText(broken?raw:JSON.stringify({...JSON.parse(raw),course:Course.lang}),Course.lang+'_til_'+(broken?'original_':'v13.8.2_')+today()+'.json');
+ downloadText(broken?raw:JSON.stringify({...JSON.parse(raw),course:Course.lang}),Course.lang+'_til_'+(broken?'original_':'v13.8.3_')+today()+'.json');
  $('bkMsg').textContent='Файл экспортко даярдалды.';
 };
 function replaceProfile(text,backup,legacy=false){
