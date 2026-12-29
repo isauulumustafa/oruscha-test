@@ -1,4 +1,4 @@
-# Үч тил · V13.8.3
+# Үч тил · V13.8.4
 
 Бул чыгарылыш текшерүүгө даярдалган көчүрмө. Ал жарыялана элек.
 
@@ -160,3 +160,7 @@ B1+ тандоо учурдагы карточкалардын редакция�
 
 ## V13.8.3
 - Fixed related word meanings whose examples are borrowed from another duplicate dictionary card. Dictionary content, learner storage schema and IDs are unchanged.
+
+
+## V13.8.4 (staged editorial batch)
+- 18 existing quarantined cards with original bilingual examples and context, 9 new distinct single headwords (3 per language); all unscored pending review. No changes to existing IDs or progress schema.

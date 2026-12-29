@@ -3,7 +3,7 @@ try {
 async function load(name){
  name=Course.prefix+name;
  if(typeof EmbeddedData!=='undefined')return EmbeddedData[name];
- const response=await fetch('./'+name+'.json?v=13.8.3');
+ const response=await fetch('./'+name+'.json?v=13.8.4');
  if(!response.ok)throw Error(name+' '+response.status);
  const bytes=await response.arrayBuffer();
  const digest=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes));
@@ -489,7 +489,7 @@ let dictPage=0,dictTimer,releaseOnly=false;
 document.querySelectorAll('#dstar option[value="updated"]').forEach(el=>{el.hidden=Course.lang==='ru'});
 $("dictRepeats").onchange=()=>{dictPage=0;rd()};
 $("deArticleNote").hidden=Course.lang!=="de";
-const newReleaseRows=ST.filter(w=>w.wordBatch==="13.8.0");const newReleaseIds=new Set(newReleaseRows.map(w=>w.id));
+const newReleaseRows=ST.filter(w=>["13.8.0","13.8.4"].includes(w.wordBatch));const newReleaseIds=new Set(newReleaseRows.map(w=>w.id));
 function rd(){
  const t=nz($("se").value),c=$("dc").value,stOnly=$("dstar").value,pos=$("dpos").value;
  const tier=Course.lang==="ru"?$("dictTier").value:"learn";
@@ -688,7 +688,7 @@ function downloadText(text,filename){
 $('expBtn').onclick=()=>{
  const raw=broken?store.raw:committed;
  if(raw===null){storageError();return}
- downloadText(broken?raw:JSON.stringify({...JSON.parse(raw),course:Course.lang}),Course.lang+'_til_'+(broken?'original_':'v13.8.3_')+today()+'.json');
+ downloadText(broken?raw:JSON.stringify({...JSON.parse(raw),course:Course.lang}),Course.lang+'_til_'+(broken?'original_':'v13.8.4_')+today()+'.json');
  $('bkMsg').textContent='Файл экспортко даярдалды.';
 };
 function replaceProfile(text,backup,legacy=false){
@@ -919,7 +919,7 @@ function resetLessons(){
 // Independent, self-rated flashcards; historical source terms never enter scored quiz or core progress.
 const extId=ru=>"x-"+Array.from(nz(ru),c=>c.codePointAt(0).toString(16)).join("-");
 const extensionRows=Course.lang==="ru"?[
- ...ST.map(w=>({id:extId(w.ru),ru:w.ru,ky:w.ky,stress:w.stress,example:w.example,pos:w.pos,source:false,unscored:!!w.unscored,note:w.provisional?w.usageNote:"",latest:w.wordBatch==="13.8.0",rkey:nz(w.ru),kkey:nz(w.ky)})),
+ ...ST.map(w=>({id:extId(w.ru),ru:w.ru,ky:w.ky,stress:w.stress,example:w.example,pos:w.pos,source:false,unscored:!!w.unscored,note:w.provisional?w.usageNote:"",latest:["13.8.0","13.8.4"].includes(w.wordBatch),rkey:nz(w.ru),kkey:nz(w.ky)})),
  ...referenceIndex.map(w=>({id:extId(w.ru),ru:w.ru,ky:w.learning?.ky||w.ky.join("; "),historical:w.ky.join("; "),stress:w.display,variants:Array.isArray(accentData.forms[w.ru]),recent:w.learning?.batch==="13.7.15",lastBatch:w.learning?.batch==="13.7.8",prevContext:w.learning?.batch==="13.7.4",priorRecent:w.learning?.batch==="13.7.2",example:w.learning?.example,pos:w.learning?.pos,topic:w.learning?.topic,enriched:!!w.learning,previous:w.learning?.batch==="13.5.0",sourceDaily:w.learning?.batch==="13.7.0",sourceLatest:w.learning?.batch==="13.6.1",source:true,rkey:w.rkey,kkey:w.kkey}))
 ]:[];
 const extById=new Map(extensionRows.map(w=>[w.id,w]));

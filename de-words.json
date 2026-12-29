@@ -48430,30 +48430,38 @@
     "lvl": "A2",
     "levelBasis": "provisional",
     "stress": "",
-    "gender": "",
+    "gender": "м",
     "emo": "",
-    "example": null,
+    "example": {
+      "ru": "Der Einband des Buches ist blau.",
+      "ky": "Китептин мукабасы көк түстө."
+    },
     "wordBatch": "13.8.0",
     "article": "der",
     "articleBasis": "editorial",
-    "unscored": true
+    "unscored": true,
+    "reviewContext": true
   },
   {
     "id": "w-de-v138-15",
     "ru": "Lesezeichen",
-    "ky": "китеп кыстармасы",
+    "ky": "китептин бетин белгилөөчү кыстарма",
     "cat": "Билим жана университет",
     "pos": "Зат атооч",
     "lvl": "A2",
     "levelBasis": "provisional",
     "stress": "",
-    "gender": "",
+    "gender": "с",
     "emo": "",
-    "example": null,
+    "example": {
+      "ru": "Ich stecke ein Lesezeichen zwischen die Seiten.",
+      "ky": "Китептин беттеринин ортосуна кыстарма салам."
+    },
     "wordBatch": "13.8.0",
     "article": "das",
     "articleBasis": "editorial",
-    "unscored": true
+    "unscored": true,
+    "reviewContext": true
   },
   {
     "id": "w-de-v138-19",
@@ -48475,19 +48483,23 @@
   {
     "id": "w-de-v138-20",
     "ru": "Tippfehler",
-    "ky": "терүүдө кеткен ката",
+    "ky": "текст терүүдө кеткен ката",
     "cat": "Билим жана университет",
     "pos": "Зат атооч",
     "lvl": "A2",
     "levelBasis": "provisional",
     "stress": "",
-    "gender": "",
+    "gender": "м",
     "emo": "",
-    "example": null,
+    "example": {
+      "ru": "Bitte korrigieren Sie den Tippfehler im Bericht.",
+      "ky": "Отчёттогу текст терүүдө кеткен катаны оңдоп коюңуз."
+    },
     "wordBatch": "13.8.0",
     "article": "der",
     "articleBasis": "editorial",
-    "unscored": true
+    "unscored": true,
+    "reviewContext": true
   },
   {
     "id": "w-de-v138-25",
@@ -48511,21 +48523,25 @@
   {
     "id": "w-de-v138-29",
     "ru": "Handlauf",
-    "ky": "кармагыч тосмо",
+    "ky": "кармануучу тутка (тепкичте же унаада)",
     "cat": "Транспорт жана саякат",
     "pos": "Зат атооч",
     "lvl": "A2",
     "levelBasis": "provisional",
     "stress": "",
-    "gender": "",
+    "gender": "м",
     "emo": "",
-    "example": null,
+    "example": {
+      "ru": "Halten Sie sich am Handlauf fest.",
+      "ky": "Туткадан бекем карманыңыз."
+    },
     "wordBatch": "13.8.0",
     "article": "der",
     "articleBasis": "editorial",
     "unscored": true,
     "provisional": true,
-    "usageNote": "Кармана турган тутка. Кыргызча котормосун тактоо керек."
+    "usageNote": "Кармана турган тутка; редакциялык сунуш, кошумча текшерүү күтүлүүдө.",
+    "reviewContext": true
   },
   {
     "id": "w-de-v138-30",
@@ -48553,30 +48569,38 @@
     "lvl": "A2",
     "levelBasis": "provisional",
     "stress": "",
-    "gender": "",
+    "gender": "ж",
     "emo": "",
-    "example": null,
+    "example": {
+      "ru": "Stellen Sie die Kopfstütze richtig ein.",
+      "ky": "Баш жөлөгүчтү туура жөндөңүз."
+    },
     "wordBatch": "13.8.0",
     "article": "die",
     "articleBasis": "editorial",
-    "unscored": true
+    "unscored": true,
+    "reviewContext": true
   },
   {
     "id": "w-de-v138-33",
     "ru": "Armlehne",
-    "ky": "чыканак коюучу жөлөк",
+    "ky": "отургучтун кол жөлөгүчү",
     "cat": "Транспорт жана саякат",
     "pos": "Зат атооч",
     "lvl": "A2",
     "levelBasis": "provisional",
     "stress": "",
-    "gender": "",
+    "gender": "ж",
     "emo": "",
-    "example": null,
+    "example": {
+      "ru": "Er legt den Arm auf die Armlehne.",
+      "ky": "Ал колун отургучтун кол жөлөгүчүнө коёт."
+    },
     "wordBatch": "13.8.0",
     "article": "die",
     "articleBasis": "editorial",
-    "unscored": true
+    "unscored": true,
+    "reviewContext": true
   },
   {
     "id": "w-de-v138-34",
@@ -49912,5 +49936,71 @@
     "example": null,
     "wordBatch": "13.8.0",
     "unscored": true
+  },
+  {
+    "id": "w-de-v1384-20261228-01",
+    "ru": "Kontermutter",
+    "ky": "бошоп кетпеши үчүн негизги гайканы бекитүүчү гайка",
+    "cat": "Техника жана инженерия",
+    "pos": "Зат атооч",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "stress": "",
+    "gender": "ж",
+    "emo": "",
+    "example": {
+      "ru": "Die Kontermutter verhindert, dass sich die Mutter löst.",
+      "ky": "Контргайка негизги гайканын бошоп кетишине жол бербейт."
+    },
+    "wordBatch": "13.8.4",
+    "unscored": true,
+    "reviewContext": true,
+    "register": "technical",
+    "article": "die",
+    "articleBasis": "editorial"
+  },
+  {
+    "id": "w-de-v1384-20261228-02",
+    "ru": "Kühlkörper",
+    "ky": "жылуулукту таратуучу радиатор",
+    "cat": "Техника жана инженерия",
+    "pos": "Зат атооч",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "stress": "",
+    "gender": "м",
+    "emo": "",
+    "example": {
+      "ru": "Der Kühlkörper leitet die Wärme vom Bauteil ab.",
+      "ky": "Радиатор тетиктен жылуулукту алып кетет."
+    },
+    "wordBatch": "13.8.4",
+    "unscored": true,
+    "reviewContext": true,
+    "register": "technical",
+    "article": "der",
+    "articleBasis": "editorial"
+  },
+  {
+    "id": "w-de-v1384-20261228-03",
+    "ru": "Kabelbinder",
+    "ky": "кабелдерди бириктирип байлоочу бекиткич",
+    "cat": "Техника жана инженерия",
+    "pos": "Зат атооч",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "stress": "",
+    "gender": "м",
+    "emo": "",
+    "example": {
+      "ru": "Mit einem Kabelbinder befestigen wir die Leitungen.",
+      "ky": "Зымдарды кабель байлагыч менен бекитебиз."
+    },
+    "wordBatch": "13.8.4",
+    "unscored": true,
+    "reviewContext": true,
+    "register": "technical",
+    "article": "der",
+    "articleBasis": "editorial"
   }
 ]

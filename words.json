@@ -51257,26 +51257,34 @@
     "lvl": "A2",
     "levelBasis": "provisional",
     "stress": "обло́жка",
-    "gender": "",
+    "gender": "ж",
     "emo": "",
-    "example": null,
+    "example": {
+      "ru": "На обложке написано название книги.",
+      "ky": "Китептин мукабасында аталышы жазылган."
+    },
     "wordBatch": "13.8.0",
-    "unscored": true
+    "unscored": true,
+    "reviewContext": true
   },
   {
     "id": "w-ru-v138-15",
     "ru": "закладка",
-    "ky": "китеп кыстармасы",
+    "ky": "китептин бетин белгилөөчү кыстарма",
     "cat": "Билим жана университет",
     "pos": "Зат атооч",
     "lvl": "A2",
     "levelBasis": "provisional",
     "stress": "закла́дка",
-    "gender": "",
+    "gender": "ж",
     "emo": "",
-    "example": null,
+    "example": {
+      "ru": "Я оставил закладку на нужной странице.",
+      "ky": "Керектүү бетке кыстарма коюп койдум."
+    },
     "wordBatch": "13.8.0",
-    "unscored": true
+    "unscored": true,
+    "reviewContext": true
   },
   {
     "id": "w-ru-v138-19",
@@ -51296,34 +51304,42 @@
   {
     "id": "w-ru-v138-20",
     "ru": "опечатка",
-    "ky": "терүүдө кеткен ката",
+    "ky": "текст терүүдө кеткен ката",
     "cat": "Билим жана университет",
     "pos": "Зат атооч",
     "lvl": "A2",
     "levelBasis": "provisional",
     "stress": "опеча́тка",
-    "gender": "",
+    "gender": "ж",
     "emo": "",
-    "example": null,
+    "example": {
+      "ru": "В отчёте обнаружилась опечатка.",
+      "ky": "Отчётто текст терүүдө кеткен ката табылды."
+    },
     "wordBatch": "13.8.0",
-    "unscored": true
+    "unscored": true,
+    "reviewContext": true
   },
   {
     "id": "w-ru-v138-29",
     "ru": "поручень",
-    "ky": "кармагыч тосмо",
+    "ky": "кармануучу тутка (тепкичте же унаада)",
     "cat": "Транспорт жана саякат",
     "pos": "Зат атооч",
     "lvl": "A2",
     "levelBasis": "provisional",
     "stress": "по́ручень",
-    "gender": "",
+    "gender": "м",
     "emo": "",
-    "example": null,
+    "example": {
+      "ru": "При спуске держитесь за поручень.",
+      "ky": "Тепкичтен түшкөндө туткадан карманыңыз."
+    },
     "wordBatch": "13.8.0",
     "unscored": true,
     "provisional": true,
-    "usageNote": "Кармана турган тутка. Кыргызча котормосун тактоо керек."
+    "usageNote": "Кармана турган тутка; редакциялык сунуш, кошумча текшерүү күтүлүүдө.",
+    "reviewContext": true
   },
   {
     "id": "w-ru-v138-30",
@@ -51349,26 +51365,34 @@
     "lvl": "A2",
     "levelBasis": "provisional",
     "stress": "подголо́вник",
-    "gender": "",
+    "gender": "м",
     "emo": "",
-    "example": null,
+    "example": {
+      "ru": "Отрегулируй подголовник по высоте.",
+      "ky": "Баш жөлөгүчтүн бийиктигин туурала."
+    },
     "wordBatch": "13.8.0",
-    "unscored": true
+    "unscored": true,
+    "reviewContext": true
   },
   {
     "id": "w-ru-v138-33",
     "ru": "подлокотник",
-    "ky": "чыканак коюучу жөлөк",
+    "ky": "отургучтун кол жөлөгүчү",
     "cat": "Транспорт жана саякат",
     "pos": "Зат атооч",
     "lvl": "A2",
     "levelBasis": "provisional",
     "stress": "подлоко́тник",
-    "gender": "",
+    "gender": "м",
     "emo": "",
-    "example": null,
+    "example": {
+      "ru": "Он положил руку на подлокотник.",
+      "ky": "Ал колун отургучтун кол жөлөгүчүнө койду."
+    },
     "wordBatch": "13.8.0",
-    "unscored": true
+    "unscored": true,
+    "reviewContext": true
   },
   {
     "id": "w-ru-v138-34",
@@ -52213,5 +52237,65 @@
     "example": null,
     "wordBatch": "13.8.0",
     "unscored": true
+  },
+  {
+    "id": "w-ru-v1384-20261228-01",
+    "ru": "контргайка",
+    "ky": "бошоп кетпеши үчүн негизги гайканы бекитүүчү гайка",
+    "cat": "Техника жана инженерия",
+    "pos": "Зат атооч",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "stress": "контрга́йка",
+    "gender": "ж",
+    "emo": "",
+    "example": {
+      "ru": "Контргайка удерживает основную гайку на месте.",
+      "ky": "Контргайка негизги гайканын бошоп кетишине жол бербейт."
+    },
+    "wordBatch": "13.8.4",
+    "unscored": true,
+    "reviewContext": true,
+    "register": "technical"
+  },
+  {
+    "id": "w-ru-v1384-20261228-02",
+    "ru": "крестообразный",
+    "ky": "кайчылаш формадагы",
+    "cat": "Техника жана инженерия",
+    "pos": "Сын атооч",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "stress": "крестообра́зный",
+    "gender": "",
+    "emo": "",
+    "example": {
+      "ru": "На крышке имеется крестообразный паз.",
+      "ky": "Капкакта кайчылаш оюк бар."
+    },
+    "wordBatch": "13.8.4",
+    "unscored": true,
+    "reviewContext": true,
+    "register": "technical"
+  },
+  {
+    "id": "w-ru-v1384-20261228-03",
+    "ru": "теплоотвод",
+    "ky": "жылуулукту сыртка чыгаруучу бөлүк",
+    "cat": "Техника жана инженерия",
+    "pos": "Зат атооч",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "stress": "теплоотво́д",
+    "gender": "м",
+    "emo": "",
+    "example": {
+      "ru": "Теплоотвод установлен рядом с силовым модулем.",
+      "ky": "Жылуулукту чыгаруучу бөлүк кубат модулунун жанына орнотулган."
+    },
+    "wordBatch": "13.8.4",
+    "unscored": true,
+    "reviewContext": true,
+    "register": "technical"
   }
 ]

@@ -44592,14 +44592,18 @@
     "stress": "",
     "gender": "",
     "emo": "",
-    "example": null,
+    "example": {
+      "ru": "The book has a blue cover.",
+      "ky": "Китептин мукабасы көк түстө."
+    },
     "wordBatch": "13.8.0",
-    "unscored": true
+    "unscored": true,
+    "reviewContext": true
   },
   {
     "id": "w-en-v138-15",
     "ru": "bookmark",
-    "ky": "китеп кыстармасы",
+    "ky": "китептин бетин белгилөөчү кыстарма",
     "cat": "Билим жана университет",
     "pos": "Зат атооч",
     "lvl": "A2",
@@ -44607,9 +44611,13 @@
     "stress": "",
     "gender": "",
     "emo": "",
-    "example": null,
+    "example": {
+      "ru": "I put a bookmark on the right page.",
+      "ky": "Керектүү бетке кыстарма койдум."
+    },
     "wordBatch": "13.8.0",
-    "unscored": true
+    "unscored": true,
+    "reviewContext": true
   },
   {
     "id": "w-en-v138-19",
@@ -44629,7 +44637,7 @@
   {
     "id": "w-en-v138-20",
     "ru": "typo",
-    "ky": "терүүдө кеткен ката",
+    "ky": "текст терүүдө кеткен ката",
     "cat": "Билим жана университет",
     "pos": "Зат атооч",
     "lvl": "A2",
@@ -44637,9 +44645,13 @@
     "stress": "",
     "gender": "",
     "emo": "",
-    "example": null,
+    "example": {
+      "ru": "Please fix the typo in the report.",
+      "ky": "Отчёттогу текст терүүдө кеткен катаны оңдоп коюңуз."
+    },
     "wordBatch": "13.8.0",
-    "unscored": true
+    "unscored": true,
+    "reviewContext": true
   },
   {
     "id": "w-en-v138-21",
@@ -44704,7 +44716,7 @@
   {
     "id": "w-en-v138-29",
     "ru": "handrail",
-    "ky": "кармагыч тосмо",
+    "ky": "кармануучу тутка (тепкичте же унаада)",
     "cat": "Транспорт жана саякат",
     "pos": "Зат атооч",
     "lvl": "A2",
@@ -44712,11 +44724,15 @@
     "stress": "",
     "gender": "",
     "emo": "",
-    "example": null,
+    "example": {
+      "ru": "Hold the handrail when you go downstairs.",
+      "ky": "Тепкичтен түшкөндө туткадан карманыңыз."
+    },
     "wordBatch": "13.8.0",
     "unscored": true,
     "provisional": true,
-    "usageNote": "Кармана турган тутка. Кыргызча котормосун тактоо керек."
+    "usageNote": "Кармана турган тутка; редакциялык сунуш, кошумча текшерүү күтүлүүдө.",
+    "reviewContext": true
   },
   {
     "id": "w-en-v138-30",
@@ -44761,14 +44777,18 @@
     "stress": "",
     "gender": "",
     "emo": "",
-    "example": null,
+    "example": {
+      "ru": "Adjust the headrest before the journey.",
+      "ky": "Жолго чыгардан мурун баш жөлөгүчтү тууралаңыз."
+    },
     "wordBatch": "13.8.0",
-    "unscored": true
+    "unscored": true,
+    "reviewContext": true
   },
   {
     "id": "w-en-v138-33",
     "ru": "armrest",
-    "ky": "чыканак коюучу жөлөк",
+    "ky": "отургучтун кол жөлөгүчү",
     "cat": "Транспорт жана саякат",
     "pos": "Зат атооч",
     "lvl": "A2",
@@ -44776,9 +44796,13 @@
     "stress": "",
     "gender": "",
     "emo": "",
-    "example": null,
+    "example": {
+      "ru": "She rested her arm on the armrest.",
+      "ky": "Ал колун отургучтун кол жөлөгүчүнө коюп эс алды."
+    },
     "wordBatch": "13.8.0",
-    "unscored": true
+    "unscored": true,
+    "reviewContext": true
   },
   {
     "id": "w-en-v138-34",
@@ -46047,5 +46071,65 @@
     "example": null,
     "wordBatch": "13.8.0",
     "unscored": true
+  },
+  {
+    "id": "w-en-v1384-20261228-01",
+    "ru": "locknut",
+    "ky": "бошоп кетпеши үчүн бекитүүчү гайка",
+    "cat": "Техника жана инженерия",
+    "pos": "Зат атооч",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "stress": "",
+    "gender": "",
+    "emo": "",
+    "example": {
+      "ru": "The technician tightened the locknut.",
+      "ky": "Техник бекитүүчү гайканы бекемдеди."
+    },
+    "wordBatch": "13.8.4",
+    "unscored": true,
+    "reviewContext": true,
+    "register": "technical"
+  },
+  {
+    "id": "w-en-v1384-20261228-02",
+    "ru": "keyway",
+    "ky": "шпонка кирүүчү оюк",
+    "cat": "Техника жана инженерия",
+    "pos": "Зат атооч",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "stress": "",
+    "gender": "",
+    "emo": "",
+    "example": {
+      "ru": "The keyway must line up with the key.",
+      "ky": "Шпонка кирүүчү оюк шпонкага дал келиши керек."
+    },
+    "wordBatch": "13.8.4",
+    "unscored": true,
+    "reviewContext": true,
+    "register": "technical"
+  },
+  {
+    "id": "w-en-v1384-20261228-03",
+    "ru": "flowmeter",
+    "ky": "суюктуктун же газдын агым чыгымын өлчөөчү аспап",
+    "cat": "Техника жана инженерия",
+    "pos": "Зат атооч",
+    "lvl": "B1",
+    "levelBasis": "provisional",
+    "stress": "",
+    "gender": "",
+    "emo": "",
+    "example": {
+      "ru": "The flowmeter shows the water flow rate.",
+      "ky": "Агым өлчөгүч убакыт бирдигинде канча көлөмдө суу агып жатканын көрсөтөт."
+    },
+    "wordBatch": "13.8.4",
+    "unscored": true,
+    "reviewContext": true,
+    "register": "technical"
   }
 ]
