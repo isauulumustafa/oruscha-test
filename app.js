@@ -3,7 +3,7 @@ try {
 async function load(name){
  name=Course.prefix+name;
  if(typeof EmbeddedData!=='undefined')return EmbeddedData[name];
- const response=await fetch('./'+name+'.json?v=13.8.6');
+ const response=await fetch('./'+name+'.json?v=13.8.7');
  if(!response.ok)throw Error(name+' '+response.status);
  const bytes=await response.arrayBuffer();
  const digest=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes));
@@ -478,6 +478,22 @@ function renderPhrases(){
  $("plist").innerHTML=rows.slice(phrasePage*10,phrasePage*10+10).map(it=>'<div class="phr"><div><b lang="'+Course.lang+'">'+esc(it.ru)+'</b><span>'+esc(it.ky)+'</span>'+(ci===""?'<div class="m sm" style="margin-top:2px">'+esc(it.cat)+'</div>':"")+'</div><button class="btn n sm" data-ps="'+esc(it.ru)+'">🔊 Угуу</button></div>').join("")||'<p class="m">Фраза табылган жок.</p>';
  $("plist").querySelectorAll("[data-ps]").forEach(b=>b.onclick=()=>say(b.dataset.ps));pager("phrasePager",rows.length,phrasePage,n=>{phrasePage=n;renderPhrases()});
 }
+// Situation practice: read five phrases aloud, then choose their meaning. No XP is awarded.
+$("phraseTrain").onclick=()=>{
+ const ci=$("pcat").value,group=ci===""?PDATA[Math.floor(Math.random()*PDATA.length)]:PDATA[+ci],rows=shuf(group.items.slice()).slice(0,5);
+ const all=PDATA.flatMap(g=>g.items),d=document.createElement('dialog');d.className='word-dialog';d.setAttribute('aria-label',group.cat);
+ const el=(tag,text,cls)=>{const n=document.createElement(tag);n.textContent=text;if(cls)n.className=cls;return n};
+ const target=t=>{const n=el('h2',t);n.lang=Course.lang;return n},close=()=>{const b=el('button','Жабуу','btn n sm');b.onclick=()=>d.close();return b};let at=0,right=0;
+ function learn(){const it=rows[at],listen=el('button','🔊 Угуу','btn n sm'),next=el('button',at+1<rows.length?'Кийинки фраза':'Текшерүүгө өтүү','btn');listen.onclick=()=>say(it.ru);next.onclick=()=>{if(++at<rows.length)learn();else{at=0;test()}};d.replaceChildren(el('p',group.cat+' · '+(at+1)+' / '+rows.length,'m sm'),target(it.ru),el('p',it.ky),listen,next,close())}
+ function test(){
+  if(at>=rows.length){const again=el('button','Кайра машыгуу','btn');again.onclick=()=>{at=0;right=0;learn()};d.replaceChildren(el('h2',right+' / '+rows.length+' туура'),again,close());return}
+  const it=rows[at],used=new Set([it.ky]),opts=[it],box=[];for(const x of shuf([...group.items,...all])){if(opts.length===4)break;if(!used.has(x.ky)){used.add(x.ky);opts.push(x)}}
+  const next=el('button','Улантуу','btn');next.hidden=true;next.onclick=()=>{at++;test()};
+  for(const x of shuf(opts)){const b=el('button',x.ky,'ans');b.type='button';b.onclick=()=>{if(x===it){right++;b.classList.add('c')}else{b.classList.add('x');box.find(v=>v.x===it).b.classList.add('c')}box.forEach(v=>v.b.disabled=true);next.hidden=false;next.focus()};box.push({x,b})}
+  d.replaceChildren(el('p','Мааниси кайсы? '+(at+1)+' / '+rows.length,'m sm'),target(it.ru),...box.map(v=>v.b),next,close());
+ }
+ d.onclose=()=>{window.speechSynthesis?.cancel();d.remove()};document.body.append(d);learn();d.showModal();
+};
 $("pcat").onchange=$("pse").oninput=()=>{phrasePage=0;renderPhrases()};
 
 /* dict */
@@ -574,6 +590,14 @@ function rebuildToday({force=false,ask=true}={}){
  $("levelFeedback").textContent=short?"Ушул шартта "+next.length+" / "+st.goal+" сөз гана бар. Башка деңгээл же чыпканы өзүң танда.":next.length+" сөз даяр. "+kept.length+" туура жооп сакталды."+(priorLevel?" Мурунку деңгээлдеги бүткөн сөздөр тизменин аягында.":"");
  return true
 }
+// Three daily steps: review, new words, grammar. Each one opens its own section.
+function drawPlan(){
+ const st=dailyStatus(),due=reviewPool('due').length,go=p=>[...document.querySelectorAll('.tab[data-p="'+p+'"]')].pop().click();
+ const steps=[['Кайталоо',due?due+' сөз':'бүттү',!due,()=>go('learn')],['Жаңы сөздөр',st.done+' / '+st.goal,st.done>=st.goal,()=>$("startToday").click()],['Грамматика',S.grammarDay===today()?'бүттү':'5 суроо',S.grammarDay===today(),()=>go('courseGrammar')]];
+ $("dayPlan").replaceChildren(...steps.map(([name,note,ok,run],i)=>{const li=document.createElement('li'),b=document.createElement('button'),n=document.createElement('span'),t=document.createElement('b'),m=document.createElement('small');n.textContent=ok?'✓':String(i+1);t.textContent=name;m.textContent=note;b.type='button';b.append(n,t,m);b.onclick=run;li.append(b);return li}));
+}
+let grammarTaps=0;
+$("courseGrammar").addEventListener('click',e=>{if(!e.target.closest('.lesson-check,#drillChoices button,#drillCheck')||storageBlocked||S.grammarDay===today())return;if(++grammarTaps>=5){S.grammarDay=today();save()}});
 function syncStart(){
  const st=dailyStatus(),{goal,done,remaining,usable,mismatch,exists}=st,priorLevel=st.kept.filter(w=>!matchesDailyLevel(w)).length,short=exists&&usable.length<goal,needs=exists&&(mismatch.length>0||st.ids.length>goal||short),amount=Math.min(5,remaining.length||usable.length||5);
  $("studyDone").textContent=done;$("studyGoal").textContent=" / "+goal;$("studyProgress").max=Math.max(1,goal);$("studyProgress").value=done;
@@ -584,6 +608,7 @@ function syncStart(){
  $("studyCaption").textContent=S.session?"Сакталган тест бар · максат "+goal+" сөз.":goal+" сөз · 5тен · "+Math.ceil(goal/5)+" топ"+(short?" · "+usable.length+" сөз даяр":"")+(S.dailyLv==="B1"?" · B1+ редакциялык":"");
  $("dailyLevelQuick").value=S.dailyLv;$("dailySizeQuick").value=String(S.dailySize);$("levelApplyNow").hidden=!exists||!!S.session||!needs;
  $("levelFeedback").textContent=S.session&&needs?"Деңгээл/сан сакталды. Учурдагы тестти улант же жаңы тестти башта.":needs&&mismatch.length?"Тандалган деңгээлге "+mismatch.length+" бүтө элек сөз туура келбейт; жаңыртуу керек.":short?"Ушул шартта "+usable.length+" / "+goal+" сөз даяр. Жөндөөлөрдү өзгөртө аласың.":priorLevel?priorLevel+" мурда туура жооп берилген башка деңгээлдеги сөз сакталып калды. Жаңы сөздөр тандалган деңгээлден.":"";
+ drawPlan();
 }
 function studyKey(){return JSON.stringify([today(),S.dailyCat,S.dailyPos,S.dailyLv,S.dailySize,S.goal,S.notebook[today()],studyRows.map(w=>w.id)])}
 function rememberStudy(){
@@ -634,7 +659,7 @@ $("dailySizeQuick").onchange=()=>{$("dailySize").value=$("dailySizeQuick").value
 $("levelApplyNow").onclick=()=>rebuildToday();
 // Reports go through the phone's own share sheet; nothing is sent automatically.
 async function reportWord(w,button){
- const text='Сөздө ката бар: '+sf(w)+' — '+visibleGloss(w)+'\nID: '+w.id+' · '+Course.lang+' · v13.8.6\nТуурасы: ';
+ const text='Сөздө ката бар: '+sf(w)+' — '+visibleGloss(w)+'\nID: '+w.id+' · '+Course.lang+' · v13.8.7\nТуурасы: ';
  try{if(navigator.share){await navigator.share({text});return}}catch(e){if(e?.name==='AbortError')return}
  try{await navigator.clipboard.writeText(text);button.textContent='Көчүрүлдү ✓'}catch{prompt('Ушул текстти көчүр:',text)}
 }
@@ -719,7 +744,7 @@ function downloadText(text,filename){
 $('expBtn').onclick=()=>{
  const raw=broken?store.raw:committed;
  if(raw===null){storageError();return}
- downloadText(broken?raw:JSON.stringify({...JSON.parse(raw),course:Course.lang}),Course.lang+'_til_'+(broken?'original_':'v13.8.6_')+today()+'.json');
+ downloadText(broken?raw:JSON.stringify({...JSON.parse(raw),course:Course.lang}),Course.lang+'_til_'+(broken?'original_':'v13.8.7_')+today()+'.json');
  $('bkMsg').textContent='Файл экспортко даярдалды.';
 };
 function replaceProfile(text,backup,legacy=false){
@@ -777,7 +802,7 @@ $("nsp").onclick=()=>nDone?say(ruNum(nCur)):playNumber();$("nck").onclick=nCheck
 window.addEventListener("focus",()=>{stats();if(!$("daily").classList.contains("hid"))renderDaily();if(!$("learn").classList.contains("hid"))renderReview()});
 if(Course.lang!=="ru"){
  document.querySelector("#courseGrammar > p:last-child")?.remove();
- document.querySelectorAll("#courseGrammar .grammar-lesson").forEach(x=>x.remove());document.querySelector("#courseGrammar h2").textContent="Грамматика · A1 · 11 сабак";document.querySelector("#courseGrammar > p").textContent="Эрежени оку, мисалды үн чыгарып айт, жооптун текстин басып 3–4 суроону текшер. Ката болсо кеңештен кийин кайра аракет кыл. Толук A1–A2 курс азырынча бүтө элек.";}document.getElementById("courseGrammar").append(document.getElementById("pilotGrammar-"+Course.lang).content.cloneNode(true));
+ document.querySelectorAll("#courseGrammar .grammar-lesson").forEach(x=>x.remove());document.querySelector("#courseGrammar h2").textContent="Грамматика · A1–A2 · 18 сабак";document.querySelector("#courseGrammar > p").textContent="Эрежени оку, мисалды үн чыгарып айт, жооптун текстин басып 3–4 суроону текшер. Ката болсо кеңештен кийин кайра аракет кыл. A2 сабактары жаңы кошулду, мугалимдин текшерүүсүн күтөт.";}document.getElementById("courseGrammar").append(document.getElementById("pilotGrammar-"+Course.lang).content.cloneNode(true));
 const lessonButtons=[...document.querySelectorAll(".lesson-check")],lessonIds=new Set(lessonButtons.map(b=>b.dataset.qid));let lessonDueOnly=false;
 function cleanLessonReview(){const obj=S.lessonReview,clean={};if(!obj||typeof obj!=="object"||Array.isArray(obj))return clean;for(const id of lessonIds){const v=obj[id];if(v&&Number.isInteger(v.stage)&&v.stage>=0&&v.stage<=5&&Number.isFinite(v.due)&&v.due>=0&&v.due<=8640000000000000)clean[id]={stage:v.stage,due:v.due}}return clean}
 function renderLessonOverview(filter=false){
