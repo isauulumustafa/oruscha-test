@@ -15,6 +15,8 @@ const Practice = {
     }
     due.sort((a,b)=>profile.cards[a.id].d-profile.cards[b.id].d);
     const shuffle=Vocabulary.shuffle, lists=[shuffle(pending),due,shuffle(fresh),shuffle(seen),shuffle(other)];
+    const order={A1:['A1','A2','B1'],A2:['A2','A1','B1'],B1:['B1','A2','A1']}[profile.dailyLv]||(Course.lang==='ru'?null:['A1','A2','B1']);
+    if(order){const rank=w=>{const i=order.indexOf(w.lvl);return i<0?3:i};lists[4].sort((a,b)=>rank(a)-rank(b))}
     const out=[],cursor=[0,0,0,0,0];
     function take(group, limit){
       const list=lists[group];
