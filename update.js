@@ -1,7 +1,7 @@
 'use strict';
 (async()=>{
  const msg=document.getElementById('msg'),retry=document.getElementById('retry'),home=document.getElementById('home');
- const REQUIRED_RELEASE='13.8.7';
+ const REQUIRED_RELEASE='13.8.8';
  const requestedRelease=new URL(document.currentScript?.src||'',location.href).searchParams.get('release');
  function versionAtLeast(actual,required){
   if(!/^\d+\.\d+\.\d+$/.test(actual||'')||!/^\d+\.\d+\.\d+$/.test(required||''))return false;

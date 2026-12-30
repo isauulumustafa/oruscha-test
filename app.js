@@ -3,7 +3,7 @@ try {
 async function load(name){
  name=Course.prefix+name;
  if(typeof EmbeddedData!=='undefined')return EmbeddedData[name];
- const response=await fetch('./'+name+'.json?v=13.8.7');
+ const response=await fetch('./'+name+'.json?v=13.8.8');
  if(!response.ok)throw Error(name+' '+response.status);
  const bytes=await response.arrayBuffer();
  const digest=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes));
@@ -659,7 +659,7 @@ $("dailySizeQuick").onchange=()=>{$("dailySize").value=$("dailySizeQuick").value
 $("levelApplyNow").onclick=()=>rebuildToday();
 // Reports go through the phone's own share sheet; nothing is sent automatically.
 async function reportWord(w,button){
- const text='Сөздө ката бар: '+sf(w)+' — '+visibleGloss(w)+'\nID: '+w.id+' · '+Course.lang+' · v13.8.7\nТуурасы: ';
+ const text='Сөздө ката бар: '+sf(w)+' — '+visibleGloss(w)+'\nID: '+w.id+' · '+Course.lang+' · v13.8.8\nТуурасы: ';
  try{if(navigator.share){await navigator.share({text});return}}catch(e){if(e?.name==='AbortError')return}
  try{await navigator.clipboard.writeText(text);button.textContent='Көчүрүлдү ✓'}catch{prompt('Ушул текстти көчүр:',text)}
 }
@@ -744,7 +744,7 @@ function downloadText(text,filename){
 $('expBtn').onclick=()=>{
  const raw=broken?store.raw:committed;
  if(raw===null){storageError();return}
- downloadText(broken?raw:JSON.stringify({...JSON.parse(raw),course:Course.lang}),Course.lang+'_til_'+(broken?'original_':'v13.8.7_')+today()+'.json');
+ downloadText(broken?raw:JSON.stringify({...JSON.parse(raw),course:Course.lang}),Course.lang+'_til_'+(broken?'original_':'v13.8.8_')+today()+'.json');
  $('bkMsg').textContent='Файл экспортко даярдалды.';
 };
 function replaceProfile(text,backup,legacy=false){

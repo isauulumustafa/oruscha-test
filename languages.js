@@ -32,7 +32,7 @@ const Course = (() => {
   bar.append(b);
  }
  document.documentElement.dataset.course=lang;
- document.title='Suilo · '+title.toLowerCase()+' үйрөнүү · v13.8.7';
+ document.title='Тилдеш · '+title.toLowerCase()+' үйрөнүү · v13.8.8';
  const change=s=>s.replaceAll('Орусча',title).replaceAll('орусча',title.toLowerCase()).replaceAll('книга',sample);
  const walk=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
  let el;while(el=walk.nextNode())if(!el.parentElement.closest('script,style,.courses')&&/орусча/i.test(el.nodeValue))el.nodeValue=change(el.nodeValue);
