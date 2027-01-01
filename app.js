@@ -3,7 +3,7 @@ try {
 async function load(name){
  name=Course.prefix+name;
  if(typeof EmbeddedData!=='undefined')return EmbeddedData[name];
- const response=await fetch('./'+name+'.json?v=13.8.8');
+ const response=await fetch('./'+name+'.json?v=13.8.11');
  if(!response.ok)throw Error(name+' '+response.status);
  const bytes=await response.arrayBuffer();
  const digest=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes));
@@ -17,14 +17,16 @@ const grammarById=new Map(GDATA.map(g=>[g.wordId,g]));
 if(!Array.isArray(GDATA)||grammarById.size!==GDATA.length||GDATA.some(g=>!builtinById.has(g.wordId)||typeof g.sentence!=="string"||g.sentence.split("___").length!==2||typeof g.ky!=="string"||typeof g.explanation!=="string"||!Array.isArray(g.options)||g.options.length!==4||new Set(g.options).size!==4||!g.options.includes(g.answer)))throw Error("Invalid grammar data");
 const SKILL_MODES=[[0,Course.title+" → кыргызча"],[1,"Кыргызча → "+Course.title.toLowerCase()],[2,"Өз алдынча жазуу"],[3,"Угуп түшүнүү"],[7,"Грамматика"]];
 const {exact,idFor:stableId,shuffle:shuf,searchKey:nz}=Vocabulary;
-const refKeys=new Set(ST.map(w=>nz(w.ru)));
+const courseHeadwords=new Set(ST.map(w=>nz(w.ru)));
+const refKeys=new Set();
 if(!Array.isArray(REFDATA)||REFDATA.some(w=>{const k=nz(w.ru);if(!w||typeof w.ru!=="string"||!Array.isArray(w.ky)||!w.ky.length||w.ky.length>3||w.ky.some(v=>typeof v!=="string"||!v.trim())||!["exact","list"].includes(w.kind)||refKeys.has(k))return true;refKeys.add(k);return false}))throw Error("Invalid reference dictionary");
 function refStress(w){
  if(w.learning?.stress)return w.learning.stress;
  const form=accentData.forms[w.ru];
  return Array.isArray(form)?form.join(' / '):form||w.ru;
 }
-const referenceIndex=REFDATA.map(w=>({...w,display:refStress(w),reference:true,rkey:nz(w.ru),kkey:nz(w.ky.join(" ")+" "+(w.learning?.ky||""))}));
+// Promoted course cards take precedence; source reference entries stay intact and validated.
+const referenceIndex=REFDATA.filter(w=>!courseHeadwords.has(nz(w.ru))).map(w=>({...w,display:refStress(w),reference:true,rkey:nz(w.ru),kkey:nz(w.ky.join(" ")+" "+(w.learning?.ky||""))}));
 const refNames=new Set(referenceIndex.map(w=>w.rkey));
 const CATMAP={"Күнүмдүк": "Үй жана күнүмдүк жашоо", "Кыска сөздөр": "Үй жана күнүмдүк жашоо", "Жалпы сөздөр": "Үй жана күнүмдүк жашоо", "Үй": "Үй жана күнүмдүк жашоо", "Үй жана буюмдар": "Үй жана күнүмдүк жашоо", "Ашкана": "Үй жана күнүмдүк жашоо", "Этиштер": "Үй жана күнүмдүк жашоо", "Сын атоочтор": "Үй жана күнүмдүк жашоо", "Түстөр": "Үй жана күнүмдүк жашоо", "Көлөм жана салыштыруу": "Үй жана күнүмдүк жашоо", "Кыймыл жана аракет": "Үй жана күнүмдүк жашоо", "Сапат жана абал": "Үй жана күнүмдүк жашоо", "Эмоциялар": "Эмоциялар жана сезимдер", "Адамдар": "Адамдар жана мамилелер", "Үй-бүлө": "Адамдар жана мамилелер", "Сүйлөшүү жана мамиле": "Адамдар жана мамилелер", "Өзгөрүү жана мамиле": "Адамдар жана мамилелер", "Коом жана маалымат": "Адамдар жана мамилелер", "Тамак-аш": "Тамак-аш жана соода", "Дүкөн": "Тамак-аш жана соода", "Соода": "Тамак-аш жана соода", "Кийим": "Кийим жана буюмдар", "Ден соолук": "Ден соолук жана дене", "Дене мүчөсү": "Ден соолук жана дене", "Билим": "Билим жана университет", "Университет": "Билим жана университет", "Тилдер": "Билим жана университет", "Техника": "Техника жана инженерия", "Инженерия": "Техника жана инженерия", "IT жана санарип": "Техника жана инженерия", "Жумуш": "Жумуш жана бизнес", "Кесиптер": "Жумуш жана бизнес", "Иш жана пландоо": "Жумуш жана бизнес", "Транспорт": "Транспорт жана саякат", "Транспорт жана шаар": "Транспорт жана саякат", "Шаар": "Транспорт жана саякат", "Өлкө жана география": "Транспорт жана саякат", "Эс алуу жана саякат": "Транспорт жана саякат", "Жаратылыш": "Жаратылыш жана аба ырайы", "Жаныбарлар": "Жаратылыш жана аба ырайы", "Убакыт": "Убакыт жана сандар", "Сандар": "Убакыт жана сандар"};
 const CATLIST=[...new Set(Object.values(CATMAP)),"Жалпы аракеттер","Сапат жана абал","Байланыш жана жалпы сөздөр"];
@@ -659,7 +661,7 @@ $("dailySizeQuick").onchange=()=>{$("dailySize").value=$("dailySizeQuick").value
 $("levelApplyNow").onclick=()=>rebuildToday();
 // Reports go through the phone's own share sheet; nothing is sent automatically.
 async function reportWord(w,button){
- const text='Сөздө ката бар: '+sf(w)+' — '+visibleGloss(w)+'\nID: '+w.id+' · '+Course.lang+' · v13.8.8\nТуурасы: ';
+ const text='Сөздө ката бар: '+sf(w)+' — '+visibleGloss(w)+'\nID: '+w.id+' · '+Course.lang+' · v13.8.11\nТуурасы: ';
  try{if(navigator.share){await navigator.share({text});return}}catch(e){if(e?.name==='AbortError')return}
  try{await navigator.clipboard.writeText(text);button.textContent='Көчүрүлдү ✓'}catch{prompt('Ушул текстти көчүр:',text)}
 }
@@ -744,7 +746,7 @@ function downloadText(text,filename){
 $('expBtn').onclick=()=>{
  const raw=broken?store.raw:committed;
  if(raw===null){storageError();return}
- downloadText(broken?raw:JSON.stringify({...JSON.parse(raw),course:Course.lang}),Course.lang+'_til_'+(broken?'original_':'v13.8.8_')+today()+'.json');
+ downloadText(broken?raw:JSON.stringify({...JSON.parse(raw),course:Course.lang}),Course.lang+'_til_'+(broken?'original_':'v13.8.11_')+today()+'.json');
  $('bkMsg').textContent='Файл экспортко даярдалды.';
 };
 function replaceProfile(text,backup,legacy=false){
